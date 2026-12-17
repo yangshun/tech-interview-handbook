@@ -1,0 +1,25 @@
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  background: #17171b;
+}
+
+.demo {
+  margin: 1.5rem 0;
+}
+
+.demo figcaption {
+  margin-top: 0.625rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.demo figcaption a {
+  display: inline-block;
+  max-width: 100%;
+}

@@ -48,6 +48,14 @@ Practice these questions on GreatFrontEnd. For each one, sketch the UI, decide w
 - [Design a photo sharing app](https://www.greatfrontend.com/questions/system-design/photo-sharing-instagram?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=system_design)
 - [Design an e-commerce storefront](https://www.greatfrontend.com/questions/system-design/e-commerce-amazon?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=system_design)
 
+<PracticeDemo
+  name="autocomplete"
+  title="Autocomplete"
+  question="system-design/autocomplete"
+  utmContent="system_design"
+  caption="Trace a search query from the input field to the cache and the suggestions server."
+/>
+
 ## Quality resources
 
 - ["Front End System Design Playbook" by GreatFrontEnd](https://www.greatfrontend.com/front-end-system-design-playbook?fpr=yangshun): A free system design guidebook by yours truly, focused on system design for the front end applications, e.g. how to design [Facebook's News Feed](https://www.greatfrontend.com/questions/system-design/news-feed-facebook?format=system-design), [Google autocomplete search](https://www.greatfrontend.com/questions/system-design/autocomplete?format=system-design), Image Carousels and more.

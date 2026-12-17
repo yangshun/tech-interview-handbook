@@ -2,7 +2,6 @@ import React from 'react';
 import clsx from 'clsx';
 import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
-import ThemedImage from '@theme/ThemedImage';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Link from '@docusaurus/Link';
@@ -15,6 +14,7 @@ import {
 
 import TopicDirectory from '@site/src/components/workbook/TopicDirectory';
 import GitHubButton from '@site/src/components/github-stars';
+import { PracticeVideo } from '@site/src/components/practice-demo';
 import { authorUrl, repositoryUrl, discordUrl } from '@site/src/data/links';
 import { algorithmTopics } from '@site/src/data/algorithmTopics';
 import successStories from '@site/src/data/successStories';
@@ -265,16 +265,10 @@ function GreatFrontEndSection() {
           Practice on GreatFrontEnd <RiArrowRightUpLine aria-hidden="true" />
         </Link>
       </div>
-      <ThemedImage
-        className={styles.workspace}
-        alt="GreatFrontEnd practice workspace with an Array.prototype.reduce question and JavaScript editor"
-        sources={{
-          light: useBaseUrl('img/greatfrontend-workspace-light.webp'),
-          dark: useBaseUrl('img/greatfrontend-workspace-dark.webp'),
-        }}
-        width={1356}
-        height={744}
-        loading="lazy"
+      <PracticeVideo
+        label="Solving Debounce in JavaScript on GreatFrontEnd, running both tests, and comparing code with the official solution"
+        poster="videos/debounce.webp"
+        src="videos/debounce.mp4"
       />
     </section>
   );

@@ -39,6 +39,14 @@ def fib(n):
 
 Many algorithms relevant in coding interviews make heavy use of recursion - binary search, merge sort, tree traversal, depth-first search, etc. In this article, we focus on questions which use recursion but aren't part of other well known algorithms.
 
+<PracticeDemo
+  name="flatten"
+  title="Flatten"
+  question="javascript/flatten"
+  utmContent="algorithms"
+  caption="See how a recursive call fixes a failing test for deeply nested arrays in JavaScript."
+/>
+
 ## Learning resources
 
 - Readings
