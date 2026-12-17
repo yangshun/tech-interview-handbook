@@ -4,7 +4,7 @@ import Link from '@docusaurus/Link';
 export default [
   {
     name: 'Erin Teo',
-    title: 'Front End Engineer, Facebook',
+    title: 'Front End Engineer, Meta',
     thumbnail: 'https://avatars1.githubusercontent.com/u/5081708?s=460&v=4',
     quote: (
       <>
@@ -42,7 +42,7 @@ export default [
   },
   {
     name: 'Zhenghao He',
-    title: 'Senior Software Engineer, Instacart',
+    title: 'Engineering Manager, Rippling',
     thumbnail: 'https://github.com/zhenghaohe.png',
     quote: (
       <>
@@ -63,7 +63,7 @@ export default [
   },
   {
     name: 'Kevin Huang',
-    title: 'Software Engineer, Uber',
+    title: 'Founder, Supermake',
     thumbnail: 'https://avatars1.githubusercontent.com/u/25380336?s=460&v=4',
     quote: (
       <>
@@ -89,7 +89,7 @@ export default [
   },
   {
     name: 'Rahul Senguttuvan',
-    title: 'Software Engineer Intern, Meta',
+    title: 'Software Engineer, Bloomberg',
     thumbnail: 'https://avatars.githubusercontent.com/u/26223361?v=4',
     quote: (
       <>
@@ -117,7 +117,7 @@ export default [
   },
   {
     name: 'Zongran Mo',
-    title: 'Software Engineer, Abnormal Security',
+    title: 'Software Engineer, Meta',
     thumbnail: 'https://avatars.githubusercontent.com/u/19870898?s=400&v=4',
     quote: (
       <>
@@ -137,7 +137,7 @@ export default [
   },
   {
     name: 'Jeanne Toh',
-    title: 'Software Engineer Intern, Meta, Google',
+    title: 'Software Engineer, Google',
     thumbnail: 'https://avatars.githubusercontent.com/u/54509483?v=4',
     quote: (
       <>
