@@ -62,10 +62,11 @@ export default function Home() {
         <HeroSection />
         <HandbookStats />
         <TopicsSection />
+        <AuthorSection />
         <GreatFrontEndSection />
         <StudySection />
         <SuccessStoriesSection />
-        <AboutSection />
+        <GetInvolvedSection />
       </main>
     </Layout>
   );
@@ -223,6 +224,42 @@ function TopicsSection() {
   );
 }
 
+function AuthorSection() {
+  return (
+    <section
+      id="about"
+      className={clsx(styles.container, styles.author)}
+      aria-labelledby="author">
+      <div className={styles.portrait}>
+        <img
+          alt={author.name}
+          src={useBaseUrl('img/authors/yangshun.webp')}
+          width={160}
+          height={160}
+          loading="lazy"
+        />
+      </div>
+      <div>
+        <h2 id="author">
+          Meet the <span className={styles.highlight}>author</span>
+        </h2>
+        <p>
+          Hi, I’m <Link href={authorUrl}>{author.name}</Link>, a former staff
+          engineer at Meta. I created Blind&nbsp;75 and Grind&nbsp;75 to help
+          you choose which coding problems to practice.
+        </p>
+        <p>
+          I started the{' '}
+          <Link href={firstCommitUrl}>Tech Interview Handbook</Link> in 2017
+          because most guides focused on algorithms. I wanted to help you
+          prepare for the rest of the interview process, from talking through a
+          disagreement with a teammate to negotiating an offer.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function StudySection() {
   return (
     <section
@@ -312,50 +349,32 @@ function SuccessStoriesSection() {
   );
 }
 
-function AboutSection() {
+function GetInvolvedSection() {
   return (
-    <section className={styles.aboutBand} aria-labelledby="about">
-      <div className={clsx(styles.container, styles.about)}>
-        <div className={styles.portrait}>
-          <img
-            alt={author.name}
-            src={useBaseUrl('img/authors/yangshun.webp')}
-            width={160}
-            height={160}
-            loading="lazy"
-          />
-        </div>
-        <div>
-          <h2 id="about">About the handbook</h2>
-          <p>
-            <Link href={authorUrl}>{author.name}</Link>, a former staff engineer
-            at Meta, started the{' '}
-            <Link href={firstCommitUrl}>Tech Interview Handbook</Link> in 2017.
-            Today,{' '}
-            <Link href={`${repositoryUrl}/graphs/contributors`}>
-              open-source contributors
-            </Link>{' '}
-            help keep it up to date.
-          </p>
-          <p>
-            Join the <Link href={discordUrl}>Discord community</Link>, explore
-            the{' '}
-            <Link href="https://www.frontendinterviewhandbook.com">
-              Front End Interview Handbook
-            </Link>{' '}
-            or <Link href={repositoryUrl}>contribute on GitHub</Link>.
-          </p>
-          <p>
-            To support the handbook,{' '}
-            <Link to="/advertise/">view sponsorship options</Link> or{' '}
-            <a href="mailto:contact@techinterviewhandbook.org">get in touch</a>.
-          </p>
-          <Link
-            className="button button--primary button--lg"
-            to="/software-engineering-interview-guide/">
-            Start reading <RiArrowRightLine aria-hidden="true" />
-          </Link>
-        </div>
+    <section className={styles.involved} aria-labelledby="get-involved">
+      <div className={styles.container}>
+        <h2 id="get-involved">Get involved</h2>
+        <p>
+          Join the <Link href={discordUrl}>Discord community</Link>, explore the{' '}
+          <Link href="https://www.frontendinterviewhandbook.com">
+            Front End Interview Handbook
+          </Link>{' '}
+          or help our{' '}
+          <Link href={`${repositoryUrl}/graphs/contributors`}>
+            contributors
+          </Link>{' '}
+          <Link href={repositoryUrl}>improve the guides on GitHub</Link>.
+        </p>
+        <p>
+          To support the handbook,{' '}
+          <Link to="/advertise/">view sponsorship options</Link> or{' '}
+          <a href="mailto:contact@techinterviewhandbook.org">get in touch</a>.
+        </p>
+        <Link
+          className="button button--primary button--lg"
+          to="/software-engineering-interview-guide/">
+          Start reading <RiArrowRightLine aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );
