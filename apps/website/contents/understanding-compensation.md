@@ -1,5 +1,6 @@
 ---
 id: understanding-compensation
+image: /social/understanding-compensation.png
 title: Understanding compensation
 ---
 

@@ -1,5 +1,6 @@
 ---
 id: sorting-searching
+image: /social/algorithms/algorithms-sorting-searching.png
 title: Sorting and searching cheatsheet for coding interviews
 description: Sorting and searching study guide for coding interviews, including practice questions, techniques, time complexity, and recommended resources
 keywords:
@@ -14,10 +15,6 @@ keywords:
 sidebar_label: Sorting and searching
 toc_max_heading_level: 2
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/algorithms/algorithms/algorithms-sorting-searching.png" />
-</head>
 
 ## Introduction
 

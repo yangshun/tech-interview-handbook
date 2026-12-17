@@ -1,5 +1,6 @@
 ---
 id: coding-interview-techniques
+image: /social/coding-interview-techniques.png
 title: Top techniques to approach and solve coding interview questions
 description: Learn methods to find solutions for coding interview problems and optimize their time and space complexity
 keywords:
@@ -14,10 +15,6 @@ keywords:
   ]
 sidebar_label: Techniques to solve questions
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/coding-interview-techniques.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

@@ -1,0 +1,56 @@
+.starCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-left: 0.6em;
+  border-left: 1px solid #d6d5da;
+}
+
+.starCount svg {
+  fill: var(--handbook-yellow);
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  font-size: 1.125em;
+}
+
+.menuLink,
+.navbarLink {
+  gap: 0.375rem;
+}
+
+.menuLink > svg,
+.navbarLink > svg {
+  font-size: 1.125rem;
+}
+
+.navbarLink .label,
+.navbarLink .starCount svg,
+.menuLink .starCount svg {
+  display: none;
+}
+
+.navbarLink:global(.navbar-icon) {
+  width: auto;
+  padding-inline: 0.5rem;
+}
+
+.menuLink .starCount,
+.navbarLink .starCount {
+  padding: 0;
+  border: 0;
+  font-weight: 650;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 374px) {
+  :global(.button--lg) .label {
+    display: none;
+  }
+}
+
+@container page (max-width: 25rem) {
+  .label {
+    display: none;
+  }
+}

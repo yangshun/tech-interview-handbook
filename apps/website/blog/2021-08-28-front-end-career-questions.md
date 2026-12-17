@@ -1,6 +1,7 @@
 ---
 title: Front End Career Questions
 slug: front-end-career-questions
+image: /social/blog/front-end-career-questions.png
 author: Yangshun Tay
 author_title: Engineering Lead at Facebook
 author_url: https://github.com/yangshun

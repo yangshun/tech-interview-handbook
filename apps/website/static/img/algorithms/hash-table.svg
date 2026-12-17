@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150" fill="none">
+  <g stroke="#272339" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-7 80 75)"><rect x="81" y="22" width="59" height="31" rx="6" fill="#272339"/>
+    <rect x="77" y="18" width="59" height="31" rx="6" fill="#fff"/>
+    <path d="M90 32h12m8 0h11" fill="none" stroke-width="2.8"/>
+    <rect x="81" y="59" width="59" height="31" rx="6" fill="#272339"/>
+    <rect x="77" y="55" width="59" height="31" rx="6" fill="#70deb7"/>
+    <path d="M90 69h12m8 0h11" fill="none" stroke-width="2.8"/>
+    <rect x="81" y="96" width="59" height="31" rx="6" fill="#272339"/>
+    <rect x="77" y="92" width="59" height="31" rx="6" fill="#b4a2ff"/>
+    <path d="M90 106h12m8 0h11" fill="none" stroke-width="2.8"/>
+    <rect x="19" y="49" width="37" height="42" rx="6" fill="#272339"/>
+    <rect x="15" y="45" width="37" height="42" rx="6" fill="#ffda38"/>
+    <text x="33" y="74" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="26">#</text><path d="M53 63Q63 32 74 33m-6-6 6 6-8 5M54 68h20l-6-6m6 6-6 6M54 77q4 25 20 28m-5-9 5 9-10 5" fill="none" stroke-width="2.8"/>
+    </g>
+    <g transform="translate(148 43)"><path d="M0 -10Q0 -1 8 0Q0 1 0 10Q0 1 -8 0Q0 -1 0 -10Z" fill="#ffda38" stroke-width="2.1"/>
+    </g><g transform="translate(16 117)"><path d="M0 -10Q0 -1 8 0Q0 1 0 10Q0 1 -8 0Q0 -1 0 -10Z" fill="#70deb7" stroke-width="2.1"/>
+    </g>
+  </g>
+</svg>

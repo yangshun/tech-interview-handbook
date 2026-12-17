@@ -1,5 +1,6 @@
 ---
 id: coding-interview-prep
+image: /social/coding-interview-prep.png
 title: 'Coding interviews: Everything you need to prepare'
 description: What to expect, how to prepare and how to excel in software Engineer coding interviews
 keywords:
@@ -17,10 +18,6 @@ keywords:
   ]
 sidebar_label: Step-by-step how to prepare
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/coding-interview-prep.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

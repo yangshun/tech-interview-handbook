@@ -1,17 +1,45 @@
-/* TIH: Add horizontal padding */
-@media (min-width: 768px) {
-  .docItemContainer {
-    padding: 0 3rem;
-  }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 51rem);
+  justify-content: center;
+  align-items: start;
+  padding: 0.5rem;
 }
-
-.docItemContainer header + *,
-.docItemContainer article > *:first-child {
-  margin-top: 0;
-}
-
 @media (min-width: 997px) {
-  .docItemCol {
-    max-width: 75% !important;
+  .layout {
+    padding-top: clamp(1rem, 5vw - 2.5rem, 2rem);
   }
+  :global(.container):has(> .layout > :global(.theme-doc-toc-desktop)) {
+    --column-gap: clamp(1.5rem, 12.5vw - 8.5rem, 3rem);
+    max-width: none;
+    padding-inline: var(--column-gap);
+  }
+  .layout:has(> :global(.theme-doc-toc-desktop)) {
+    grid-template-columns: minmax(0, 51rem) clamp(10.5rem, 16.5vw, 15rem);
+    column-gap: var(--column-gap);
+    padding-inline: 0;
+  }
+}
+.page {
+  min-width: 0;
+  container: page / inline-size;
+}
+.docItemContainer {
+  --gutter: clamp(1.25rem, 4.5cqi, 2.5rem);
+}
+@media (max-width: 767px) {
+  .layout {
+    padding: 0;
+    margin-inline: -0.375rem;
+  }
+  .docItemContainer {
+    --gutter: 0.875rem;
+  }
+}
+
+.docItemContainer :global(.theme-doc-footer-edit-meta-row) {
+  --ifm-spacing-horizontal: 0px;
+}
+.breadcrumbs {
+  display: none;
 }

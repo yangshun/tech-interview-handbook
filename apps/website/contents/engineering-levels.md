@@ -1,5 +1,6 @@
 ---
 id: engineering-levels
+image: /social/engineering-levels.png
 title: 🎚 Engineering levels
 ---
 

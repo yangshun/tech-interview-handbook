@@ -1,6 +1,7 @@
 ---
 title: Why You Should Include Debugging In The Interview Process
 slug: why-you-should-include-debugging-in-the-interview-process
+image: /social/blog/why-you-should-include-debugging-in-the-interview-process.png
 author: Zhenghao He
 author_title: Senior Software Engineer at Instacart, ex-Amazon
 author_url: https://twitter.com/he_zhenghao

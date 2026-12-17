@@ -1,5 +1,6 @@
 ---
 id: hash-table
+image: /social/algorithms/algorithms-hash-table.png
 title: Hash table cheatsheet for coding interviews
 description: Hash table study guide for coding interviews, including practice questions, techniques, time complexity, and recommended resources
 keywords:
@@ -14,10 +15,6 @@ keywords:
 sidebar_label: Hash table
 toc_max_heading_level: 2
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/algorithms/algorithms/algorithms-hash-table.png" />
-</head>
 
 ## Introduction
 

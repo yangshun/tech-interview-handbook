@@ -1,6 +1,7 @@
 ---
 title: Take Control Over Your Coding Interview
 slug: take-control-over-your-coding-interview
+image: /social/blog/take-control-over-your-coding-interview.png
 author: Zhenghao He
 author_title: Senior Software Engineer at Instacart, ex-Amazon
 author_url: https://twitter.com/he_zhenghao

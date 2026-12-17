@@ -1,79 +1,148 @@
-.container {
-  background-repeat: no-repeat;
-  background-size: contain;
-  border-radius: var(--ifm-global-radius);
-  color: #fff;
-  display: block;
-  opacity: 0.9;
-  padding: 1rem;
-  transition: opacity var(--ifm-transition-fast)
-    var(--ifm-transition-timing-default);
+.card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 clamp(0.625rem, 1.1vw, 0.875rem) 0.875rem;
+  border-radius: 1rem;
+  background: #f0ebff;
+  color: var(--ifm-font-color-base);
+  text-align: center;
 }
 
-.container:hover {
-  color: #fff !important;
-  opacity: 1;
-  text-decoration: none;
+:global(html[data-theme='dark']) .card {
+  background: #342d49;
 }
 
-.backgroundFTL {
-  background-color: rgb(244, 63, 94);
+.card > img {
+  width: min(100%, 7.75rem);
+  height: auto;
+  margin: -0.75rem 0 0.375rem;
 }
 
-.backgroundGreatFrontEnd {
-  background-image: linear-gradient(270deg, #ec4899, #4f46e5);
+.resume {
+  background: #ffebdb;
 }
 
-.backgroundGrokkingCoding {
-  background-color: #6fc8cc;
-  color: #083436 !important;
+:global(html[data-theme='dark']) .resume {
+  background: #422e2b;
 }
 
-.backgroundGrokkingCoding:hover {
-  color: #083436 !important;
-}
-
-.backgroundGrokkingSystemDesign {
-  background-color: #58527b;
-}
-
-.backgroundRora {
-  background-color: #1574f9;
-}
-
-.backgroundAlgoMonster {
-  background-image: linear-gradient(270deg, #3e1792, #6a45b9);
-}
-
-.backgroundInterviewingio {
-  background-color: #ffd829;
-  color: rgb(10, 10, 10) !important;
-}
-
-.backgroundInterviewingio:hover {
-  color: rgb(10, 10, 10) !important;
-}
-
-.backgroundByteByteGo {
-  background-color: #35cea0;
-  color: rgb(10, 10, 10);
-}
-
-.backgroundByteByteGo:hover {
-  color: rgb(10, 10, 10);
-}
-
-.tagline {
-  font-size: 0.75rem;
-  margin-bottom: 0;
+.resume > img {
+  width: min(100%, 9.5rem);
+  margin: -0.875rem 0 0.375rem;
 }
 
 .title {
-  display: block;
-  font-size: 0.8rem;
-  margin-bottom: 0.1rem;
+  font-size: clamp(0.8125rem, 12cqi, 1.125rem);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.logo {
-  width: 96px;
+.copy {
+  margin: 0.375rem 0 0.75rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: clamp(0.8125rem, 10cqi, 0.875rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  align-self: stretch;
+  min-height: 2.375rem;
+  padding: 0.375rem;
+  border: 2px solid var(--handbook-ink);
+  border-radius: 0.625rem;
+  background: var(--ifm-color-primary);
+  box-shadow: 2px 2px 0 var(--handbook-ink);
+  color: var(--handbook-on-primary);
+  font-size: clamp(0.75rem, 10cqi, 0.875rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.action svg {
+  flex: none;
+  font-size: 1.25em;
+}
+
+@container page (min-width: 16rem) {
+  .action {
+    align-self: center;
+    padding-inline: 1rem;
+  }
+}
+
+@container page (min-width: 34rem) {
+  .card {
+    display: grid;
+    grid-template-columns: clamp(6rem, 17cqi, 8.5rem) 1fr auto;
+    column-gap: 1rem;
+    padding: 1.25rem 1.5rem 1.25rem 1rem;
+    text-align: start;
+  }
+
+  .card > img {
+    grid-row: 1 / 3;
+    width: 100%;
+    height: 4.5rem;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  .title {
+    align-self: end;
+    font-size: 1.25rem;
+  }
+
+  .copy {
+    align-self: start;
+    margin-bottom: 0;
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+  }
+
+  .action {
+    grid-area: 1 / 3 / 3;
+  }
+}
+
+.card:is(:hover, :focus-visible) {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.card:focus-visible {
+  outline: 3px solid transparent;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 3px var(--ifm-color-primary);
+}
+
+.card:is(:hover, :focus-visible) .action {
+  background: var(--ifm-color-primary-dark);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .action {
+    transition:
+      transform 125ms,
+      box-shadow 125ms;
+  }
+
+  .card:hover .action {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--handbook-ink);
+  }
+
+  .card:active .action {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
 }

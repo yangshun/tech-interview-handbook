@@ -1,5 +1,6 @@
 ---
 id: trie
+image: /social/algorithms/algorithms-trie.png
 title: Trie cheatsheet for coding interviews
 description: Trie study guide for coding interviews, including practice questions, techniques, time complexity, and recommended resources
 keywords:
@@ -14,10 +15,6 @@ keywords:
 sidebar_label: Trie
 toc_max_heading_level: 2
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/algorithms/algorithms/algorithms-trie.png" />
-</head>
 
 ## Introduction
 

@@ -1,5 +1,6 @@
 ---
 id: software-engineering-interview-guide
+image: /social/software-engineering-interview-guide.png
 title: 'Software Engineer interviews: Everything you need to prepare'
 description: What to expect, how to prepare and how to excel in Software Engineering interviews
 keywords:
@@ -15,10 +16,6 @@ keywords:
   ]
 sidebar_label: 'SWE interviews: What are they and how to prepare'
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/software-engineering-interview-guide.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

@@ -1,5 +1,6 @@
 ---
 id: coding-interview-study-plan
+image: /social/coding-interview-study-plan.png
 title: Coding interview study plan - what to study and practice based on time left
 description: Study topics and practice questions based on time left to prepare for Software Engineer coding interviews
 keywords:
@@ -12,10 +13,6 @@ keywords:
   ]
 sidebar_label: Study and practice plan
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/coding-interview-study-plan.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd'; import QuestionList from './\_components/QuestionList';
 

@@ -1,5 +1,6 @@
 ---
 id: choosing-between-companies
+image: /social/choosing-between-companies.png
 title: Choosing between companies
 ---
 

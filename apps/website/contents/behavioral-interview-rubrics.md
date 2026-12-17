@@ -1,5 +1,6 @@
 ---
 id: behavioral-interview-rubrics
+image: /social/behavioral-interview-rubrics.png
 title: How candidates are evaluated in behavioral interviews at top tech companies
 description: Detailed behavioral interview rubrics collated from big tech companies
 keywords:

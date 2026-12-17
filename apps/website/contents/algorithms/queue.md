@@ -1,5 +1,6 @@
 ---
 id: queue
+image: /social/algorithms/algorithms-queue.png
 title: Queue cheatsheet for coding interviews
 description: Queue study guide for coding interviews, including practice questions, techniques, time complexity, and recommended resources
 keywords:
@@ -14,10 +15,6 @@ keywords:
 sidebar_label: Queue
 toc_max_heading_level: 2
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/algorithms/algorithms/algorithms-queue.png" />
-</head>
 
 ## Introduction
 

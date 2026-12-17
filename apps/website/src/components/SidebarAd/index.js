@@ -1,93 +1,94 @@
 import React, { useEffect, useState } from 'react';
+import Link from '@docusaurus/Link';
 import BrowserOnly from '@docusaurus/BrowserOnly';
-
-import clsx from 'clsx';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import { RiArrowRightUpLine } from 'react-icons/ri';
 
 import styles from './styles.module.css';
 
 const AD_REFRESH_RATE = 20 * 1000;
 
-function FAANGTechLeads({ position }) {
-  return (
-    <a
-      className={clsx(styles.container, styles.backgroundFTL)}
-      href={`https://www.faangtechleads.com?utm_source=techinterviewhandbook&utm_medium=referral&utm_content=${position}&aff=1e80c401fe7e2`}
-      target="_blank"
-      rel="noopener"
-      onClick={() => {
-        window.gtag('event', `faangtechleads.${position}.click`);
-      }}>
-      <p className={styles.tagline}>
-        <strong className={styles.title}>
-          Craft the perfect resume for FAANG
-        </strong>
-        Save time crafting your resume with{' '}
-        <u>FAANG-quality resume templates and examples</u> which have helped
-        many Software Engineers get interviews at top Bay Area companies!
-      </p>
-    </a>
-  );
+const campaigns = {
+  faangtechleads: {
+    href: (position) =>
+      `https://www.faangtechleads.com?utm_source=techinterviewhandbook&utm_medium=referral&utm_content=${position}&aff=1e80c401fe7e2`,
+    title: 'Build your resume',
+    copy: 'Start with real examples from FAANG Tech Leads.',
+    action: 'View templates',
+    art: 'resume-templates',
+  },
+  greatfrontend: {
+    href: (position) =>
+      `https://www.greatfrontend.com?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=${position}`,
+    title: 'Practice on GreatFrontEnd',
+    copy: 'Compare your code with expert solutions.',
+    action: 'Start coding',
+    art: 'practice',
+  },
+  'designgurus.system_design': {
+    href: () =>
+      'https://www.designgurus.io/course/grokking-the-system-design-interview?aff=kJSIoU',
+    title: 'Practice system design',
+    copy: 'Work through common design questions with DesignGurus.',
+    action: 'Explore the course',
+    art: 'topics/design',
+  },
+  'bytebytego.system_design': {
+    href: () => 'https://bytebytego.com?fpr=techinterviewhandbook',
+    title: 'Learn system design',
+    copy: 'Study real systems with step-by-step guides from ByteByteGo.',
+    action: 'View guides',
+    art: 'topics/companies',
+  },
+};
+
+function campaignFor(path, position) {
+  if (
+    position === 'in_doc' &&
+    (path.includes('software-engineering-interview-guide') ||
+      path.includes('coding-interview-prep'))
+  ) {
+    return 'greatfrontend';
+  }
+  if (path.includes('resume')) {
+    return 'faangtechleads';
+  }
+  if (path.includes('system-design')) {
+    return Math.random() < 0.5
+      ? 'bytebytego.system_design'
+      : 'designgurus.system_design';
+  }
+  return Math.random() < 0.5 ? 'faangtechleads' : 'greatfrontend';
 }
 
-function GreatFrontEnd({ position }) {
-  return (
-    <a
-      className={clsx(styles.container, styles.backgroundGreatFrontEnd)}
-      href={`https://www.greatfrontend.com?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=${position}`}
-      target="_blank"
-      rel="noopener"
-      onClick={() => {
-        window.gtag('event', `greatfrontend.${position}.click`);
-      }}>
-      <p className={styles.tagline}>
-        <strong className={styles.title}>LeetCode for Front End</strong>
-        Built by ex-FAANG Senior Engineers, <u>GreatFrontEnd</u> is the fastest
-        way to prepare for a Front End interview.
-      </p>
-    </a>
+function Sponsor({ position }) {
+  const [name] = useState(() =>
+    campaignFor(window.location.pathname, position),
   );
-}
-
-function DesignGurusSystemDesign({ position }) {
+  const campaign = campaigns[name];
   return (
-    <a
-      className={clsx(styles.container, styles.backgroundGrokkingSystemDesign)}
-      href="https://www.designgurus.io/course/grokking-the-system-design-interview?aff=kJSIoU"
-      key={Math.random()}
-      target="_blank"
-      rel="noopener"
-      onClick={() => {
-        window.gtag('event', `designgurus.system_design.${position}.click`);
-      }}>
-      <p className={styles.tagline}>
-        <strong className={styles.title}>Get the job at FAANG</strong>
-        <u>Grokking the System Design Interview</u> is a highly recommended
-        course to get better at system design interviews. <u>Find out more!</u>
-      </p>
-    </a>
-  );
-}
-
-function ByteByteGoSystemDesign({ position }) {
-  return (
-    <a
-      className={clsx(styles.container, styles.backgroundByteByteGo)}
-      href="https://bytebytego.com?fpr=techinterviewhandbook"
-      key={Math.random()}
-      target="_blank"
-      rel="noopener"
-      onClick={() => {
-        window.gtag('event', `bytebytego.system_design.${position}.click`);
-      }}>
-      <p className={styles.tagline}>
-        <strong className={styles.title}>
-          Ace Your Next System Design Interview
-        </strong>
-        <u>ByteByteGo's</u> system design interview course is everything you
-        need to take your system design skill to the next level.{' '}
-        <u>Find out more!</u>
-      </p>
-    </a>
+    <Link
+      className={
+        name === 'faangtechleads'
+          ? `${styles.card} ${styles.resume}`
+          : styles.card
+      }
+      href={campaign.href(position)}
+      rel="noopener sponsored"
+      onClick={() => window.gtag?.('event', `${name}.${position}.click`)}>
+      <img
+        src={useBaseUrl(`img/${campaign.art}.svg`)}
+        alt=""
+        width={188}
+        height={94}
+      />
+      <span className={styles.title}>{campaign.title}</span>
+      <span className={styles.copy}>{campaign.copy}</span>
+      <span className={styles.action}>
+        {campaign.action}
+        <RiArrowRightUpLine aria-hidden="true" />
+      </span>
+    </Link>
   );
 }
 
@@ -101,41 +102,9 @@ export default React.memo(function SidebarAd({ position }) {
     return () => clearTimeout(timer);
   }, [counter]);
 
-  // Because the SSR and client output can differ and hydration doesn't patch attribute differences,
-  // we'll render this on the browser only.
   return (
     <BrowserOnly key={counter}>
-      {() => {
-        const rand = Math.random();
-        const path = window.location.pathname;
-
-        // Ugly hack to show conditional sidebar content.
-        if (
-          (path.includes('software-engineering-interview-guide') ||
-            path.includes('coding-interview-prep')) &&
-          position === 'in_doc'
-        ) {
-          return <GreatFrontEnd key={Math.random()} position={position} />;
-        }
-
-        if (path.includes('resume')) {
-          return <FAANGTechLeads key={Math.random()} position={position} />;
-        }
-
-        if (path.includes('system-design')) {
-          return rand < 0.5 ? (
-            <ByteByteGoSystemDesign key={Math.random()} position={position} />
-          ) : (
-            <DesignGurusSystemDesign key={Math.random()} position={position} />
-          );
-        }
-
-        return rand < 0.5 ? (
-          <FAANGTechLeads key={Math.random()} position={position} />
-        ) : (
-          <GreatFrontEnd key={Math.random()} position={position} />
-        );
-      }}
+      {() => <Sponsor position={position} />}
     </BrowserOnly>
   );
 });

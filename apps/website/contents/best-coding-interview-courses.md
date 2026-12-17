@@ -1,5 +1,6 @@
 ---
 id: best-coding-interview-courses
+image: /social/best-coding-interview-courses.png
 title: Best coding interview courses
 description: Best courses to take to prepare for your coding interviews
 sidebar_label: 🔥 Best interview courses

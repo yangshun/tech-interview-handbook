@@ -1,5 +1,6 @@
 ---
 id: resume-overview
+image: /social/resume-overview.png
 title: Resume overview
 sidebar_label: Overview
 ---

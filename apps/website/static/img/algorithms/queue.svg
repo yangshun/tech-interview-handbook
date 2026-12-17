@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150" fill="none">
+  <g stroke="#272339" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-7 80 75)"><rect x="40" y="58" width="27" height="33" rx="6" fill="#272339"/>
+    <rect x="36" y="54" width="27" height="33" rx="6" fill="#b4a2ff"/>
+    <text x="49.5" y="77" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">A</text><rect x="69" y="58" width="27" height="33" rx="6" fill="#272339"/>
+    <rect x="65" y="54" width="27" height="33" rx="6" fill="#70deb7"/>
+    <text x="78.5" y="77" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">B</text><rect x="98" y="58" width="27" height="33" rx="6" fill="#272339"/>
+    <rect x="94" y="54" width="27" height="33" rx="6" fill="#ffda38"/>
+    <text x="107.5" y="77" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">C</text><path d="M23 42h111M23 103h111M7 70h19m-7-7 7 7-7 7m112-7h21m-7-7 7 7-7 7" fill="none" stroke-width="3.6"/>
+    </g>
+    <g transform="translate(140 24)"><path d="M0 -10Q0 -1 8 0Q0 1 0 10Q0 1 -8 0Q0 -1 0 -10Z" fill="#ffda38" stroke-width="2.1"/>
+    </g><g transform="translate(16 117)"><path d="M0 -10Q0 -1 8 0Q0 1 0 10Q0 1 -8 0Q0 -1 0 -10Z" fill="#70deb7" stroke-width="2.1"/>
+    </g>
+  </g>
+</svg>

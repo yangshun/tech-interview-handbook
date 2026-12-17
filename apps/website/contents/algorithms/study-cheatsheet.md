@@ -1,14 +1,11 @@
 ---
 id: study-cheatsheet
+image: /social/algorithms/algorithms-study-cheatsheet.png
 title: Data structures and algorithms study cheatsheets for coding interviews
 description: Study guides for coding interviews with focus on data structures and algorithms, including practice questions, techniques, time complexity and recommended resources
 keywords: [coding interview algorithms, coding interview data structures]
 sidebar_label: Introduction
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/algorithms/algorithms-study-cheatsheet.png" />
-</head>
 
 import InDocAd from '../\_components/InDocAd';
 
@@ -32,26 +29,9 @@ For each topic, you can expect to find:
 
 Here is the list of data structures and algorithms you should prepare for coding interviews and their corresponding study guides:
 
-| Topic                                           | Priority |
-| ----------------------------------------------- | -------- |
-| [Array](./array.md)                             | High     |
-| [String](./string.md)                           | High     |
-| [Hash Table](./hash-table.md)                   | Mid      |
-| [Recursion](./recursion.md)                     | Mid      |
-| [Sorting and searching](./sorting-searching.md) | High     |
-| [Matrix](./matrix.md)                           | High     |
-| [Linked List](./linked-list.md)                 | Mid      |
-| [Queue](./queue.md)                             | Mid      |
-| [Stack](./stack.md)                             | Mid      |
-| [Tree](./tree.md)                               | High     |
-| [Graph](./graph.md)                             | High     |
-| [Heap](./heap.md)                               | Mid      |
-| [Trie](./trie.md)                               | Mid      |
-| [Interval](./interval.md)                       | Mid      |
-| [Dynamic programming](./dynamic-programming.md) | Low      |
-| [Binary](./binary.md)                           | Low      |
-| [Math](./math.md)                               | Low      |
-| [Geometry](./geometry.md)                       | Low      |
+import TopicDirectory from '@site/src/components/workbook/TopicDirectory';
+
+<TopicDirectory />
 
 ## General interview tips
 

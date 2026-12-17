@@ -1,5 +1,6 @@
 ---
 id: coding-interview-rubrics
+image: /social/coding-interview-rubrics.png
 title: How candidates are evaluated in coding interviews at top tech companies
 description: Detailed coding interview rubrics collated from Google, Amazon, Apple, Netflix
 keywords:
@@ -12,10 +13,6 @@ keywords:
   ]
 sidebar_label: Coding interview rubrics
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/coding-interview-rubrics.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

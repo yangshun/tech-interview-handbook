@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150" fill="none">
+  <g stroke="#272339" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-7 80 75)"><rect x="17" y="57" width="24" height="33" rx="6" fill="#272339"/>
+    <rect x="13" y="53" width="24" height="33" rx="6" fill="#fff"/>
+    <text x="25.0" y="76" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">4</text><rect x="43" y="57" width="24" height="33" rx="6" fill="#272339"/>
+    <rect x="39" y="53" width="24" height="33" rx="6" fill="#b4a2ff"/>
+    <text x="51.0" y="76" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">1</text><rect x="69" y="57" width="24" height="33" rx="6" fill="#272339"/>
+    <rect x="65" y="53" width="24" height="33" rx="6" fill="#70deb7"/>
+    <text x="77.0" y="76" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">2</text><rect x="95" y="57" width="24" height="33" rx="6" fill="#272339"/>
+    <rect x="91" y="53" width="24" height="33" rx="6" fill="#ffda38"/>
+    <text x="103.0" y="76" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">7</text><rect x="121" y="57" width="24" height="33" rx="6" fill="#272339"/>
+    <rect x="117" y="53" width="24" height="33" rx="6" fill="#fff"/>
+    <text x="129.0" y="76" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">1</text><path d="M37 41v-9h77v9M69 23h14M42 102h69m-8-8 9 8-9 8" fill="none" stroke-width="2.8"/>
+    <text x="78" y="126" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="14">i + 1</text></g>
+    <g transform="translate(140 24)"><path d="M0 -10Q0 -1 8 0Q0 1 0 10Q0 1 -8 0Q0 -1 0 -10Z" fill="#ffda38" stroke-width="2.1"/>
+    </g><g transform="translate(16 117)"><path d="M0 -10Q0 -1 8 0Q0 1 0 10Q0 1 -8 0Q0 -1 0 -10Z" fill="#70deb7" stroke-width="2.1"/>
+    </g>
+  </g>
+</svg>

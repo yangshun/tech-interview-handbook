@@ -1,5 +1,6 @@
 ---
 id: behavioral-interview-senior-candidates
+image: /social/behavioral-interview-senior-candidates.png
 title: 'Behavioral interviews for senior candidates'
 description: How to prepare for Software Engineer behavioral interviews as a senior candidate
 keywords:

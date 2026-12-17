@@ -1,5 +1,6 @@
 ---
 id: behavioral-interview
+image: /social/behavioral-interview.png
 title: 'Behavioral interviews for Software Engineers: How to prepare'
 description: How to prepare for Software Engineer behavioral interviews
 keywords:
@@ -15,10 +16,6 @@ keywords:
   ]
 sidebar_label: Step-by-step how to prepare
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/behavioral-interview.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

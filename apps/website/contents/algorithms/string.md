@@ -1,5 +1,6 @@
 ---
 id: string
+image: /social/algorithms/algorithms-string.png
 title: String cheatsheet for coding interviews
 description: String study guide for coding interviews, including practice questions, techniques, time complexity, and recommended resources
 keywords:
@@ -14,10 +15,6 @@ keywords:
 sidebar_label: String
 toc_max_heading_level: 2
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/algorithms/algorithms/algorithms-string.png" />
-</head>
 
 ## Introduction
 

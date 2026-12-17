@@ -1,6 +1,7 @@
 ---
 title: Facebook Career Q&A
 slug: facebook-career-questions-and-answers
+image: /social/blog/facebook-career-questions-and-answers.png
 author: Yangshun Tay
 author_title: Engineering Lead at Facebook
 author_url: https://github.com/yangshun

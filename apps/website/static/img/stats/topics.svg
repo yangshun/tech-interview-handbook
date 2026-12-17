@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 96" fill="none">
+  <g stroke="#272339" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(5 56 48)">
+      <defs>
+        <path id="branches" d="M56 24 27 48 14 78m13-30 15 29m14-53 27 24-14 29m14-29 14 27"/>
+      </defs>
+      <use href="#branches" stroke="#b4a2ff" stroke-width="6"/>
+      <use href="#branches"/>
+      <g fill="#272339" transform="translate(2 3)">
+        <circle cx="56" cy="21" r="15"/>
+        <circle cx="27" cy="48" r="12"/>
+        <circle cx="83" cy="48" r="12"/>
+        <circle cx="14" cy="78" r="8"/>
+        <circle cx="42" cy="77" r="8"/>
+        <circle cx="69" cy="77" r="8"/>
+        <circle cx="97" cy="75" r="8"/>
+      </g>
+      <circle cx="56" cy="21" r="15" fill="#7263e9"/>
+      <path d="m52 17-4 4 4 4m8-8 4 4-4 4" stroke="#fff" stroke-width="3"/>
+      <circle cx="27" cy="48" r="12" fill="#70deb7"/>
+      <circle cx="83" cy="48" r="12" fill="#ffda38"/>
+      <circle cx="14" cy="78" r="8" fill="#fff"/>
+      <circle cx="42" cy="77" r="8" fill="#b4a2ff"/>
+      <circle cx="69" cy="77" r="8" fill="#fff"/>
+      <circle cx="97" cy="75" r="8" fill="#ff819e"/>
+    </g>
+    <path d="M19 11q1 8 7 9-6 1-7 9-1-8-7-9 6-1 7-9Z" fill="#ffda38" stroke-width="2"/>
+    <path d="M83 13q12 2 15 14m-7-3 7 4 3-8" stroke="#8874ec"/>
+  </g>
+</svg>

@@ -1,58 +1,67 @@
 import React from 'react';
-import clsx from 'clsx';
-import { ThemeClassNames } from '@docusaurus/theme-common';
+import Link from '@docusaurus/Link';
 import { useDoc } from '@docusaurus/theme-common/internal';
-import Heading from '@theme/Heading';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import MDXContent from '@theme/MDXContent';
+import { authorUrl, repositoryUrl } from '@site/src/data/links';
+import { guides } from '@site/src/data/workbook';
+import { ChapterHeading } from '@site/src/components/workbook/chapter';
+import {
+  Challenge,
+  ReadButton,
+  Review,
+} from '@site/src/components/workbook/review';
+import styles from './styles.module.css';
 
-/**
- Title can be declared inside md content or declared through
- front matter and added manually. To make both cases consistent,
- the added title is added under the same div.markdown block
- See https://github.com/facebook/docusaurus/pull/4882#issuecomment-853021120
-
- We render a "synthetic title" if:
- - user doesn't ask to hide it with front matter
- - the markdown content does not already contain a top-level h1 heading
-*/
-function useSyntheticTitle() {
-  const { metadata, frontMatter, contentTitle } = useDoc();
-  const shouldRender =
-    !frontMatter.hide_title && typeof contentTitle === 'undefined';
-  if (!shouldRender) {
-    return null;
-  }
-  return metadata.title;
-}
-export default function DocItemContent({ children }) {
-  const syntheticTitle = useSyntheticTitle();
+function ChapterDetails() {
+  const { metadata } = useDoc();
+  const { lastUpdatedAt, lastUpdatedBy, formattedLastUpdatedAt } = metadata;
   return (
-    <div className={clsx(ThemeClassNames.docs.docMarkdown, 'markdown')}>
-      {syntheticTitle && (
-        <header>
-          <Heading as="h1">{syntheticTitle}</Heading>
-        </header>
+    <div className={styles.details}>
+      <span className={styles.byline}>
+        <Link className="book-link" href={authorUrl}>
+          <img
+            src={useBaseUrl('img/authors/yangshun.webp')}
+            width={26}
+            height={26}
+            alt=""
+          />
+          Yangshun Tay
+        </Link>{' '}
+        and{' '}
+        <Link
+          className="book-link"
+          href={`${repositoryUrl}/graphs/contributors`}>
+          contributors
+        </Link>
+      </span>
+      {lastUpdatedAt && formattedLastUpdatedAt && (
+        <time
+          dateTime={new Date(lastUpdatedAt * 1000).toISOString()}
+          title={lastUpdatedBy && `Last updated by ${lastUpdatedBy}`}>
+          Updated {formattedLastUpdatedAt}
+        </time>
       )}
-      <div className="margin-bottom--lg">
-        <iframe
-          src="https://ghbtns.com/github-btn.html?user=yangshun&amp;repo=tech-interview-handbook&amp;type=star&amp;count=true&amp;size=large"
-          frameBorder={0}
-          width={170}
-          height={30}
-          title="GitHub Stars"
-        />
-      </div>
-      <div className="margin-bottom--lg">
-        <a
-          className="shoutout"
-          href="https://www.linkedin.com/in/yangshun"
-          target="_blank">
-          👋 Hi there, I'm Yangshun, an ex-Meta Staff Engineer, author of this
-          handbook and Blind 75. Follow me on <u>LinkedIn</u> for Software
-          Engineering advice and interview tips!
-        </a>
-      </div>
-      <MDXContent>{children}</MDXContent>
+      <ReadButton />
     </div>
+  );
+}
+
+export default function DocItemContent({ children, mobileToc }) {
+  const { metadata, frontMatter, contentTitle } = useDoc();
+  const guide = guides[metadata.id];
+  return (
+    <>
+      {!frontMatter.hide_title && contentTitle === undefined && (
+        <ChapterHeading />
+      )}
+      <ChapterDetails />
+      {mobileToc}
+      <div className="theme-doc-markdown book-prose markdown">
+        {guide && <Challenge key={metadata.id} guide={guide} />}
+        <MDXContent>{children}</MDXContent>
+      </div>
+      {guide && <Review guide={guide} />}
+    </>
   );
 }

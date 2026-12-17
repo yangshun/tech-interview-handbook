@@ -1,5 +1,6 @@
 ---
 id: coding-interview-cheatsheet
+image: /social/coding-interview-cheatsheet.png
 title: 'Coding interview cheatsheet: Best practices before, during and after'
 description: Tips on what to do before, during and after coding interviews to display hire signals according to coding interview evaluation criteria
 keywords:
@@ -14,10 +15,6 @@ keywords:
   ]
 sidebar_label: Best practices before, during, and after
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/coding-interview-cheatsheet.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

@@ -1,5 +1,6 @@
 ---
 id: best-practice-questions
+image: /social/best-practice-questions.png
 title: Best practice questions
 sidebar_label: 🔥 Best practice questions
 description: The best practice questions to prepare for algorithmic coding interviews by the author of Blind 75 spread across a 5-week schedule
@@ -52,7 +53,7 @@ In week 1, we will warm up by doing a mix of easy and medium questions on arrays
 | Best Time to Buy and Sell Stock | Easy | [Link](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) |
 | Valid Anagram | Easy | [Link](https://leetcode.com/problems/valid-anagram/) |
 | Valid Parentheses | Easy | [Link](https://leetcode.com/problems/valid-parentheses/) |
-| Maximum Subarray | Easy | [Link](https://leetcode.com/problems/maximum-subarray/) |
+| Maximum Subarray | Medium | [Link](https://leetcode.com/problems/maximum-subarray/) |
 | Product of Array Except Self | Medium | [Link](https://leetcode.com/problems/product-of-array-except-self/) |
 | 3Sum | Medium | [Link](https://leetcode.com/problems/3sum/) |
 | Merge Intervals | Medium | [Link](https://leetcode.com/problems/merge-intervals/) |
@@ -152,7 +153,7 @@ Practically speaking the return of investment (ROI) on studying and practicing f
 | Climbing Stairs | Easy | [Link](https://leetcode.com/problems/climbing-stairs/) |
 | Coin Change | Medium | [Link](https://leetcode.com/problems/coin-change/) |
 | Longest Increasing Subsequence | Medium | [Link](https://leetcode.com/problems/longest-increasing-subsequence/) |
-| Combination Sum | Medium | [Link](https://leetcode.com/problems/combination-sum-iv/) |
+| Combination Sum IV | Medium | [Link](https://leetcode.com/problems/combination-sum-iv/) |
 | House Robber | Medium | [Link](https://leetcode.com/problems/house-robber/) |
 | House Robber II | Medium | [Link](https://leetcode.com/problems/house-robber-ii/) |
 | Decode Ways | Medium | [Link](https://leetcode.com/problems/decode-ways/) |

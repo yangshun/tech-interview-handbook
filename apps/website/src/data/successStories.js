@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from '@docusaurus/Link';
 
 export default [
   {
@@ -10,12 +11,9 @@ export default [
         Preparing for my first rounds of tech interviews was really daunting - I
         wasn't sure what to expect and where to start. This handbook together
         with the{' '}
-        <a
-          href="https://www.frontendinterviewhandbook.com"
-          target="_blank"
-          rel="noreferrer noopener">
+        <Link href="https://www.frontendinterviewhandbook.com">
           Front End Interview Handbook
-        </a>{' '}
+        </Link>{' '}
         was a great starting point for me. It clearly describes each part of the
         process and has tons of awesome tips and resources. With this handbook
         and lots of practice, I managed to get offers from Facebook, Dropbox and
@@ -58,10 +56,8 @@ export default [
         <br />
         <br />
         I've learned a few things and blogged about them on{' '}
-        <a href="https://www.zhenghao.io/" rel="noopener">
-          https://www.zhenghao.io/
-        </a>
-        , check them out if you're interested!
+        <Link href="https://www.zhenghao.io/">https://www.zhenghao.io/</Link>,
+        check them out if you're interested!
       </>
     ),
   },
@@ -152,12 +148,9 @@ export default [
         <br />
         <br />
         My favorite part is the{' '}
-        <a
-          href="https://www.techinterviewhandbook.org/grind75/"
-          target="_blank"
-          rel="noreferrer noopener">
+        <Link href="https://www.techinterviewhandbook.org/grind75/">
           Grind 75 Tool
-        </a>
+        </Link>
         , which provides customisable coding interview study plans. This not
         only helped to sharpen my problem-solving skills, but also assured me
         that I covered sufficient breadth and depth.

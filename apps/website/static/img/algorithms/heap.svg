@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150" fill="none">
+  <g stroke="#272339" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(5 80 75)"><path d="M76 27 38 70 18 106M38 70l29 44M76 27l40 43-11 44" fill="none" stroke-width="2.8"/>
+    <circle cx="79" cy="30" r="18" fill="#272339"/>
+    <circle cx="76" cy="27" r="18" fill="#ffda38"/>
+    <text x="76" y="32" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="16">9</text><circle cx="41" cy="73" r="15" fill="#272339"/>
+    <circle cx="38" cy="70" r="15" fill="#70deb7"/>
+    <text x="38" y="75" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="16">6</text><circle cx="119" cy="73" r="15" fill="#272339"/>
+    <circle cx="116" cy="70" r="15" fill="#b4a2ff"/>
+    <text x="116" y="75" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="16">4</text><circle cx="21" cy="109" r="12" fill="#272339"/>
+    <circle cx="18" cy="106" r="12" fill="#fff"/>
+    <text x="18" y="111" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="16">1</text><circle cx="70" cy="117" r="12" fill="#272339"/>
+    <circle cx="67" cy="114" r="12" fill="#fff"/>
+    <text x="67" y="119" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="16">2</text><circle cx="108" cy="117" r="12" fill="#272339"/>
+    <circle cx="105" cy="114" r="12" fill="#fff"/>
+    <text x="105" y="119" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="16">3</text></g>
+    <g transform="translate(140 24)"><path d="M0 -10Q0 -1 8 0Q0 1 0 10Q0 1 -8 0Q0 -1 0 -10Z" fill="#ffda38" stroke-width="2.1"/>
+    </g><g transform="translate(22 28)"><path d="M0 -10Q0 -1 8 0Q0 1 0 10Q0 1 -8 0Q0 -1 0 -10Z" fill="#70deb7" stroke-width="2.1"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <title>Tech Interview Handbook</title>
+  <g transform="rotate(-9 16 16)" stroke="#272339" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="5" width="23" height="25" rx="3" fill="#272339"/>
+    <rect x="5" y="4" width="23" height="25" rx="3" fill="#fffaf0"/>
+    <path d="M25 10h4v4h-4" fill="#ff7394"/>
+    <path d="M25 16h4v4h-4" fill="#6cdeb7"/>
+    <path d="M17 26h4v5l-2-1.5-2 1.5Z" fill="#ff7193"/>
+    <rect x="4" y="2.5" width="22" height="24" rx="2.5" fill="#6258dc"/>
+    <path d="M8 2.5v24H6.5A2.5 2.5 0 0 1 4 24V5a2.5 2.5 0 0 1 2.5-2.5Z" fill="#ffda38"/>
+    <path d="M2.5 7H5m-2.5 7H5m-2.5 7H5" stroke-width="2"/>
+    <path d="M14 10l-3 3 3 3m6.5-6 3 3-3 3M18.5 8.5l-2.5 9" stroke="#fff" stroke-width="1.9"/>
+    <path d="M12 5.5h4m-4 15h2m3 0h5m-10 2.5h7m2.5 0h1" stroke="#fff" stroke-width="1.1"/>
+  </g>
+</svg>

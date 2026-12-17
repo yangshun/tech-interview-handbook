@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150" fill="none">
+  <g stroke="#272339" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-7 80 75)"><rect x="41" y="19" width="88" height="117" rx="11" fill="#272339"/>
+    <rect x="37" y="15" width="88" height="117" rx="11" fill="#b4a2ff"/>
+    <rect x="53" y="30" width="61" height="27" rx="4" fill="#272339"/>
+    <rect x="49" y="26" width="61" height="27" rx="4" fill="#fff"/>
+    <text x="83" y="46" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">42</text><rect x="53" y="68" width="25" height="22" rx="4" fill="#272339"/>
+    <rect x="49" y="64" width="25" height="22" rx="4" fill="#ffda38"/>
+    <text x="61" y="81" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">+</text><rect x="89" y="68" width="25" height="22" rx="4" fill="#272339"/>
+    <rect x="85" y="64" width="25" height="22" rx="4" fill="#fff"/>
+    <text x="97" y="81" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">−</text><rect x="53" y="100" width="25" height="22" rx="4" fill="#272339"/>
+    <rect x="49" y="96" width="25" height="22" rx="4" fill="#fff"/>
+    <text x="61" y="113" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">×</text><rect x="89" y="100" width="25" height="22" rx="4" fill="#272339"/>
+    <rect x="85" y="96" width="25" height="22" rx="4" fill="#70deb7"/>
+    <text x="97" y="113" text-anchor="middle" fill="#272339" stroke="none" font-family="ui-monospace, monospace" font-weight="900" font-size="18">=</text></g>
+    <g transform="translate(140 24)"><path d="M0 -10Q0 -1 8 0Q0 1 0 10Q0 1 -8 0Q0 -1 0 -10Z" fill="#ffda38" stroke-width="2.1"/>
+    </g><g transform="translate(16 117)"><path d="M0 -10Q0 -1 8 0Q0 1 0 10Q0 1 -8 0Q0 -1 0 -10Z" fill="#70deb7" stroke-width="2.1"/>
+    </g>
+  </g>
+</svg>

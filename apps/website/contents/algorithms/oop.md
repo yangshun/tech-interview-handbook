@@ -1,5 +1,6 @@
 ---
 id: oop
+image: /social/algorithms/algorithms-oop.png
 title: Object-oriented programming
 toc_max_heading_level: 2
 ---

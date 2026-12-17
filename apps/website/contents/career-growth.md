@@ -1,5 +1,6 @@
 ---
 id: career-growth
+image: /social/career-growth.png
 title: 📈 Career growth
 ---
 

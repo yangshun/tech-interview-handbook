@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tech Interview Handbook social card</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      #measure {
+        position: absolute;
+        visibility: hidden;
+        width: 590px;
+        text-wrap: balance;
+        line-height: 0.985;
+      }
+      #measure span {
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="measure"></div>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      id="card"
+      width="1200"
+      height="630"
+      viewBox="0 0 1200 630"
+      fill="#252239">
+      <style>
+        @font-face {
+          font-family: 'Mona Sans';
+          src: url('../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2');
+          font-weight: 200 900;
+        }
+        #card,
+        #measure {
+          font-family: 'Mona Sans', sans-serif;
+        }
+        #brand {
+          font-size: 31px;
+          font-weight: 755;
+          letter-spacing: -0.038em;
+        }
+        #intro {
+          font-size: 26px;
+          font-weight: 770;
+          letter-spacing: 0.085em;
+        }
+        .domain {
+          font-size: 28px;
+          font-weight: 690;
+          letter-spacing: -0.026em;
+        }
+        #headline,
+        #measure {
+          font-weight: 790;
+          letter-spacing: -0.045em;
+        }
+      </style>
+      <rect width="1200" height="630" fill="#fff9ef" />
+      <defs>
+        <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse">
+          <circle cx="8" cy="9" r="2.6" fill="#39314f" opacity=".21" />
+        </pattern>
+        <path
+          id="spark"
+          d="M0-29Q3-3 24 0Q3 3 0 29Q-3 3-24 0Q-3-3 0-29Z"
+          stroke="#272339"
+          stroke-linejoin="round"
+          stroke-width="4.5" />
+      </defs>
+      <path
+        fill="#a297ff"
+        d="M993-54C1180-87 1361 83 1346 295S1235 718 985 697C772 680 681 543 699 356 713 189 804-19 993-54Z" />
+      <circle fill="url(#dots)" cx="1125" cy="27" r="177" />
+      <path
+        d="M671 114c42-42 100-46 130-30M775 56l28 29-38 10"
+        stroke="#272339"
+        stroke-width="5.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none" />
+      <g id="brand">
+        <image
+          id="logo"
+          href="../static/img/logo.svg"
+          x="61"
+          y="44"
+          width="83"
+          height="67" />
+        <text x="154" y="89">Tech Interview Handbook</text>
+      </g>
+      <g id="intro" display="none">
+        <path d="M75 99h332" stroke="#6565d5" stroke-width="6" />
+        <text x="75" y="87">FREE &amp; OPEN SOURCE</text>
+        <use
+          href="#spark"
+          transform="translate(744 503) rotate(9) scale(.84)"
+          fill="#6bdeb7" />
+      </g>
+      <use
+        href="#spark"
+        transform="translate(1102 533) rotate(-9) scale(.67)"
+        fill="#ffdf4a" />
+      <path
+        d="M861 633c36-133 157-122 136-62-13 38-91 7-40-29 56-40 153 86 271-22"
+        stroke="#fff9ef"
+        stroke-width="5"
+        stroke-linecap="round"
+        stroke-dasharray="10 13"
+        fill="none" />
+      <text class="domain" x="73" y="565">techinterviewhandbook.org</text>
+      <path
+        d="M74 580c108-7 251-5 366-6"
+        stroke="#6565d5"
+        stroke-width="6"
+        stroke-linecap="round"
+        fill="none" />
+      <g id="headline" transform="translate(70 314)" font-size="111">
+        <path
+          id="marker"
+          fill="#c7beff"
+          d="M-6 68L595 54l-7 23 9 18L-9 108l6-22Z" />
+        <text y="-19">Array</text>
+        <text y="91">cheatsheet</text>
+      </g>
+      <image
+        id="art"
+        href="../static/img/algorithms/array.svg"
+        x="726"
+        y="95"
+        width="436"
+        height="422" />
+    </svg>
+  </body>
+</html>

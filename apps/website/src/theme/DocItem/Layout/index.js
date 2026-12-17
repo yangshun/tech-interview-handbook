@@ -1,6 +1,6 @@
 import React from 'react';
-import clsx from 'clsx';
-import { useWindowSize } from '@docusaurus/theme-common';
+import ReadingProgress from '@site/src/components/workbook/reading-progress';
+import { useChapter } from '@site/src/components/workbook/chapter';
 import { useDoc } from '@docusaurus/theme-common/internal';
 import DocItemPaginator from '@theme/DocItem/Paginator';
 import DocVersionBanner from '@theme/DocVersionBanner';
@@ -13,47 +13,33 @@ import DocBreadcrumbs from '@theme/DocBreadcrumbs';
 import styles from './styles.module.css';
 import SidebarAd from '../../../components/SidebarAd';
 
-/**
- * Decide if the toc should be rendered, on mobile or desktop viewports
- */
-function useDocTOC() {
-  const { frontMatter, toc } = useDoc();
-  const windowSize = useWindowSize();
-  const hidden = frontMatter.hide_table_of_contents;
-  const canRender = !hidden && toc.length > 0;
-  const mobile = canRender ? <DocItemTOCMobile /> : undefined;
-  const desktop =
-    canRender && (windowSize === 'desktop' || windowSize === 'ssr') ? (
-      <DocItemTOCDesktop />
-    ) : undefined;
-  return {
-    hidden,
-    mobile,
-    desktop,
-  };
-}
 export default function DocItemLayout({ children }) {
-  const docTOC = useDocTOC();
+  const { frontMatter, toc } = useDoc();
+  const { className } = useChapter();
+  const showToc = !frontMatter.hide_table_of_contents && toc.length > 0;
   return (
-    <div className="row">
-      <div className={clsx('col', !docTOC.hidden && styles.docItemCol)}>
+    <div className={`${styles.layout} ${className}`}>
+      <ReadingProgress mobile={true} />
+      <div className={styles.page}>
         <DocVersionBanner />
         <div className={styles.docItemContainer}>
           <article>
-            <DocBreadcrumbs />
+            <div className={styles.breadcrumbs}>
+              <DocBreadcrumbs />
+            </div>
             <DocVersionBadge />
-            {docTOC.mobile}
-            <DocItemContent>{children}</DocItemContent>
+            <DocItemContent mobileToc={showToc && <DocItemTOCMobile />}>
+              {children}
+            </DocItemContent>
             <DocItemFooter />
           </article>
           <DocItemPaginator />
-          {/* TIH: Add sidebar */}
-          <div className="margin-top--md">
+          <div className="margin-top--lg">
             <SidebarAd position="docs_bottom" />
           </div>
         </div>
       </div>
-      {docTOC.desktop && <div className="col col--3">{docTOC.desktop}</div>}
+      {showToc && <DocItemTOCDesktop />}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 ---
 id: stack
+image: /social/algorithms/algorithms-stack.png
 title: Stack cheatsheet for coding interviews
 description: Stack study guide for coding interviews, including practice questions, techniques, time complexity, and recommended resources
 keywords:
@@ -14,10 +15,6 @@ keywords:
 sidebar_label: Stack
 toc_max_heading_level: 2
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/algorithms/algorithms/algorithms-stack.png" />
-</head>
 
 ## Introduction
 

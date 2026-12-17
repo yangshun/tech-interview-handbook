@@ -6,7 +6,7 @@ author_title: Ex-Staff Engineer at Meta
 author_url: https://github.com/yangshun
 author_image_url: https://github.com/yangshun.png
 tags: [career, facebook, meta]
-image: /img/meta-facebook.jpg
+image: /social/blog/how-to-have-successful-software-engineering-internship.png
 hide_table_of_contents: true
 ---
 

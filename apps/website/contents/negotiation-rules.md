@@ -1,5 +1,6 @@
 ---
 id: negotiation-rules
+image: /social/negotiation-rules.png
 title: Ten rules of negotiation
 description: Learn the basic rules of negotiation
 keywords:
@@ -15,10 +16,6 @@ keywords:
     salary,
   ]
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/negotiation.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

@@ -1,6 +1,7 @@
 ---
 title: Resume improvement case study
 slug: resume-improvement-case-study
+image: /social/blog/resume-improvement-case-study.png
 author: Yangshun Tay
 author_title: Engineering Lead at Facebook
 author_url: https://github.com/yangshun

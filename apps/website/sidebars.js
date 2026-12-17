@@ -3,18 +3,21 @@ module.exports = {
     {
       type: 'category',
       label: 'Introduction',
+      className: 'chapter-intro',
       collapsible: false,
       items: ['software-engineering-interview-guide'],
     },
     {
       type: 'category',
       label: 'Getting an interview',
+      className: 'chapter-resume',
       collapsible: false,
       items: ['resume'],
     },
     {
       type: 'category',
-      label: 'Coding interview preparation',
+      label: 'Coding interviews',
+      className: 'chapter-coding',
       collapsible: false,
       items: [
         'coding-interview-prep',
@@ -28,13 +31,15 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'System design interview preparation',
+      label: 'System design',
+      className: 'chapter-design',
       collapsible: false,
       items: ['system-design'],
     },
     {
       type: 'category',
-      label: 'Behavioral interview preparation',
+      label: 'Behavioral interviews',
+      className: 'chapter-behavioral',
       collapsible: false,
       items: [
         'behavioral-interview',
@@ -46,7 +51,10 @@ module.exports = {
       ],
     },
     {
-      'Salary and offer negotiation preparation': [
+      type: 'category',
+      label: 'Negotiating an offer',
+      className: 'chapter-offers',
+      items: [
         'understanding-compensation',
         'negotiation',
         'negotiation-rules',
@@ -54,7 +62,10 @@ module.exports = {
       ],
     },
     {
-      'Algorithms study cheatsheets': [
+      type: 'category',
+      label: 'Algorithms',
+      className: 'chapter-algorithms',
+      items: [
         'algorithms/study-cheatsheet',
         {
           type: 'category',
@@ -105,7 +116,10 @@ module.exports = {
       ],
     },
     {
-      'Beyond the interview': [
+      type: 'category',
+      label: 'Beyond the interview',
+      className: 'chapter-career',
+      items: [
         'interview-formats-top-companies',
         'landscape',
         'engineering-levels',

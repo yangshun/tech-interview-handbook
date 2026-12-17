@@ -1,5 +1,6 @@
 ---
 id: programming-languages-for-coding-interviews
+image: /social/programming-languages-for-coding-interviews.png
 title: Which programming language to use for coding interviews
 description: Considerations for deciding which programming language to use for coding interviews
 keywords:
@@ -13,10 +14,6 @@ keywords:
   ]
 sidebar_label: Picking a programming language
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/programming-languages-for-coding-interviews.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

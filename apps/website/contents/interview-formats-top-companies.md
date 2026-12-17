@@ -1,5 +1,6 @@
 ---
 id: interview-formats-top-companies
+image: /social/interview-formats-top-companies.png
 title: Interview format at top companies
 description: Interview formats of the top tech companies. Know what to expect and prepare well for them
 sidebar_label: 💼 Company interview formats

@@ -1,6 +1,7 @@
 ---
 title: Importance of Communicating Effectively as Engineers
 slug: importance-of-communicating-effectively-as-engineers
+image: /social/blog/importance-of-communicating-effectively-as-engineers.png
 author: Yangshun Tay
 author_title: Engineering Lead at Facebook
 author_url: https://github.com/yangshun

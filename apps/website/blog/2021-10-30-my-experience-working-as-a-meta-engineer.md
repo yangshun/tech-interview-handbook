@@ -6,7 +6,7 @@ author_title: Engineering Lead at Meta
 author_url: https://github.com/yangshun
 author_image_url: https://github.com/yangshun.png
 tags: [career, facebook, meta]
-image: /img/meta-facebook.jpg
+image: /social/blog/my-experience-working-as-a-meta-facebook-engineer.png
 hide_table_of_contents: true
 ---
 

@@ -1,5 +1,6 @@
 ---
 id: heap
+image: /social/algorithms/algorithms-heap.png
 title: Heap cheatsheet for coding interviews
 description: Heap study guide for coding interviews, including practice questions, techniques, time complexity, and recommended resources
 keywords:
@@ -14,10 +15,6 @@ keywords:
 sidebar_label: Heap
 toc_max_heading_level: 2
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/algorithms/algorithms/algorithms-heap.png" />
-</head>
 
 ## Introduction
 

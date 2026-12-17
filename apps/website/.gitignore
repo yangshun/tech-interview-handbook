@@ -7,6 +7,7 @@
 # generated files
 .docusaurus
 .cache-loader
+.social-assets
 
 # misc
 .DS_Store

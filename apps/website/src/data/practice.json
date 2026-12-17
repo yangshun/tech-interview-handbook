@@ -1,0 +1,236 @@
+{
+  "leetcode": {
+    "alien-dictionary": {
+      "difficulty": "hard",
+      "paid": true
+    },
+    "all-oone-data-structure": {
+      "difficulty": "hard"
+    },
+    "asteroid-collision": {
+      "difficulty": "medium"
+    },
+    "basic-calculator-ii": {
+      "difficulty": "medium"
+    },
+    "binary-tree-maximum-path-sum": {
+      "difficulty": "hard"
+    },
+    "combination-sum-iv": {
+      "difficulty": "medium"
+    },
+    "combinations": {
+      "difficulty": "medium"
+    },
+    "counting-bits": {
+      "difficulty": "easy"
+    },
+    "daily-temperatures": {
+      "difficulty": "medium"
+    },
+    "decode-ways": {
+      "difficulty": "medium"
+    },
+    "design-add-and-search-words-data-structure": {
+      "difficulty": "medium"
+    },
+    "design-circular-queue": {
+      "difficulty": "medium"
+    },
+    "design-hit-counter": {
+      "difficulty": "medium",
+      "paid": true
+    },
+    "encode-and-decode-strings": {
+      "difficulty": "medium",
+      "paid": true
+    },
+    "find-minimum-in-rotated-sorted-array": {
+      "difficulty": "medium"
+    },
+    "first-missing-positive": {
+      "difficulty": "hard"
+    },
+    "generate-parentheses": {
+      "difficulty": "medium"
+    },
+    "graph-valid-tree": {
+      "difficulty": "medium",
+      "paid": true
+    },
+    "group-anagrams": {
+      "difficulty": "medium"
+    },
+    "house-robber": {
+      "difficulty": "medium"
+    },
+    "house-robber-ii": {
+      "difficulty": "medium"
+    },
+    "implement-stack-using-queues": {
+      "difficulty": "easy"
+    },
+    "insert-delete-getrandom-o1": {
+      "difficulty": "medium"
+    },
+    "integer-to-english-words": {
+      "difficulty": "hard"
+    },
+    "jump-game": {
+      "difficulty": "medium"
+    },
+    "kth-largest-element-in-an-array": {
+      "difficulty": "medium"
+    },
+    "kth-smallest-element-in-a-sorted-matrix": {
+      "difficulty": "medium"
+    },
+    "longest-common-subsequence": {
+      "difficulty": "medium"
+    },
+    "longest-increasing-subsequence": {
+      "difficulty": "medium"
+    },
+    "longest-repeating-character-replacement": {
+      "difficulty": "medium"
+    },
+    "maximum-product-subarray": {
+      "difficulty": "medium"
+    },
+    "median-of-two-sorted-arrays": {
+      "difficulty": "hard"
+    },
+    "meeting-rooms": {
+      "difficulty": "easy",
+      "paid": true
+    },
+    "meeting-rooms-ii": {
+      "difficulty": "medium",
+      "paid": true
+    },
+    "minimum-knight-moves": {
+      "difficulty": "medium",
+      "paid": true
+    },
+    "missing-number": {
+      "difficulty": "easy"
+    },
+    "non-overlapping-intervals": {
+      "difficulty": "medium"
+    },
+    "number-of-1-bits": {
+      "difficulty": "easy"
+    },
+    "number-of-connected-components-in-an-undirected-graph": {
+      "difficulty": "medium",
+      "paid": true
+    },
+    "pacific-atlantic-water-flow": {
+      "difficulty": "medium"
+    },
+    "powx-n": {
+      "difficulty": "medium"
+    },
+    "rectangle-area": {
+      "difficulty": "medium"
+    },
+    "rectangle-overlap": {
+      "difficulty": "easy"
+    },
+    "remove-nth-node-from-end-of-list": {
+      "difficulty": "medium"
+    },
+    "reorder-list": {
+      "difficulty": "medium"
+    },
+    "reverse-bits": {
+      "difficulty": "easy"
+    },
+    "rotate-image": {
+      "difficulty": "medium"
+    },
+    "same-tree": {
+      "difficulty": "easy"
+    },
+    "search-a-2d-matrix": {
+      "difficulty": "medium"
+    },
+    "set-matrix-zeroes": {
+      "difficulty": "medium"
+    },
+    "single-number": {
+      "difficulty": "easy"
+    },
+    "sliding-window-maximum": {
+      "difficulty": "hard"
+    },
+    "sqrtx": {
+      "difficulty": "easy"
+    },
+    "strobogrammatic-number-ii": {
+      "difficulty": "medium",
+      "paid": true
+    },
+    "subsets-ii": {
+      "difficulty": "medium"
+    },
+    "subtree-of-another-tree": {
+      "difficulty": "easy"
+    },
+    "sudoku-solver": {
+      "difficulty": "hard"
+    },
+    "sum-of-two-integers": {
+      "difficulty": "medium"
+    },
+    "top-k-frequent-elements": {
+      "difficulty": "medium"
+    },
+    "valid-sudoku": {
+      "difficulty": "medium"
+    },
+    "word-search-ii": {
+      "difficulty": "hard"
+    }
+  },
+  "alternatives": {
+    "two-sum": "pair-sum",
+    "maximum-subarray": "array-maximum-sum-contiguous",
+    "product-of-array-except-self": "array-product-excluding-current",
+    "jump-game": "array-reachable-end",
+    "coin-change": "coin-change",
+    "number-of-islands": "grid-count-islands",
+    "clone-graph": "graph-clone",
+    "graph-valid-tree": "graph-is-tree",
+    "alien-dictionary": "extraterrestrial-language",
+    "number-of-connected-components-in-an-undirected-graph": "graph-count-connected-components",
+    "meeting-rooms": "intervals-meeting-calendar",
+    "meeting-rooms-ii": "intervals-minimum-meeting-rooms",
+    "reverse-linked-list": "linked-list-reversal",
+    "valid-parentheses": "array-balanced-brackets",
+    "valid-palindrome": "string-palindrome",
+    "maximum-depth-of-binary-tree": "binary-tree-maximum-depth",
+    "invert-binary-tree": "binary-tree-flip",
+    "implement-trie-prefix-tree": "trie-prefix-tree"
+  },
+  "systemDesign": {
+    "news-feed-facebook": {
+      "difficulty": "medium"
+    },
+    "autocomplete": {
+      "difficulty": "medium"
+    },
+    "chat-application-messenger": {
+      "difficulty": "hard",
+      "paid": true
+    },
+    "photo-sharing-instagram": {
+      "difficulty": "medium",
+      "paid": true
+    },
+    "e-commerce-amazon": {
+      "difficulty": "medium",
+      "paid": true
+    }
+  }
+}

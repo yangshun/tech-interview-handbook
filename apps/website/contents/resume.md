@@ -1,5 +1,6 @@
 ---
 id: resume
+image: /social/resume.png
 title: Practical guide to writing FAANG-ready software engineer resumes
 description: How to write a top-tier, ATS-friendly resume good enough to pass resume screenings by Google, Amazon, Facebook and Microsoft
 keywords:
@@ -14,10 +15,6 @@ keywords:
   ]
 sidebar_label: Writing your software engineer resume
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/resume.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

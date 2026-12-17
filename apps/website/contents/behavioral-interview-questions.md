@@ -1,5 +1,6 @@
 ---
 id: behavioral-interview-questions
+image: /social/behavioral-interview-questions.png
 title: The 30 most common Software Engineer behavioral interview questions
 description: How to prepare for Software Engineer behavioral interviews
 keywords:
@@ -14,10 +15,6 @@ keywords:
   ]
 sidebar_label: Common behavioral questions to practice
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/behavioral-interview-questions.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

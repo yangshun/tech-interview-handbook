@@ -1,5 +1,6 @@
 ---
 id: array
+image: /social/algorithms/algorithms-array.png
 title: Array cheatsheet for coding interviews
 description: Array study guide for coding interviews, including practice questions, techniques, time complexity, and recommended resources
 keywords:
@@ -14,10 +15,6 @@ keywords:
 sidebar_label: Array
 toc_max_heading_level: 2
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/algorithms/algorithms/algorithms-array.png" />
-</head>
 
 ## Introduction
 

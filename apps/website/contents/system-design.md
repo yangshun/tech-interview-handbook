@@ -1,5 +1,6 @@
 ---
 id: system-design
+image: /social/system-design.png
 title: System design interview guide for Software Engineers
 description: How to prepare for system design interviews for Software Engineers
 keywords:
@@ -11,10 +12,6 @@ keywords:
 sidebar_label: System design preparation guide
 ---
 
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/system-design.png" />
-</head>
-
 The objective of system design interviews is to evaluate a candidate's skill at designing real-world software systems involving multiple components. System design questions are typically given to more senior candidates (with a few years of experience). Interns aren't typically given system design questions as it is hard to expect interns to have sufficient and relevant industry experience to answer this type of questions well.
 
 ## Types of system design interviews
@@ -25,6 +22,8 @@ System design questions can come in different formats:
 - **API system design**: Design the APIs within a large system, possibly HTTP APIs (e.g. REST), or methods within a software component.
 - **Object-oriented design**: Object-oriented design interviews focus on designing classes, objects, and their relationships. Candidates are often asked to create class diagrams, define interfaces, and discuss design patterns.
 - **Front end system design**: Design the architecture of complex client applications or UI components. There's more emphasis on what goes on in the client and API design between the client and the server.
+
+### Back end system design examples
 
 As software engineers, the most common type of system design you will encounter is the back end / distributed system design type. Some common back end system design interview questions include:
 
@@ -38,6 +37,16 @@ As software engineers, the most common type of system design you will encounter 
 - Design an e-commerce website (e.g. Amazon, eBay)
 - Design a jobs portal (e.g. LinkedIn, Indeed)
 - Design a web crawler (e.g. Google)
+
+### Front end system design examples
+
+Practice these questions on GreatFrontEnd. For each one, sketch the UI, decide what state the client owns and define the APIs you need.
+
+- [Design a news feed](https://www.greatfrontend.com/questions/system-design/news-feed-facebook?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=system_design)
+- [Design an autocomplete component](https://www.greatfrontend.com/questions/system-design/autocomplete?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=system_design)
+- [Design a chat application](https://www.greatfrontend.com/questions/system-design/chat-application-messenger?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=system_design)
+- [Design a photo sharing app](https://www.greatfrontend.com/questions/system-design/photo-sharing-instagram?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=system_design)
+- [Design an e-commerce storefront](https://www.greatfrontend.com/questions/system-design/e-commerce-amazon?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=system_design)
 
 ## Quality resources
 

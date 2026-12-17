@@ -1,5 +1,6 @@
 ---
 id: negotiation
+image: /social/negotiation.png
 title: Negotiation
 description: Learn the basics of negotiation and the services you can use to significantly increase your total compensation
 keywords:
@@ -19,7 +20,6 @@ sidebar_label: Complete salary negotiation guide
 <head>
   <title>What you need to know about negotiation | Tech Interview Handbook</title>
   <meta property="og:title" content="What you need to know about negotiation | Tech Interview Handbook"/>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/negotiation.png" />
 </head>
 
 ## Always negotiate

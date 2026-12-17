@@ -1,127 +1,72 @@
 import React from 'react';
 import clsx from 'clsx';
+import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
+import ThemedImage from '@theme/ThemedImage';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
+import {
+  RiArrowRightLine,
+  RiArrowRightUpLine,
+  RiDoubleQuotesL,
+} from 'react-icons/ri';
 
-import successStories from '../data/successStories';
+import TopicDirectory from '@site/src/components/workbook/TopicDirectory';
+import GitHubButton from '@site/src/components/github-stars';
+import { authorUrl, repositoryUrl, discordUrl } from '@site/src/data/links';
+import { algorithmTopics } from '@site/src/data/algorithmTopics';
+import successStories from '@site/src/data/successStories';
 
 const BLIND_75_URL =
   'https://www.teamblind.com/post/New-Year-Gift---Curated-List-of-Top-75-LeetCode-Questions-to-Save-Your-Time-OaM1orEU';
 
-const FEATURES = [
-  {
-    id: 'zero-to-hero',
-    title: <>💯 Go From zero to hero</>,
-    description: (
-      <>
-        Go from zero to tech interview hero with this handbook. No prior
-        interview experience needed.
-      </>
-    ),
-    link: '/software-engineering-interview-guide/',
-  },
-  {
-    id: 'curated-practice',
-    title: <>📝 Curated practice questions</>,
-    description: (
-      <>
-        No one has time to practice a few hundred questions. We created the{' '}
-        <a href={BLIND_75_URL} target="_blank" rel="noopener">
-          Blind 75 List
-        </a>{' '}
-        to tell you which the best questions are.
-      </>
-    ),
-    link: '/coding-interview-study-plan/',
-  },
-  {
-    id: 'best-practices',
-    title: <>📋 Interview best practices</>,
-    description: (
-      <>
-        Straight-to-the-point Do's and Don'ts during an interview. The battle is
-        already half won.
-      </>
-    ),
-    link: '/coding-interview-cheatsheet/',
-  },
-  {
-    id: 'algorithm-tips',
-    title: <>💁‍♀️ Practical algorithm tips</>,
-    description: (
-      <>
-        Practical tips for every algorithm topic - common techniques and corner
-        cases to look out for.
-      </>
-    ),
-    link: '/algorithms/study-cheatsheet/',
-  },
-  {
-    id: 'behavioral',
-    title: <>💬 Behavioral questions</>,
-    description: (
-      <>
-        Check out what behavioral questions companies commonly ask and you can
-        prepare your answers ahead of time.
-      </>
-    ),
-    link: '/behavioral-interview-questions/',
-  },
-  {
-    id: 'tested',
-    title: <>🧪 Tested and proven</>,
-    description: (
-      <>
-        Countless engineers have gotten their dream jobs with the help of Tech
-        Interview Handbook.
-      </>
-    ),
-  },
-];
+const firstCommitUrl = `${repositoryUrl}/commit/2182a70770d6df87b6bd36de3fe043142955b0ce`;
+const published = '2017-09-20';
+const author = {
+  '@type': 'Person',
+  name: 'Yangshun Tay',
+  url: authorUrl,
+  sameAs: ['https://github.com/yangshun', 'https://www.yangshuntay.com/'],
+};
 
-function Tweet({ url, handle, name, content, avatar, date }) {
-  return (
-    <div className={clsx('card', styles.tweet)}>
-      <div className="card__header">
-        <div className="avatar">
-          <img alt={name} className="avatar__photo" src={avatar} />
-          <div className="avatar__intro">
-            <div className={styles.tweet}>
-              <strong>{name}</strong>{' '}
-              <span className={styles.tweetMeta}>
-                @{handle} &middot;{' '}
-                <a className={styles.tweetMeta} href={url} rel="noopener">
-                  {date}
-                </a>
-              </span>
-            </div>
-            <div>{content}</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Home() {
+export default function Home() {
   const { siteConfig = {} } = useDocusaurusContext();
+  const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.title,
+    url: `${siteConfig.url}/`,
+    mainEntity: {
+      '@type': 'Book',
+      name: siteConfig.title,
+      author,
+      datePublished: published,
+      isAccessibleForFree: true,
+      sameAs: repositoryUrl,
+    },
+  };
+
   return (
     <Layout
       title="Technical Interview Guide for Busy Engineers"
       description={siteConfig.tagline}>
-      <HeroSection />
-      <WhatIsThisSection />
-      <GreatFrontEndSection />
-      <TweetsSection />
-      <HowToUseSection />
-      <FAANGTechLeadsSection />
-      <FeaturesSection />
-      <SuccessStoriesSection />
-      <SponsorshipSection />
-      <PreFooterSection />
+      <Head>
+        <meta property="og:site_name" content={website.name} />
+        <script type="application/ld+json">
+          {JSON.stringify(website).replace(/</g, '\\u003c')}
+        </script>
+      </Head>
+      <main className={styles.home}>
+        <HeroSection />
+        <HandbookStats />
+        <TopicsSection />
+        <GreatFrontEndSection />
+        <StudySection />
+        <SuccessStoriesSection />
+        <AboutSection />
+      </main>
     </Layout>
   );
 }
@@ -131,679 +76,293 @@ function HeroSection() {
 
   return (
     <header className={clsx('hero', styles.heroBanner)}>
-      <div className="container">
+      <div className={styles.heroLayout}>
+        <div>
+          <h1 className="hero__title">{siteConfig.title}</h1>
+          <p className={styles.heroSubtitle}>{siteConfig.tagline}</p>
+          <p className={styles.byline}>
+            By <Link href={authorUrl}>{author.name}</Link>, creator of{' '}
+            <Link href={BLIND_75_URL}>Blind 75</Link> and{' '}
+            <Link href="https://www.techinterviewhandbook.org/grind75/">
+              Grind 75
+            </Link>
+            .
+          </p>
+          <div className={styles.buttons}>
+            <Link
+              className="button button--primary button--lg"
+              to="/software-engineering-interview-guide/">
+              Start reading <RiArrowRightLine aria-hidden="true" />
+            </Link>
+            <GitHubButton large={true} />
+          </div>
+          <p className={styles.heroNote}>
+            <strong>
+              Free and <Link href={repositoryUrl}>open source</Link>.
+            </strong>{' '}
+            Follow the{' '}
+            <Link to="/coding-interview-study-plan/">12-week study plan</Link>.
+          </p>
+        </div>
         <img
           alt={siteConfig.title}
-          className={clsx(styles.heroBannerLogo, 'margin-vert--md')}
+          className={styles.heroBannerLogo}
           src={useBaseUrl('img/logo.svg')}
         />
-        <h1 className="hero__title">{siteConfig.title}</h1>
-        <p className="hero__subtitle">
-          {siteConfig.tagline} <br />
-          Brought to you by the author of{' '}
-          <a href={BLIND_75_URL} rel="noopener" target="_blank">
-            Blind 75
-          </a>
-        </p>
-        <div className={styles.buttons}>
-          <Link
-            className={clsx('button button--primary button--lg')}
-            to="/software-engineering-interview-guide/">
-            Start reading now&nbsp;&nbsp;→
-          </Link>
-        </div>
-        <p className="margin-top--md" style={{ fontSize: 16, fontWeight: 600 }}>
-          Or check out our{' '}
-          <a href="https://www.frontendinterviewhandbook.com">
-            Front End Interview Handbook
-          </a>
-        </p>
-        <div className="margin-top--lg">
-          <iframe
-            src="https://ghbtns.com/github-btn.html?user=yangshun&amp;repo=tech-interview-handbook&amp;type=star&amp;count=true&amp;size=large"
-            frameBorder={0}
-            scrolling={0}
-            width={170}
-            height={30}
-            title="GitHub Stars"
-          />
-        </div>
       </div>
     </header>
   );
 }
 
-function WhatIsThisSection() {
+function HandbookStats() {
+  const { siteConfig } = useDocusaurusContext();
+  const artPath = useBaseUrl('img/stats/');
+  const stats = [
+    {
+      label: 'Interactive guides',
+      value: Object.keys(siteConfig.customFields.readingMinutes).length,
+      art: 'guides',
+    },
+    { label: 'Algorithm topics', value: algorithmTopics.length, art: 'topics' },
+    { label: 'First published', value: published.slice(0, 4), art: 'calendar' },
+    { label: 'Free to read', value: '100%', art: 'free' },
+  ];
+
   return (
-    <div className={clsx('padding-vert--xl', styles.sectionAlt)}>
-      <div className="container">
-        <div className="row">
-          <div className="col col--8 col--offset-2">
-            <h2 className="text--center margin-bottom--lg">
-              <span className="badge badge--primary">What is this</span>
-            </h2>
-            <h3
-              className={clsx(
-                'text--center',
-                'margin-bottom--lg',
-                styles.sectionTitle,
-              )}>
-              Fastest way to prepare effectively for your software engineering
-              interviews, used by over 1,000,000 engineers
-            </h3>
-            <p className={clsx('margin-bottom--lg', styles.sectionTagline)}>
-              Tech Interview Handbook goes{' '}
-              <strong>straight to the point</strong> and tells you the{' '}
-              <strong>minimum</strong> you need to know to excel in your
-              technical interviews.
-              <br />
-              <br />
-              Having personally gone through the interviewing process, it was
-              frustrating to have to find resources from everywhere to prepare
-              for my technical interviews.
-              <br />
-              <br />
-              This handbook contains the essence of technical interviewing I
-              gathered over my last job hunt, which allowed me to clinch 9
-              offers out of 11 top Bay Area companies -{' '}
-              <strong>Google, Airbnb, Palantir, Dropbox, Lyft</strong>, and some
-              startups!
-              <br />
-              <br />A senior Netflix engineer used Tech Interview Handbook and
-              got{' '}
-              <a href="https://www.teamblind.com/post/7-onsites-7-offers-aAFTykAD">
-                7 offers from 7 companies
-              </a>{' '}
-              with the top offer being $800k USD 🤯!
-            </p>
-          </div>
+    <dl
+      className={clsx(styles.container, styles.stats)}
+      aria-label="Handbook at a glance">
+      {stats.map(({ label, value, art }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>
+            <img src={`${artPath}${art}.svg`} alt="" width={112} height={96} />
+            {value}
+          </dd>
         </div>
-      </div>
-    </div>
+      ))}
+    </dl>
   );
 }
 
-function HowToUseStep({ index, title, ctaLink, contents }) {
+const topics = [
+  {
+    title: 'Résumés',
+    to: '/resume/',
+    art: 'resume',
+    description: 'Show the impact of your work in a single bullet.',
+  },
+  {
+    title: 'Coding interviews',
+    to: '/coding-interview-prep/',
+    art: 'ui',
+    description: 'Talk through a solution, write code and test it.',
+  },
+  {
+    title: 'Algorithms',
+    to: '/algorithms/study-cheatsheet/',
+    art: 'algorithms',
+    description: 'Learn when to use a sliding window or a heap.',
+  },
+  {
+    title: 'System design',
+    to: '/system-design/',
+    art: 'design',
+    description: 'Design a chat service that works at scale.',
+  },
+  {
+    title: 'Behavioral interviews',
+    to: '/behavioral-interview-questions/',
+    art: 'behavioral',
+    description: 'Rehearse answers to real interview questions.',
+  },
+  {
+    title: 'Job offers',
+    to: '/understanding-compensation/',
+    art: 'companies',
+    description: 'Compare pay, equity and growth opportunities.',
+  },
+];
+
+function TopicsSection() {
+  const artPath = useBaseUrl('img/topics/');
+
   return (
-    <div className={clsx('card', styles.howToUseStep)}>
-      <div className="card__header">
-        <div className="margin-bottom--sm">
-          <small className={styles.howToUseStepLabel}>STEP {index}</small>
-        </div>
-        <h3>{title}</h3>
+    <section
+      className={clsx(styles.container, styles.topics)}
+      aria-labelledby="topics">
+      <h2 id="topics">
+        What’s <span className={styles.highlight}>inside</span>
+      </h2>
+      <div className={styles.topicGrid}>
+        {topics.map(({ title, to, art, description }) => (
+          <Link key={to} to={to} className={clsx(styles.topic, styles[art])}>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <RiArrowRightLine
+              className={styles.topicArrow}
+              aria-hidden="true"
+            />
+            <img src={`${artPath}${art}.svg`} width={160} height={150} alt="" />
+          </Link>
+        ))}
       </div>
-      <div className="card__body">
-        <ul>
-          {contents.map((content) => (
-            <li key={content}>{content}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="card__footer">
-        <Link className="button button--primary button--block" to={ctaLink}>
-          Read now →
+      <p className={styles.resumeLink}>
+        Working on your résumé?{' '}
+        <Link
+          href="https://www.faangtechleads.com?utm_source=techinterviewhandbook&utm_medium=referral&utm_content=homepage&aff=1e80c401fe7e2"
+          className="book-link"
+          onClick={() =>
+            window.gtag?.('event', 'faangtechleads.homepage.click')
+          }>
+          Browse templates from FAANG Tech Leads{' '}
+          <RiArrowRightUpLine aria-hidden="true" />
         </Link>
-      </div>
-    </div>
+      </p>
+    </section>
   );
 }
 
-function HowToUseSection() {
+function StudySection() {
   return (
-    <div className={clsx('padding-vert--xl', styles.sectionAlt2)}>
-      <div className="container">
-        <div className="row">
-          <div className="col col--10 col--offset-1">
-            <h2 className="text--center margin-bottom--lg">
-              <span className="badge badge--primary">How to use</span>
-            </h2>
-            <h3
-              className={clsx(
-                'text--center',
-                'margin-bottom--lg',
-                styles.sectionTitle,
-              )}>
-              Not sure where to start in your interview preparation?
-              <br /> We've got you covered.
-            </h3>
-            <p
-              className={clsx(
-                'text--center',
-                'margin-bottom--lg',
-                styles.sectionTagline,
-              )}>
-              This guide is structured in a{' '}
-              <strong>simple to follow, step-by-step</strong> style covering all
-              aspects of your software engineering interview preparation -{' '}
-              <strong>no prior interview experience required</strong>.
-            </p>
-          </div>
-        </div>
-        <div className={clsx('row', styles.featuresRow)}>
-          <div
-            className={clsx('col', 'col--3', styles.featuresRowItemContainer)}>
-            <HowToUseStep
-              index={1}
-              title={<>Prepare a FAANG-ready resume</>}
-              contents={[
-                'Create an ATS-proof resume',
-                'Software engineering specific resume content',
-                'Optimizing and testing your resume',
-              ]}
-              ctaLink="/resume/"
-            />
-          </div>
-          <div
-            className={clsx('col', 'col--3', styles.featuresRowItemContainer)}>
-            <HowToUseStep
-              index={2}
-              title={<>Ace the interviews</>}
-              contents={[
-                'Step-by-step coding interview preparation',
-                'Algorithms deep dive',
-                'System design interview preparation',
-                'Behavioral interview preparation',
-              ]}
-              ctaLink="/coding-interview-prep/"
-            />
-          </div>
-          <div
-            className={clsx('col', 'col--3', styles.featuresRowItemContainer)}>
-            <HowToUseStep
-              index={3}
-              title={<>Negotiate the best offer</>}
-              contents={[
-                'Negotiation strategies for software engineers',
-                'Guide on how compensation works for software engineers',
-              ]}
-              ctaLink="/understanding-compensation/"
-            />
-          </div>
-          <div
-            className={clsx('col', 'col--3', styles.featuresRowItemContainer)}>
-            <HowToUseStep
-              index={4}
-              title={<>Prepare for the job</>}
-              contents={[
-                'How to choose between companies',
-                'Guide to engineering levels',
-              ]}
-              ctaLink="/choosing-between-companies"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function FeaturesSection() {
-  return (
-    <div className={clsx('padding-vert--xl', styles.sectionAlt)}>
-      <div className="container">
-        <div className="row">
-          <div className="col col--10 col--offset-1">
-            <h2 className="text--center margin-bottom--lg">
-              <span className="badge badge--primary">Why this guide</span>
-            </h2>
-            <h3
-              className={clsx(
-                'text--center',
-                'margin-vert--lg',
-                styles.sectionTitle,
-              )}>
-              We have everything you need - all straight to the point
-            </h3>
-            <div className={clsx('row', styles.featuresRow)}>
-              {FEATURES.map(({ id, title, description, link }) => (
-                <div
-                  key={id}
-                  className={clsx(
-                    'col',
-                    'col--4',
-                    styles.featuresRowItemContainer,
-                  )}>
-                  <div className={clsx('card', styles.featuresRowItem)}>
-                    <h3 className={styles.featuresRowItemTitle}>{title}</h3>
-                    <p className={styles.featuresRowItemDescription}>
-                      {description}
-                    </p>
-                    {link && (
-                      <Link className={styles.featuresRowItemLink} to={link}>
-                        <strong>Read now →</strong>
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function FAANGTechLeadsSection() {
-  return (
-    <div
-      className={clsx('padding-vert--lg')}
-      style={{ backgroundColor: 'rgb(244, 63, 94)' }}>
-      <div className="container">
-        <div className="row">
-          <div className="col col--8 col--offset-2">
-            <div className="margin-vert--lg text--center">
-              <div>
-                <h2 className={styles.sectionSponsorTitle}>
-                  <strong>
-                    Craft the perfect resume for FAANG with FAANG Tech Leads'
-                    high quality Software Engineer resume templates and samples.
-                  </strong>
-                </h2>
-                <div className="margin-vert--lg">
-                  <a
-                    className="button button--secondary button--lg"
-                    href="https://www.faangtechleads.com?utm_source=techinterviewhandbook&utm_medium=referral&utm_content=${position}&aff=1e80c401fe7e2"
-                    rel="noopener"
-                    target="_blank"
-                    onClick={() => {
-                      window.gtag('event', 'faangtechleads.homepage.click');
-                    }}>
-                    Improve your resume now &nbsp;&nbsp;→
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <section
+      className={clsx(styles.container, styles.study)}
+      aria-labelledby="study">
+      <h2 id="study">
+        Study <span className={styles.highlight}>algorithms</span>
+      </h2>
+      <Link
+        to="/coding-interview-study-plan/"
+        className={clsx(styles.browse, 'book-link')}>
+        Open the 12-week study plan <RiArrowRightLine aria-hidden="true" />
+      </Link>
+      <TopicDirectory />
+    </section>
   );
 }
 
 function GreatFrontEndSection() {
   return (
-    <div
-      className={clsx('padding-vert--lg')}
-      style={{ backgroundColor: 'rgb(79, 70, 229)' }}>
-      <div className="container">
-        <div className="row">
-          <div className="col col--8 col--offset-2">
-            <div className="margin-vert--lg text--center">
-              <div>
-                <h2>
-                  <span className="badge badge--secondary">
-                    LeetCode for Front End Interviews
-                  </span>
-                </h2>
-                <h3
-                  className={styles.sectionSponsorTitle}
-                  style={{ fontSize: 'var(--ifm-h2-font-size)' }}>
-                  <strong>
-                    Built by ex-FAANG Senior Engineers,{' '}
-                    <a
-                      href="https://www.greatfrontend.com/?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=homepage"
-                      style={{ color: '#fff', textDecoration: 'underline' }}
-                      target="_blank">
-                      GreatFrontEnd
-                    </a>{' '}
-                    is the fastest way to prepare for a front end interview job.
-                  </strong>
-                </h3>
-                <div className="margin-vert--lg">
-                  <a
-                    className="button button--secondary button--lg"
-                    href="https://www.greatfrontend.com/questions?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=homepage"
-                    rel="noopener"
-                    target="_blank"
-                    onClick={() => {
-                      window.gtag(
-                        'event',
-                        'greatfrontend.homepage.prepare.click',
-                      );
-                    }}>
-                    Try it out &nbsp;&nbsp;→
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section
+      className={clsx(styles.container, styles.practice)}
+      aria-labelledby="practice">
+      <div>
+        <h2 id="practice">Practice front end interviews</h2>
+        <p>
+          Write code in your browser on{' '}
+          <Link href="https://www.greatfrontend.com/?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=homepage">
+            GreatFrontEnd
+          </Link>
+          , run automated tests, and compare your approach with solutions from
+          experienced interviewers.
+        </p>
+        <Link
+          className="button button--primary"
+          href="https://www.greatfrontend.com/questions?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=homepage"
+          onClick={() =>
+            window.gtag?.('event', 'greatfrontend.homepage.prepare.click')
+          }>
+          Practice on GreatFrontEnd <RiArrowRightUpLine aria-hidden="true" />
+        </Link>
       </div>
-    </div>
-  );
-}
-
-function TweetsSection() {
-  return (
-    <div className={clsx('padding-vert--xl', styles.sectionAlt)}>
-      <div className="container">
-        <h2
-          className={clsx(
-            'margin-bottom--lg',
-            'text--center',
-            styles.sectionTitle,
-          )}>
-          Over 1,000,000 people have benefitted from this handbook!
-        </h2>
-        <div className={clsx('row', styles.tweetsSection)}>
-          <div className="col col--4">
-            <Tweet
-              url="https://twitter.com/Insharamin/status/1412978510788915205"
-              handle="Insharamin"
-              name="Insha"
-              date="Jul 8, 2021"
-              avatar="/img/tweets/Insharamin.jpg"
-              content={
-                <>
-                  1️⃣ Tech Interview Handbook
-                  <br />
-                  <br />
-                  This repository has practical content that covers all phases
-                  of a technical interview, from applying for a job to passing
-                  the interviews to offer negotiation. 📎
-                </>
-              }
-            />
-            <Tweet
-              url="https://twitter.com/ravinwashere/status/1328381097277681665"
-              handle="ravinwashere"
-              name="Ravin"
-              date="Nov 17, 2020"
-              avatar="/img/tweets/ravinwashere.jpg"
-              content={
-                <>
-                  Preparing for a job interview?
-                  <br />
-                  <br />
-                  The tech interview handbook contains carefully curated to help
-                  you ace your next technical interview.
-                  <br />
-                  <br />
-                  And it's free.
-                </>
-              }
-            />
-            <Tweet
-              url="https://twitter.com/rwenderlich/status/1166336060533727232"
-              handle="rwenderlich"
-              name="raywenderlich.com"
-              date="Aug 27, 2019"
-              avatar="/img/tweets/rwenderlich.jpg"
-              content={<>Nice open source tech interview handbook</>}
-            />
-            <Tweet
-              url="https://twitter.com/umaar/status/913425809108606976"
-              handle="umaar"
-              name="Umar Hansa"
-              date="Sep 28, 2017"
-              avatar="/img/tweets/umaar.jpg"
-              content={
-                <>
-                  Tech Interview Handbook 💻 - Content to help you ace your next
-                  technical interview. Lots of front-end content here ✅
-                </>
-              }
-            />
-          </div>
-          <div className="col col--4">
-            <Tweet
-              url="https://twitter.com/MSFTImagine/status/1502675788335886344"
-              handle="MSFTImagine"
-              name="Microsoft Imagine Cup"
-              date="Mar 13, 2022"
-              avatar="/img/tweets/MSFTImagine.png"
-              content={
-                <>
-                  Ready to rock your #Coding interviews? Follow along as
-                  @yangshunz shares tips on how to land your dream job from
-                  personal experience.
-                </>
-              }
-            />
-            <Tweet
-              url="https://twitter.com/palashv2/status/1452981345899085833"
-              handle="palashv2"
-              name="Palash"
-              date="Oct 26, 2021"
-              avatar="/img/tweets/palashv2.jpg"
-              content={
-                <>
-                  5. Tech Interview Handbook
-                  <br />
-                  <br />
-                  Here's free and curated technical interview preparation
-                  materials for busy engineers. Besides the usual algorithm
-                  questions, other awesome stuff includes How to prepare for
-                  coding interviews, Interview Cheatsheet, and more.
-                </>
-              }
-            />
-            <Tweet
-              url="https://twitter.com/Justyna_Adam/status/1186166253830004736"
-              handle="Justyna_Adam"
-              name="Justyna_Adamczyk"
-              date="Oct 21, 2019"
-              avatar="/img/tweets/Justyna_Adam.jpg"
-              content={
-                <>
-                  Another excellent tech interview handbook! If you need to
-                  prepare yourself for a tech interview or you're an interviewer
-                  and need additional inspiration. Happy Monday! #techinterviews
-                </>
-              }
-            />
-          </div>
-          <div className="col col--4">
-            <Tweet
-              url="https://twitter.com/freeCodeCamp/status/1494658460830552065"
-              handle="freeCodeCamp"
-              name="freeCodeCamp.org"
-              date="Feb 18, 2022"
-              avatar="/img/tweets/freeCodeCamp.jpg"
-              content={
-                <>
-                  Back in 2017, @yangshunz was interviewing for developer jobs.
-                  <br />
-                  <br />
-                  He put in a lot of work, aced his interviews, & got offers
-                  from Google, Airbnb, Dropbox, and more.
-                  <br />
-                  <br />
-                  And he just updated this in-depth guide to help you also rock
-                  your next coding interview.
-                </>
-              }
-            />
-            <Tweet
-              url="https://twitter.com/Vinaystwt/status/1437062973554507777"
-              handle="Vinaystwt"
-              name="Vinay Sharma"
-              date="Sep 12, 2021"
-              avatar="/img/tweets/Vinaystwt.jpg"
-              content={
-                <>
-                  🔹Tech Interview Handbook: Another useful resource that covers
-                  information about technical interviews. It covers the job
-                  applications, the interview process and the post-interview
-                </>
-              }
-            />
-            <Tweet
-              url="https://twitter.com/sitepointdotcom/status/1164121717243023360"
-              handle="sitepointdotcom"
-              name="SitePoint"
-              date="Aug 21, 2019"
-              avatar="/img/tweets/sitepointdotcom.jpg"
-              content={
-                <>
-                  The Tech Interview Handbook provides carefully curated content
-                  to help you ace your next technical interview.
-                </>
-              }
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SuccessStory({ name, quote, thumbnail, title }) {
-  return (
-    <div className="card margin-vert--lg">
-      <div className="card__body">
-        <p className={styles.quote}>"{quote}"</p>
-      </div>
-      <div className="card__header">
-        <div className="avatar">
-          <img alt={name} className="avatar__photo" src={thumbnail} />
-          <div className="avatar__intro">
-            <div className="avatar__name">{name}</div>
-            <small className="avatar__subtitle">{title}</small>
-          </div>
-        </div>
-      </div>
-    </div>
+      <ThemedImage
+        className={styles.workspace}
+        alt="GreatFrontEnd practice workspace with an Array.prototype.reduce question and JavaScript editor"
+        sources={{
+          light: useBaseUrl('img/greatfrontend-workspace-light.webp'),
+          dark: useBaseUrl('img/greatfrontend-workspace-dark.webp'),
+        }}
+        width={1356}
+        height={744}
+        loading="lazy"
+      />
+    </section>
   );
 }
 
 function SuccessStoriesSection() {
-  const storiesColumns = [[], []];
-  successStories.forEach((tweet, i) => storiesColumns[i % 2].push(tweet));
-
   return (
-    <div className={clsx('padding-vert--xl', styles.sectionAlt)}>
-      <div className="container">
-        <div className="row">
-          <div className="col col--6 col--offset-3">
-            <h2 className="text--center margin-bottom--lg">
-              <span className="badge badge--primary">Success stories</span>
-            </h2>
-            <h3
-              className={clsx(
-                'margin-vert--lg',
-                'text--center',
-                styles.sectionTitle,
-              )}>
-              Countless engineers have gotten a job at FAANG with this free
-              handbook
-            </h3>
-          </div>
-        </div>
-        <div className={clsx('row', styles.tweetsSection)}>
-          <div className="col col--offset-2 col--4">
-            {storiesColumns[0].map((user) => (
-              <SuccessStory key={user.name} {...user} />
-            ))}
-          </div>
-          <div className="col col--4">
-            {storiesColumns[1].map((user) => (
-              <SuccessStory key={user.name} {...user} />
-            ))}
-          </div>
-        </div>
-        <p className="margin-vert--lg text--center">
-          Would you like to contribute a success story?{' '}
-          <a
-            href="https://github.com/yangshun/tech-interview-handbook/edit/main/apps/website/src/data/successStories.js"
-            rel="noopener"
-            target="_blank">
-            Open a Pull Request here
-          </a>
-          !
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function SponsorshipSection() {
-  return (
-    <div className={clsx('padding-vert--xl')}>
-      <div className="container">
-        <div className="row">
-          <div className="col col--8 col--offset-2">
-            <h2 className="text--center margin-bottom--lg">
-              <span className="badge badge--primary">Advertise with us</span>
-            </h2>
-            <h3
-              className={clsx(
-                'margin-vert--lg',
-                'text--center',
-                styles.sectionTitle,
-              )}>
-              Interested in advertising on Tech Interview Handbook?
-            </h3>
-            <p className={clsx(styles.sectionTagline, 'text--center')}>
-              Leverage on more than 200,000 monthly page views from 40,000 to
-              50,000 unique software engineers.
-            </p>
-            <p className={clsx(styles.sectionTagline, 'text--center')}>
-              Sponsors can choose any or all of the following positions to
-              advertise with us:
-            </p>
-            <div className={styles.sectionTagline}>
-              <div className="row">
-                <div className="col col--5 col--offset-1">
-                  <ul className={styles.sponsorshipList}>
-                    <li>✅ Top banner of every page</li>
-                    <li>✅ Homepage</li>
-                    <li>✅ Sidebar of every page</li>
-                  </ul>
-                </div>
-                <div className="col col--5">
-                  <ul className={styles.sponsorshipList}>
-                    <li>✅ Navigation menu</li>
-                    <li>✅ Bottom of every page</li>
-                  </ul>
-                </div>
+    <section
+      className={clsx(styles.container, styles.stories)}
+      aria-labelledby="stories">
+      <h2 id="stories">
+        What <span className={styles.highlight}>readers</span> say
+      </h2>
+      <div className={styles.quotes}>
+        {successStories.map(({ name, quote, title, thumbnail, url }) => (
+          <figure key={name} className={styles.story}>
+            <RiDoubleQuotesL aria-hidden="true" />
+            <blockquote>{quote}</blockquote>
+            <figcaption>
+              <img
+                alt=""
+                src={thumbnail}
+                width={44}
+                height={44}
+                loading="lazy"
+              />
+              <div>
+                <strong>{url ? <Link href={url}>{name}</Link> : name}</strong>
+                <span>{title}</span>
               </div>
-            </div>
-            <div className="margin-top--lg text--center">
-              <a
-                className="button button--primary button--lg margin-right--md margin-bottom--sm"
-                href="mailto:contact@techinterviewhandbook.org"
-                rel="noopener"
-                target="_blank">
-                Advertise with us!
-              </a>
-              <Link
-                className="button button--secondary button--lg"
-                to="/advertise">
-                Find out more
-              </Link>
-            </div>
-          </div>
-        </div>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-    </div>
+      <Link
+        href={`${repositoryUrl}/edit/main/apps/website/src/data/successStories.js`}
+        className={clsx(styles.share, 'book-link')}>
+        Share your story <RiArrowRightUpLine aria-hidden="true" />
+      </Link>
+    </section>
   );
 }
 
-function PreFooterSection() {
+function AboutSection() {
   return (
-    <div className={clsx('padding-vert--xl', styles.sectionAlt)}>
-      <div className="container">
-        <div className="row">
-          <div className="col col--4">
-            <h2>Take the next step</h2>
-          </div>
-          <div className="col col--8">
-            <p className={clsx(styles.sectionTagline)}>
-              It's free! Start improving your interview game today and get the
-              job at the company of your dreams.
-            </p>
-            <Link
-              className={clsx('button button--primary button--lg')}
-              to="/software-engineering-interview-guide/">
-              Start reading now&nbsp;&nbsp;→
-            </Link>
-          </div>
+    <section className={styles.aboutBand} aria-labelledby="about">
+      <div className={clsx(styles.container, styles.about)}>
+        <div className={styles.portrait}>
+          <img
+            alt={author.name}
+            src={useBaseUrl('img/authors/yangshun.webp')}
+            width={160}
+            height={160}
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h2 id="about">About the handbook</h2>
+          <p>
+            <Link href={authorUrl}>{author.name}</Link>, a former staff engineer
+            at Meta, started the{' '}
+            <Link href={firstCommitUrl}>Tech Interview Handbook</Link> in 2017.
+            Today,{' '}
+            <Link href={`${repositoryUrl}/graphs/contributors`}>
+              open-source contributors
+            </Link>{' '}
+            help keep it up to date.
+          </p>
+          <p>
+            Join the <Link href={discordUrl}>Discord community</Link>, explore
+            the{' '}
+            <Link href="https://www.frontendinterviewhandbook.com">
+              Front End Interview Handbook
+            </Link>{' '}
+            or <Link href={repositoryUrl}>contribute on GitHub</Link>.
+          </p>
+          <p>
+            To support the handbook,{' '}
+            <Link to="/advertise/">view sponsorship options</Link> or{' '}
+            <a href="mailto:contact@techinterviewhandbook.org">get in touch</a>.
+          </p>
+          <Link
+            className="button button--primary button--lg"
+            to="/software-engineering-interview-guide/">
+            Start reading <RiArrowRightLine aria-hidden="true" />
+          </Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
-
-export default Home;

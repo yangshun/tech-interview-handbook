@@ -1,5 +1,6 @@
 ---
 id: final-questions
+image: /social/final-questions.png
 title: 'Software Engineer interviews: Best end of interview questions to ask'
 description: The best questions to ask the interviewer at the end of a Software Engineer interview to leave a good impression
 keywords:
@@ -11,10 +12,6 @@ keywords:
   ]
 sidebar_label: Preparing final questions to ask
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/final-questions.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

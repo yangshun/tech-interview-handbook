@@ -1,5 +1,6 @@
 ---
 id: interviewer-cheatsheet
+image: /social/interviewer-cheatsheet.png
 title: 👩‍💻 Cheatsheet (Interviewer)
 ---
 

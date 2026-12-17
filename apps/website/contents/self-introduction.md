@@ -1,5 +1,6 @@
 ---
 id: self-introduction
+image: /social/self-introduction.png
 title: 'Software Engineer interviews: Crafting the perfect self introduction'
 description: How to answer "Tell me about yourself" for Software Engineer interviews
 keywords:
@@ -12,10 +13,6 @@ keywords:
   ]
 sidebar_label: Preparing a self introduction
 ---
-
-<head>
-  <meta property="og:image" content="https://www.techinterviewhandbook.org/social/self-introduction.png" />
-</head>
 
 import InDocAd from './\_components/InDocAd';
 

@@ -1,5 +1,6 @@
 ---
 id: landscape
+image: /social/landscape.png
 title: 🏔 Landscape
 ---
 

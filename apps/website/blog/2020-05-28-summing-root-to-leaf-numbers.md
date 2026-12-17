@@ -1,6 +1,7 @@
 ---
 title: Summing Root To Leaf Numbers
 slug: summing-root-to-leaf-numbers
+image: /social/blog/summing-root-to-leaf-numbers.png
 author: Raivat Shah
 author_title: Student at NUS Computing
 author_url: https://github.com/raivatshah
