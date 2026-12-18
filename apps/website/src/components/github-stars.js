@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import Link from '@docusaurus/Link';
+import NumberFlow from '@number-flow/react';
 import clsx from 'clsx';
 import { RiGithubFill, RiStarFill } from 'react-icons/ri';
 import { repository, repositoryUrl } from '@site/src/data/links';
+import { odometer } from './odometer';
 import styles from './github-stars.module.css';
 
 async function fetchStars() {
@@ -10,24 +12,28 @@ async function fetchStars() {
     const response = await fetch(`https://api.github.com/repos/${repository}`);
     if (response.ok) {
       const { stargazers_count: count } = await response.json();
-      if (Number.isInteger(count)) {
-        return `${Math.round(count / 1000)}k`;
+      if (Number.isInteger(count) && count >= 0) {
+        return Math.round(count / 1000);
       }
     }
   } catch {
     // GitHub can be unavailable or rate-limited.
   }
-  return null;
+  return 144;
 }
 
-// Share one request across the homepage and client-side chapter navigation.
+// Share one request and avoid replaying the count on client-side navigation.
 let starsRequest = null;
+let cachedStars = null;
 
 export function useGitHubStars() {
-  const [stars, setStars] = useState(null);
+  const [stars, setStars] = useState(cachedStars);
   useEffect(() => {
     starsRequest ??= fetchStars();
-    starsRequest.then(setStars);
+    starsRequest.then((count) => {
+      cachedStars = count;
+      setStars(count);
+    });
   }, []);
   return stars;
 }
@@ -40,15 +46,19 @@ function GitHubLink({ className, onClick }) {
       onClick={onClick}
       href={repositoryUrl}
       aria-label={
-        stars ? `GitHub repository, ${stars} stars` : 'GitHub repository'
+        stars ? `GitHub repository, ${stars}k stars` : 'GitHub repository'
       }>
       <RiGithubFill aria-hidden="true" />
       <span className={styles.label}>GitHub</span>
-      {stars && (
-        <span className={styles.starCount}>
-          <RiStarFill aria-hidden="true" /> {stars}
-        </span>
-      )}
+      <span className={styles.starCount} aria-hidden="true">
+        <RiStarFill />
+        <NumberFlow
+          value={stars ?? 100}
+          locales="en-US"
+          suffix="k"
+          plugins={[odometer]}
+        />
+      </span>
     </Link>
   );
 }

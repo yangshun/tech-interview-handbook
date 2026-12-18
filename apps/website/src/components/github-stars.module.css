@@ -1,7 +1,9 @@
 .starCount {
+  --number-flow-mask-height: 0.125em;
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  font-variant-numeric: tabular-nums;
   padding-left: 0.6em;
   border-left: 1px solid #d6d5da;
 }
