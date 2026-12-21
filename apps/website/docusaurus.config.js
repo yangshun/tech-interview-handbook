@@ -1,5 +1,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const {
+  default: ssrTemplate,
+} = require('@docusaurus/core/lib/webpack/templates/ssr.html.template');
+const { themes } = require('prism-react-renderer');
 
 // Compute reading times at build time. Study estimates include practice as well.
 function readingMinutes() {
@@ -34,6 +38,11 @@ module.exports = {
   favicon: 'img/favicon.svg',
   organizationName: 'yangshun',
   projectName: 'tech-interview-handbook',
+  // React 18's streaming renderer can pad UTF-8 chunk boundaries with NULs.
+  ssrTemplate: ssrTemplate.replace(
+    'it.appHtml',
+    'it.appHtml.replaceAll("\\0", "")',
+  ),
   themeConfig: {
     image: 'social/handbook.png',
     announcementBar: {
@@ -45,14 +54,16 @@ module.exports = {
       isCloseable: false,
     },
     prism: {
-      theme: require('prism-react-renderer/themes/github'),
-      darkTheme: require('prism-react-renderer/themes/dracula'),
+      theme: themes.github,
+      darkTheme: themes.dracula,
     },
     navbar: {
       title: 'Tech Interview Handbook',
       logo: {
         alt: 'Tech Interview Handbook Logo',
         src: 'img/logo.svg',
+        width: 200,
+        height: 160,
       },
       hideOnScroll: false,
       items: [

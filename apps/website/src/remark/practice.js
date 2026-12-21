@@ -20,12 +20,18 @@ function textOf(node) {
   return node.value ?? node.children?.map(textOf).join('') ?? '';
 }
 
-// Docusaurus 2 uses MDX 1. Serialize props as JS literals, including quotes
-// and braces in prompts, rather than interpolating them as JSX markup.
 function component(name, props) {
   return {
-    type: 'jsx',
-    value: '<' + name + ' {...' + JSON.stringify(props) + '} />',
+    type: 'mdxJsxTextElement',
+    name,
+    attributes: Object.entries(props)
+      .filter(([, value]) => value != null && value !== false)
+      .map(([key, value]) => ({
+        type: 'mdxJsxAttribute',
+        name: key,
+        value: value === true ? null : value,
+      })),
+    children: [],
   };
 }
 

@@ -1,6 +1,6 @@
 @import './workbook.css';
 
-html:is(.docs-wrapper, .blog-wrapper) {
+html:is(.docs-doc-page, .blog-wrapper) {
   --doc-sidebar-width: 17.5rem;
   --book-wash: var(--handbook-link-tint);
   --book-desk: #fff;
@@ -13,17 +13,17 @@ html:is(.docs-wrapper, .blog-wrapper) {
   --ifm-menu-color: #606064;
   --ifm-toc-link-color: #585666;
 }
-html:is(.docs-wrapper, .blog-wrapper)[data-theme='dark'] {
+html:is(.docs-doc-page, .blog-wrapper)[data-theme='dark'] {
   --book-desk: #1b1a21;
   --book-soft: #201e29;
   --book-scrollbar-rgb: 255 255 255;
   --ifm-menu-color: #d6d6d8;
   --ifm-toc-link-color: #d6d2de;
 }
-html:is(.docs-wrapper, .blog-wrapper) .navbar {
+html:is(.docs-doc-page, .blog-wrapper) .navbar {
   background: var(--book-page);
 }
-.docs-wrapper main {
+.docs-doc-page main {
   background: var(--book-desk);
 }
 
@@ -81,13 +81,13 @@ html:is(.docs-wrapper, .blog-wrapper) .navbar {
   --book-wash: color-mix(in srgb, var(--book-accent) 16%, var(--book-page));
 }
 
-.docs-wrapper :is(.theme-doc-sidebar-container, .navbar-sidebar) {
+.docs-doc-page :is(.theme-doc-sidebar-container, .navbar-sidebar) {
   --chapter-line: #e6e6e6;
   --ifm-toc-border-color: var(--chapter-line);
   --book-track: var(--chapter-line);
   background: #fafafa;
 }
-.docs-wrapper[data-theme='dark']
+.docs-doc-page[data-theme='dark']
   :is(.theme-doc-sidebar-container, .navbar-sidebar) {
   --chapter-line: #454547;
   background: #28282a;

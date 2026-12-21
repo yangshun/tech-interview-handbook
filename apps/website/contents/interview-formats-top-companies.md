@@ -14,7 +14,7 @@ Due to COVID travel restrictions, many companies hold interviews remotely even f
 
 :::
 
-Are there companies you would like to know more about? Email us at [contact{at}techinterviewhandbook.org](mailto:contact@techinterviewhandbook.org).
+Are there companies you would like to know more about? Email us at [contact\{at\}techinterviewhandbook.org](mailto:contact@techinterviewhandbook.org).
 
 ## Airbnb
 

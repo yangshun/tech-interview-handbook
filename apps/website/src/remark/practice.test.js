@@ -39,8 +39,10 @@ function heading(value) {
   return { type: 'heading', depth: 2, children: [{ type: 'text', value }] };
 }
 function propsOf(node) {
-  expect(node.type).toBe('jsx');
-  return JSON.parse(node.value.match(/\{\.\.\.(.*)\} \/>$/)[1]);
+  expect(node.type).toBe('mdxJsxTextElement');
+  return Object.fromEntries(
+    node.attributes.map(({ name, value }) => [name, value ?? true]),
+  );
 }
 
 function list(...children) {
@@ -61,10 +63,12 @@ test('only actual problems get a checkbox in nested practice lists', () => {
   practice()(tree, { path: 'contents/algorithms/tree.md' });
   expect(intro.children[0].type).toBe('link');
   expect(parent.children[0].type).toBe('text');
-  expect(propsOf(question.children[0])).toMatchObject({
+  const props = propsOf(question.children[0]);
+  expect(props).toMatchObject({
     slug: 'invert-binary-tree',
     difficulty: 'Easy',
   });
+  expect(props).not.toHaveProperty('paid');
 });
 
 test('a table uses its link even if the displayed title is ambiguous', () => {

@@ -36,7 +36,7 @@ Sponsors can choose any or all of the following positions to advertise with us:
 - Navigation menu
 - Bottom of every page
 
-If you are keen to become our sponsor and advertise with us, please email us at [contact{at}techinterviewhandbook.org](mailto:contact@techinterviewhandbook.org).
+If you are keen to become our sponsor and advertise with us, please email us at [contact\{at\}techinterviewhandbook.org](mailto:contact@techinterviewhandbook.org).
 
 </div>
 </div>

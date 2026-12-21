@@ -15,10 +15,10 @@ Imagine you were a university student looking to land an entry-level software en
 
 ```
 purchase quantity                                  price per unit
-	1-5                                              5 dollars
-	6-10                                             4 dollars
-	11-20                                            3 dollars
-	20+                                              2.5 dollars
+    1-5                                              5 dollars
+    6-10                                             4 dollars
+    11-20                                            3 dollars
+    20+                                              2.5 dollars
 ```
 
 <!--truncate-->
@@ -179,7 +179,8 @@ function getPrice(amount) {
 }
 ```
 
-<details><summary>What is this <code>>>></code>?</summary>
+<details>
+<summary>What is this <code>>>></code>?</summary>
 
 `>>>` is binary right shift by 1 position, which is effectively just a division by 2 followed with a `Math.floor`. e.g. for 11: 1011 -> 101 results to 5.
 

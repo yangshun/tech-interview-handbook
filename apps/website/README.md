@@ -1,6 +1,6 @@
 # Website
 
-This website is built using Docusaurus 2, a modern static website generator. It is part of the repository's Vite+ monorepo setup.
+This website uses Docusaurus 3 and is part of the repository's Vite+ monorepo.
 
 ### Installation
 
