@@ -1,10 +1,9 @@
 ---
 title: My Experience Working as a Meta (previously Facebook) Engineer
 slug: my-experience-working-as-a-meta-facebook-engineer
-author: Yangshun Tay
-author_title: Engineering Lead at Meta
-author_url: https://github.com/yangshun
-author_image_url: https://github.com/yangshun.png
+authors:
+  - key: yangshun
+    title: Engineering Lead at Meta
 tags: [career, facebook, meta]
 image: /social/blog/my-experience-working-as-a-meta-facebook-engineer.png
 hide_table_of_contents: true

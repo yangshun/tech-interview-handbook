@@ -2,10 +2,9 @@
 title: Front End vs. Back End System Design Interviews
 slug: front-end-vs-back-end-system-design-interviews
 image: /social/blog/front-end-vs-back-end-system-design-interviews.png
-author: Zhenghao He
-author_title: Senior Software Engineer at Instacart, ex-Amazon
-author_url: https://twitter.com/he_zhenghao
-author_image_url: /img/authors/zhenghao.jpg
+authors:
+  - key: zhenghao
+    title: Senior Software Engineer at Instacart, ex-Amazon
 tags: [front end, back end, system design, interview]
 hide_table_of_contents: true
 ---

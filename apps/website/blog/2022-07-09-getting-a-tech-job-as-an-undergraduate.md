@@ -2,10 +2,9 @@
 title: Getting a Tech Job as an Undergraduate
 slug: getting-a-tech-job-as-an-undergraduate
 image: /social/blog/getting-a-tech-job-as-an-undergraduate.png
-author: Melody Yun
-author_title: RCG Software Engineer at PayPal
-author_url: https://github.com/caramelmelmel
-author_image_url: https://github.com/caramelmelmel.png
+authors:
+  - key: melody
+    title: RCG Software Engineer at PayPal
 tags: [undergraduate, career, job search]
 hide_table_of_contents: true
 ---

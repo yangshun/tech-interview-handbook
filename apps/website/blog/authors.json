@@ -1,0 +1,31 @@
+{
+  "yangshun": {
+    "name": "Yangshun Tay",
+    "url": "https://github.com/yangshun",
+    "imageURL": "https://github.com/yangshun.png",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/yangshun",
+      "twitter": "yangshunz"
+    }
+  },
+  "raivat": {
+    "name": "Raivat Shah",
+    "url": "https://github.com/raivatshah",
+    "imageURL": "https://github.com/raivatshah.png"
+  },
+  "kai": {
+    "name": "Kai Li",
+    "url": "https://github.com/li-kai",
+    "imageURL": "https://github.com/li-kai.png"
+  },
+  "zhenghao": {
+    "name": "Zhenghao He",
+    "url": "https://twitter.com/he_zhenghao",
+    "imageURL": "/img/authors/zhenghao.jpg"
+  },
+  "melody": {
+    "name": "Melody Yun",
+    "url": "https://github.com/caramelmelmel",
+    "imageURL": "https://github.com/caramelmelmel.png"
+  }
+}

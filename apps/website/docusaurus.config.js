@@ -226,10 +226,10 @@ module.exports = {
           trackingID: 'G-9F86L298EX',
         },
         blog: {
+          authorsMapPath: 'authors.json',
           blogSidebarCount: 15,
           readingTime: ({ content }) => estimateMinutes(content),
-          // Bylines reflect each author's role at publication. Previews use descriptions.
-          onInlineAuthors: 'ignore',
+          // Listing cards use post descriptions.
           onUntruncatedBlogPosts: 'ignore',
           feedOptions: {
             // Keep existing RSS and Atom IDs stable when links gain trailing slashes.
@@ -258,6 +258,7 @@ module.exports = {
             '/search/',
             '/resume-overview/',
             '/blog/archive/',
+            '/blog/authors/',
           ],
         },
       },

@@ -2,10 +2,9 @@
 title: A Glimpse into Front End Interviews
 slug: a-glimpse-into-front-end-interviews
 image: /social/blog/a-glimpse-into-front-end-interviews.png
-author: Kai Li
-author_title: Software Engineer at Stripe, ex-Quora
-author_url: https://github.com/li-kai
-author_image_url: https://github.com/li-kai.png
+authors:
+  - key: kai
+    title: Software Engineer at Stripe, ex-Quora
 tags: [front end, leetcode]
 hide_table_of_contents: true
 ---

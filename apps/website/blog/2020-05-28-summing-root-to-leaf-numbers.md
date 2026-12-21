@@ -2,10 +2,9 @@
 title: Summing Root To Leaf Numbers
 slug: summing-root-to-leaf-numbers
 image: /social/blog/summing-root-to-leaf-numbers.png
-author: Raivat Shah
-author_title: Student at NUS Computing
-author_url: https://github.com/raivatshah
-author_image_url: https://github.com/raivatshah.png
+authors:
+  - key: raivat
+    title: Student at NUS Computing
 tags: [leetcode, trees, problem-solving]
 hide_table_of_contents: true
 ---

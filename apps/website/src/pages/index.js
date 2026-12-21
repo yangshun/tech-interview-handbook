@@ -15,7 +15,8 @@ import {
 import TopicDirectory from '@site/src/components/workbook/TopicDirectory';
 import GitHubButton from '@site/src/components/github-stars';
 import { PracticeVideo } from '@site/src/components/practice-demo';
-import { authorUrl, repositoryUrl, discordUrl } from '@site/src/data/links';
+import authors from '@site/blog/authors.json';
+import { repositoryUrl, discordUrl } from '@site/src/data/links';
 import { algorithmTopics } from '@site/src/data/algorithmTopics';
 import successStories from '@site/src/data/successStories';
 
@@ -26,9 +27,9 @@ const firstCommitUrl = `${repositoryUrl}/commit/2182a70770d6df87b6bd36de3fe04314
 const published = '2017-09-20';
 const author = {
   '@type': 'Person',
-  name: 'Yangshun Tay',
-  url: authorUrl,
-  sameAs: ['https://github.com/yangshun', 'https://www.yangshuntay.com/'],
+  name: authors.yangshun.name,
+  url: authors.yangshun.socials.linkedin,
+  sameAs: [authors.yangshun.url, 'https://www.yangshuntay.com/'],
 };
 
 export default function Home() {
@@ -82,7 +83,7 @@ function HeroSection() {
           <h1 className="hero__title">{siteConfig.title}</h1>
           <p className={styles.heroSubtitle}>{siteConfig.tagline}</p>
           <p className={styles.byline}>
-            By <Link href={authorUrl}>{author.name}</Link>, creator of{' '}
+            By <Link href={author.url}>{author.name}</Link>, creator of{' '}
             <Link href={BLIND_75_URL}>Blind 75</Link> and{' '}
             <Link href="https://www.techinterviewhandbook.org/grind75/">
               Grind 75
@@ -244,7 +245,7 @@ function AuthorSection() {
           Meet the <span className={styles.highlight}>author</span>
         </h2>
         <p>
-          Hi, I’m <Link href={authorUrl}>{author.name}</Link>, a former staff
+          Hi, I’m <Link href={author.url}>{author.name}</Link>, a former staff
           engineer at Meta. I created Blind&nbsp;75 and Grind&nbsp;75 to help
           you choose which coding problems to practice.
         </p>

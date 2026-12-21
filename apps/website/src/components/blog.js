@@ -72,7 +72,7 @@ const covers = {
 };
 
 export function authorImage(author) {
-  return author?.imageURL === 'https://github.com/yangshun.png'
+  return author?.key === 'yangshun'
     ? '/img/authors/yangshun.webp'
     : author?.imageURL;
 }

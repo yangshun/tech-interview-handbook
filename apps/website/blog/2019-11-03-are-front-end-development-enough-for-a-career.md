@@ -2,11 +2,9 @@
 title: Are Front End Development Skills Enough for a Career?
 slug: are-front-end-development-skills-enough-for-a-career
 image: /social/blog/are-front-end-development-skills-enough-for-a-career.png
-author: Yangshun Tay
-author_title: Front End Engineer at Facebook
-author_url: https://github.com/yangshun
-author_image_url: https://github.com/yangshun.png
-author_twitter: yangshunz
+authors:
+  - key: yangshun
+    title: Front End Engineer at Facebook
 tags: [front end, career]
 hide_table_of_contents: true
 ---

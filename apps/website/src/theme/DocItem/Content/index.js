@@ -4,7 +4,8 @@ import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import { useDateTimeFormat } from '@docusaurus/theme-common/internal';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import MDXContent from '@theme/MDXContent';
-import { authorUrl, repositoryUrl } from '@site/src/data/links';
+import authors from '@site/blog/authors.json';
+import { repositoryUrl } from '@site/src/data/links';
 import { guides } from '@site/src/data/workbook';
 import { ChapterHeading } from '@site/src/components/workbook/chapter';
 import {
@@ -27,14 +28,14 @@ function ChapterDetails() {
   return (
     <div className={styles.details}>
       <span className={styles.byline}>
-        <Link className="book-link" href={authorUrl}>
+        <Link className="book-link" href={authors.yangshun.socials.linkedin}>
           <img
             src={useBaseUrl('img/authors/yangshun.webp')}
             width={26}
             height={26}
             alt=""
           />
-          Yangshun Tay
+          {authors.yangshun.name}
         </Link>{' '}
         and{' '}
         <Link
