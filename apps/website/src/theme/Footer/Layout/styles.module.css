@@ -110,6 +110,7 @@ html[data-theme='dark'] .footer {
 
 .footer :global(.footer__link-item) {
   display: inline-block;
+  width: auto;
   padding-block: 0.375rem;
   line-height: 1.45;
   text-wrap: pretty;

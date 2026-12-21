@@ -1,7 +1,7 @@
 import React from 'react';
 import ReadingProgress from '@site/src/components/workbook/reading-progress';
 import { useChapter } from '@site/src/components/workbook/chapter';
-import { useDoc } from '@docusaurus/theme-common/internal';
+import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import DocItemPaginator from '@theme/DocItem/Paginator';
 import DocVersionBanner from '@theme/DocVersionBanner';
 import DocVersionBadge from '@theme/DocVersionBadge';

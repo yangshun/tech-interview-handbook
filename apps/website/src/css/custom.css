@@ -81,7 +81,7 @@ a:is(:hover, :focus-visible) {
   .avatar__name a,
   main
     :is(.book-prose, p, figcaption)
-    a:not(.button, .hash-link, [rel~='sponsored'])
+    a:not(:is(.button, .hash-link, [rel~='sponsored']))
 ) {
   color: var(--book-ink);
   font-weight: 620;
@@ -249,6 +249,14 @@ div[role='banner'] {
   box-shadow: none;
   color: inherit;
   padding-bottom: 0;
+}
+
+/* Keep the Algolia attribution on one line beside the results count. */
+.search-page-wrapper .col--4 > span {
+  font-size: 0.75rem;
+  line-height: 1.7rem;
+  white-space: nowrap;
+  color: var(--ifm-font-color-base);
 }
 
 :is(a, button, summary):focus-visible,

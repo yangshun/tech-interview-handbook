@@ -2,10 +2,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {
   default: ssrTemplate,
-} = require('@docusaurus/core/lib/webpack/templates/ssr.html.template');
+} = require('@docusaurus/core/lib/ssg/ssgTemplate.html');
 const { themes } = require('prism-react-renderer');
 
 // Compute reading times at build time. Study estimates include practice as well.
+function estimateMinutes(text) {
+  return Math.max(1, Math.ceil(text.trim().split(/\s+/).length / 200));
+}
+
 function readingMinutes() {
   const root = path.join(__dirname, 'contents');
   const result = {};
@@ -20,10 +24,8 @@ function readingMinutes() {
     const body = markdown
       .replace(/^---[\s\S]*?\n---/, '')
       .replace(/<[^>]*>|\]\([^)]*\)/g, ' ');
-    result['@site/contents/' + file.split(path.sep).join('/')] = Math.max(
-      1,
-      Math.ceil(body.trim().split(/\s+/).length / 200),
-    );
+    result['@site/contents/' + file.split(path.sep).join('/')] =
+      estimateMinutes(body);
   }
   return result;
 }
@@ -225,6 +227,20 @@ module.exports = {
         },
         blog: {
           blogSidebarCount: 15,
+          readingTime: ({ content }) => estimateMinutes(content),
+          // Bylines reflect each author's role at publication. Previews use descriptions.
+          onInlineAuthors: 'ignore',
+          onUntruncatedBlogPosts: 'ignore',
+          feedOptions: {
+            // Keep existing RSS and Atom IDs stable when links gain trailing slashes.
+            async createFeedItems({ defaultCreateFeedItems, ...params }) {
+              const items = await defaultCreateFeedItems(params);
+              return items.map((item) => ({
+                ...item,
+                id: item.id.replace(/\/$/, ''),
+              }));
+            },
+          },
         },
         sitemap: {
           ignorePatterns: [

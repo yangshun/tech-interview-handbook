@@ -1,4 +1,5 @@
 import React from 'react';
+import { useDateTimeFormat } from '@docusaurus/theme-common/internal';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { RiTimeLine } from 'react-icons/ri';
 
@@ -87,6 +88,20 @@ export function usePostCover({ frontMatter }) {
     className: `chapter-${chapter}`,
     src: useBaseUrl(`img/chapters/${art}.svg`),
   };
+}
+
+export function PostDate({ date, itemProp }) {
+  const dateFormat = useDateTimeFormat({
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  return (
+    <time itemProp={itemProp} dateTime={date}>
+      {dateFormat.format(new Date(date))}
+    </time>
+  );
 }
 
 export function PostLabel({ topic, readingTime }) {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useDocsSidebar } from '@docusaurus/theme-common/internal';
+import { useDocsSidebar } from '@docusaurus/plugin-content-docs/client';
 import {
   illustration,
   sidebarLinks,

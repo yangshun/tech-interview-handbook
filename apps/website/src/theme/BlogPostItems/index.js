@@ -4,20 +4,13 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {
   authorImage,
+  PostDate,
   PostLabel,
   usePostCover,
 } from '@site/src/components/blog';
 
 function PostPreview({ post, featured, heading: Heading }) {
-  const {
-    title,
-    permalink,
-    authors,
-    description,
-    date,
-    formattedDate,
-    readingTime,
-  } = post;
+  const { title, permalink, authors, description, date, readingTime } = post;
   const cover = usePostCover(post);
   const avatar = useBaseUrl(authorImage(authors[0]));
   return (
@@ -51,9 +44,7 @@ function PostPreview({ post, featured, heading: Heading }) {
               {url ? <Link href={url}>{name}</Link> : name}
             </span>
           ))}
-          <time itemProp="datePublished" dateTime={date}>
-            {formattedDate}
-          </time>
+          <PostDate date={date} itemProp="datePublished" />
         </div>
       </div>
     </article>

@@ -3,7 +3,7 @@ import {
   useDoc,
   useDocsSidebar,
   isActiveSidebarItem,
-} from '@docusaurus/theme-common/internal';
+} from '@docusaurus/plugin-content-docs/client';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { RiTimeLine } from 'react-icons/ri';

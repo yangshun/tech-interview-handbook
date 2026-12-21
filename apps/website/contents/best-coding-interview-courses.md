@@ -5,6 +5,7 @@ title: Best coding interview courses
 description: Best courses to take to prepare for your coding interviews
 sidebar_label: 🔥 Best interview courses
 keywords: [algorithm, coding, interview, questions]
+toc_max_heading_level: 2
 ---
 
 If you prefer courses where the learning is more structured, here are a few recommendations. **In no way is taking online courses a must in order to pass interviews.**

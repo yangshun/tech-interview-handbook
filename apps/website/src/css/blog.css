@@ -274,7 +274,6 @@ html[data-theme='dark'] .blog-illustration {
 }
 .blog-byline .avatar {
   --ifm-avatar-photo-size: 2.5rem;
-  margin-bottom: 0 !important;
 }
 .blog-byline .avatar__subtitle {
   font-size: 0.8125rem;
@@ -287,6 +286,9 @@ html[data-theme='dark'] .blog-illustration {
 }
 .blog-main .pagination-nav__link:hover {
   border-color: var(--book-ink);
+}
+.blog-main .pagination-nav__sublabel {
+  text-transform: capitalize;
 }
 .blog-main .pagination-nav__label {
   color: var(--book-ink);

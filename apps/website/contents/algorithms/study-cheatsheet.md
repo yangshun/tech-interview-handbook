@@ -5,6 +5,7 @@ title: Data structures and algorithms study cheatsheets for coding interviews
 description: Study guides for coding interviews with focus on data structures and algorithms, including practice questions, techniques, time complexity and recommended resources
 keywords: [coding interview algorithms, coding interview data structures]
 sidebar_label: Introduction
+toc_max_heading_level: 2
 ---
 
 import InDocAd from '../\_components/InDocAd';

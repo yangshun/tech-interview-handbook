@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
-import { useDoc } from '@docusaurus/theme-common/internal';
+import { useDoc } from '@docusaurus/plugin-content-docs/client';
+import { useDateTimeFormat } from '@docusaurus/theme-common/internal';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import MDXContent from '@theme/MDXContent';
 import { authorUrl, repositoryUrl } from '@site/src/data/links';
@@ -15,7 +16,14 @@ import styles from './styles.module.css';
 
 function ChapterDetails() {
   const { metadata } = useDoc();
-  const { lastUpdatedAt, lastUpdatedBy, formattedLastUpdatedAt } = metadata;
+  const { lastUpdatedAt, lastUpdatedBy } = metadata;
+  const updatedAt = lastUpdatedAt && new Date(lastUpdatedAt);
+  const dateFormat = useDateTimeFormat({
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
   return (
     <div className={styles.details}>
       <span className={styles.byline}>
@@ -35,11 +43,11 @@ function ChapterDetails() {
           contributors
         </Link>
       </span>
-      {lastUpdatedAt && formattedLastUpdatedAt && (
+      {updatedAt && (
         <time
-          dateTime={new Date(lastUpdatedAt * 1000).toISOString()}
+          dateTime={updatedAt.toISOString()}
           title={lastUpdatedBy && `Last updated by ${lastUpdatedBy}`}>
-          Updated {formattedLastUpdatedAt}
+          Updated {dateFormat.format(updatedAt)}
         </time>
       )}
       <ReadButton />

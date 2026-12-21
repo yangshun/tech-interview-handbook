@@ -7,6 +7,7 @@ description: The best practice questions to prepare for algorithmic coding inter
 keywords: [algorithm, coding, interview, questions, leetcode, blind 75]
 displayed_sidebar: docs
 pagination_next: coding-interview-cheatsheet
+toc_max_heading_level: 2
 ---
 
 import AlgorithmCourses from './\_courses/AlgorithmCourses.md'
