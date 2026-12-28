@@ -2,6 +2,7 @@
   --ink: #211f33;
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   padding: 20px 18px 24px;
   border-radius: 20px;
@@ -202,6 +203,7 @@
 .stepNote {
   margin-left: auto;
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .skipped {
@@ -224,7 +226,7 @@
   color: #17151f;
   font-weight: 720;
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .added .stepNote {
@@ -233,6 +235,30 @@
   background: var(--ink);
   color: #fff;
   font-weight: 700;
+}
+
+/* The narrowest phones: keeps the new step on one line down to 360px. */
+@container (max-width: 345px) {
+  .partner {
+    font-size: 14px;
+  }
+
+  .planTitle,
+  .step {
+    padding-inline: 11px;
+  }
+
+  .step {
+    gap: 8px;
+  }
+
+  .added {
+    font-size: 15.5px;
+  }
+
+  .added .stepNote {
+    padding-inline: 7px;
+  }
 }
 
 @container (min-width: 900px) {
