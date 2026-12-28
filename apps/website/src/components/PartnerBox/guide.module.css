@@ -273,6 +273,13 @@
   bottom: 9px;
 }
 
+/* Keeps the last note clear of the "Example" label in the corner. */
+.row:last-child .note::after {
+  content: '';
+  display: inline-block;
+  width: 54px;
+}
+
 .pattern .example {
   font-weight: 650;
 }
@@ -438,7 +445,8 @@
     bottom: 12px;
   }
 
-  .pattern .example {
+  .pattern .example,
+  .pattern .row:last-child .note::after {
     display: none;
   }
 
