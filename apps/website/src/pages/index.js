@@ -12,6 +12,7 @@ import {
   RiDoubleQuotesL,
 } from 'react-icons/ri';
 
+import PartnerBox from '@site/src/components/PartnerBox';
 import TopicDirectory from '@site/src/components/workbook/TopicDirectory';
 import GitHubButton from '@site/src/components/github-stars';
 import { PracticeVideo } from '@site/src/components/practice-demo';
@@ -61,10 +62,13 @@ export default function Home() {
       </Head>
       <main className={styles.home}>
         <HeroSection />
+        <div className={styles.container}>
+          <PartnerBox name="home" />
+        </div>
         <HandbookStats />
         <TopicsSection />
-        <AuthorSection />
         <GreatFrontEndSection />
+        <AuthorSection />
         <StudySection />
         <SuccessStoriesSection />
         <GetInvolvedSection />

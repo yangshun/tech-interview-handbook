@@ -4,6 +4,24 @@ const {
   default: ssrTemplate,
 } = require('@docusaurus/core/lib/ssg/ssgTemplate.html');
 const { themes } = require('prism-react-renderer');
+const { PARTNER_BOXES_ARE_LIVE } = require('./src/components/PartnerBox/boxes');
+
+// Before anything shows, pick the one visit in five that keeps the page without
+// our interview prep partner's boxes.
+function partnerHoldback() {
+  return {
+    name: 'partner-holdback',
+    injectHtmlTags: () => ({
+      headTags: [
+        {
+          tagName: 'script',
+          innerHTML:
+            "if(Math.random()<0.2)document.documentElement.dataset.partner='off'",
+        },
+      ],
+    }),
+  };
+}
 
 // Compute reading times at build time. Study estimates include practice as well.
 function estimateMinutes(text) {
@@ -23,6 +41,8 @@ function readingMinutes() {
     const markdown = fs.readFileSync(path.join(root, file), 'utf8');
     const body = markdown
       .replace(/^---[\s\S]*?\n---/, '')
+      // Keep the partner's box from changing a guide's reading time.
+      .replace(/<PartnerBox[^>]*>/g, '')
       .replace(/<[^>]*>|\]\([^)]*\)/g, ' ');
     result['@site/contents/' + file.split(path.sep).join('/')] =
       estimateMinutes(body);
@@ -265,6 +285,7 @@ module.exports = {
     ],
   ],
   plugins: [
+    PARTNER_BOXES_ARE_LIVE && partnerHoldback,
     [
       '@docusaurus/plugin-google-gtag',
       {

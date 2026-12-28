@@ -1,0 +1,49 @@
+.box {
+  container-type: inline-size;
+}
+
+.guide {
+  margin-block: 2rem;
+}
+
+:global(html[data-partner='off']) .box,
+:global(html:not([data-partner='off'])) .today {
+  display: none;
+}
+
+.today {
+  display: contents;
+}
+
+/* Cover the box's area without moving the page, to count who reaches it. */
+.heldBack {
+  position: relative;
+}
+
+.heldBack > div {
+  position: absolute;
+  width: 100%;
+  container-type: inline-size;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.guideSpot {
+  height: 28rem;
+}
+
+.homeSpot {
+  height: 36rem;
+}
+
+@container (min-width: 600px) {
+  .guideSpot {
+    height: 18rem;
+  }
+}
+
+@container (min-width: 900px) {
+  .homeSpot {
+    height: 19rem;
+  }
+}

@@ -1,0 +1,476 @@
+.inner {
+  --ink: #211f33;
+  --muted: #5d5a70;
+  --line: #e4e2ee;
+  --mark: #fff1b8;
+  padding: 18px 16px;
+  border-radius: 18px;
+  background: #dcf8e6;
+  color: #252239;
+  font-size: 15px;
+  line-height: 1.48;
+  overflow-wrap: normal;
+}
+
+:global(html[data-theme='dark']) .inner {
+  background: #8fe0ae;
+}
+
+.partner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+
+.partner b {
+  font-size: 1.1em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #17151f;
+  color: #fff;
+}
+
+.mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.headline {
+  margin: 0;
+  padding-top: 11px;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.17;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.picture {
+  position: relative;
+  margin-top: 15px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.42;
+}
+
+.action {
+  padding-top: 16px;
+}
+
+.copy {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 46px;
+  margin-top: 14px;
+  padding: 0 14px;
+  border: 2px solid var(--edge, #211f33);
+  border-radius: 10px;
+  background: #08ec63;
+  box-shadow: 2px 2px 0 var(--edge, #211f33);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.button,
+.button:hover {
+  color: #17151f;
+  text-decoration: none;
+}
+
+:global(html[data-theme='dark']) .button {
+  --edge: #0b0a10;
+}
+
+.button:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #211f33;
+}
+
+.button:focus-visible {
+  outline: 3px solid #6565d5;
+  outline-offset: 2px;
+}
+
+.button svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.example {
+  position: absolute;
+  right: 13px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--badge);
+  color: var(--ink);
+  line-height: 1;
+}
+
+.green {
+  --badge: #08ec63;
+}
+
+.yellow {
+  --badge: #ffe08a;
+}
+
+/* A line of code and what is wrong with it. */
+.codeLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 14px;
+  padding: 11px 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.source {
+  color: var(--ink);
+  font:
+    600 14px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre;
+}
+
+.passes {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #0b7a42;
+  font-weight: 700;
+}
+
+.verdict {
+  position: relative;
+  padding: 11px 74px 11px 14px;
+  border-top: 2px solid var(--ink);
+  background: #ffe3e9;
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.verdict b {
+  color: #a3123a;
+  font-weight: 750;
+}
+
+.code .example {
+  top: 12px;
+  right: 14px;
+  color: #5d4550;
+}
+
+/* Three topics, questions or rounds. */
+.rows {
+  --badge: #e2dcff;
+  display: grid;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 14px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+.row + .row {
+  border-top: 1.5px solid var(--line);
+}
+
+.row b {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.row .badge {
+  width: 25px;
+  height: 25px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.skipped {
+  --badge: #ffd9e1;
+}
+
+.skipped b {
+  color: var(--muted);
+  font-weight: 650;
+  text-decoration: line-through 2px #ee4a6d;
+}
+
+.tag {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--mark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.pattern .note {
+  color: #4b3fae;
+  font-weight: 650;
+}
+
+.rows .example {
+  bottom: 9px;
+}
+
+.pattern .example {
+  font-weight: 650;
+}
+
+/* A hint beside the answer. */
+.hint {
+  display: grid;
+}
+
+.hintText,
+.answer {
+  padding: 10px 14px 11px;
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.hint b {
+  display: block;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.hintText {
+  position: relative;
+  background: var(--mark);
+}
+
+.answer {
+  border-top: 2px dashed #8b889c;
+  color: var(--muted);
+}
+
+.hint .example {
+  top: 11px;
+}
+
+/* A question that comes back until interview day. */
+.days {
+  --badge: #ffd9e1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 14px 6px 28px;
+  text-align: center;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+.step + .step::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* The last step's label sits in the corner of the picture. */
+.step:last-child {
+  position: static;
+}
+
+.step:last-child::after {
+  top: 30px;
+  right: 12.5%;
+  width: 25%;
+}
+
+.step .badge {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 7px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.step .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.step b {
+  padding: 0 3px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.step .note {
+  color: var(--muted);
+}
+
+.days .example {
+  bottom: 9px;
+}
+
+@container (min-width: 600px) {
+  .inner {
+    padding: 20px 24px 22px;
+  }
+
+  .headline {
+    font-size: 25px;
+  }
+
+  .picture {
+    margin-top: 16px;
+  }
+
+  .action {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-top: 18px;
+  }
+
+  .copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .button {
+    flex: none;
+    min-height: 42px;
+    margin: 0;
+    padding: 0 18px;
+    font-size: 15px;
+  }
+
+  .codeLine,
+  .verdict {
+    padding: 11px 16px;
+  }
+
+  .code .example {
+    right: 16px;
+  }
+
+  .rows {
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .row {
+    padding: 12px 15px;
+  }
+
+  .row + .row {
+    border-top: 0;
+    border-left: 1.5px solid var(--line);
+  }
+
+  .rows .example {
+    bottom: 12px;
+  }
+
+  .pattern .example {
+    display: none;
+  }
+
+  .hint {
+    grid-template-columns: 1fr auto;
+  }
+
+  .hintText,
+  .answer {
+    padding: 11px 18px 12px 16px;
+  }
+
+  .answer {
+    border-top: 0;
+    border-left: 2px dashed #8b889c;
+  }
+
+  .days {
+    padding-bottom: 13px;
+    font-size: 14px;
+  }
+
+  .step {
+    font-size: 13.5px;
+  }
+
+  .step b {
+    font-size: 14.5px;
+  }
+
+  .days .example {
+    top: 11px;
+    bottom: auto;
+  }
+}
