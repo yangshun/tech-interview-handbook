@@ -18,14 +18,11 @@ import { PracticeVideo } from '@site/src/components/practice-demo';
 import authors from '@site/blog/authors.json';
 import { repositoryUrl, discordUrl } from '@site/src/data/links';
 import { algorithmTopics } from '@site/src/data/algorithmTopics';
-import { affiliateRel, isAffiliateLink } from '@site/src/data/affiliateLinks';
+import { affiliateRel } from '@site/src/data/affiliateLinks';
 import successStories from '@site/src/data/successStories';
 
 const BLIND_75_URL =
   'https://www.teamblind.com/post/New-Year-Gift---Curated-List-of-Top-75-LeetCode-Questions-to-Save-Your-Time-OaM1orEU';
-
-const RESUME_TEMPLATES_URL =
-  'https://www.faangtechleads.com?utm_source=techinterviewhandbook&utm_medium=referral&utm_content=homepage&aff=1e80c401fe7e2';
 
 const firstCommitUrl = `${repositoryUrl}/commit/2182a70770d6df87b6bd36de3fe043142955b0ce`;
 const published = '2017-09-20';
@@ -216,8 +213,8 @@ function TopicsSection() {
       <p className={styles.resumeLink}>
         Working on your résumé?{' '}
         <Link
-          href={RESUME_TEMPLATES_URL}
-          {...(isAffiliateLink(RESUME_TEMPLATES_URL) && { rel: affiliateRel })}
+          href="https://www.faangtechleads.com?utm_source=techinterviewhandbook&utm_medium=referral&utm_content=homepage&aff=1e80c401fe7e2"
+          rel={affiliateRel}
           className="book-link"
           onClick={() =>
             window.gtag?.('event', 'faangtechleads.homepage.click')
