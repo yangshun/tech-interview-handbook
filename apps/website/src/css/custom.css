@@ -74,6 +74,7 @@ a:is(:hover, :focus-visible) {
   --link-tint-on-hover: var(--handbook-link-tint);
 }
 
+/* Skip only the ad cards, by their exact rel: affiliate links in text keep this style. */
 :is(
   main .book-link,
   .theme-edit-this-page,
@@ -81,7 +82,7 @@ a:is(:hover, :focus-visible) {
   .avatar__name a,
   main
     :is(.book-prose, p, figcaption)
-    a:not(:is(.button, .hash-link, [rel~='sponsored']))
+    a:not(:is(.button, .hash-link, [rel='noopener sponsored']))
 ) {
   color: var(--book-ink);
   font-weight: 620;
