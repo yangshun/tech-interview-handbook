@@ -87,6 +87,8 @@ When a given sequence is in a sorted order (be it ascending or descending), usin
 
 [Counting sort](https://en.wikipedia.org/wiki/Counting_sort) is a non-comparison-based sort you can use on numbers where you know the range of values beforehand. Examples: [H-Index](https://leetcode.com/problems/h-index/)
 
+<PartnerBox name="sorting-searching" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

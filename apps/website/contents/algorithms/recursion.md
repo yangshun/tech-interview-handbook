@@ -75,6 +75,8 @@ Many algorithms relevant in coding interviews make heavy use of recursion - bina
 
 In some cases, you may be computing the result for previously computed inputs. Let's look at the Fibonacci example again. `fib(5)` calls `fib(4)` and `fib(3)`, and `fib(4)` calls `fib(3)` and `fib(2)`. `fib(3)` is being called twice! If the value for `fib(3)` is memoized and used again, that greatly improves the efficiency of the algorithm and the time complexity becomes O(n).
 
+<PartnerBox name="recursion" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

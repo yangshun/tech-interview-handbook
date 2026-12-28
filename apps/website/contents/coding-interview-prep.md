@@ -44,13 +44,15 @@ I have collated evaluation criteria across top tech companies and generalized th
 
 Read more about [how you should behave in a coding interview to display hire signals](./coding-interview-cheatsheet.md).
 
-<InDocAd />
+<HeldBackOnly><InDocAd /></HeldBackOnly>
 
 ## How to best prepare for a coding interview?
 
 LeetCode by itself is actually not enough to prepare you well for your coding interviews. Diving straight into LeetCode and thinking you can complete all of the thousands of questions is a bad use of your time and will never prepare you as well as a structured approach.
 
 Given 30 min per question and an average of 3 hours practice a day, the average person will only manage to complete 160 questions within 3-4 weeks, and may not internalize the right approach or remember the questions they have practiced before.
+
+<PartnerBox name="coding-prep" />
 
 Instead, this is how to prepare for your Software Engineer coding interview:
 

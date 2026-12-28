@@ -76,6 +76,8 @@ Transposing a matrix in Python is simply:
 transposed_matrix = [[matrix[i][j] for i in range(len(matrix))] for j in range(len(matrix[0]))]
 ```
 
+<PartnerBox name="matrix" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

@@ -31,6 +31,8 @@ Dynamic Programming (DP) is usually used to solve optimization problems. The onl
 
 Sometimes you do not need to store the whole DP table in memory, the last two values or the last two rows of the matrix will suffice.
 
+<PartnerBox name="dynamic-programming" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

@@ -138,6 +138,8 @@ When you are asked to traverse a tree by level, use breadth-first search.
 
 If the question involves summation of nodes along the way, be sure to check whether nodes can be negative.
 
+<PartnerBox name="tree" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

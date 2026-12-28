@@ -47,7 +47,7 @@ Regardless of the method used, the scoring bands are generally:
 
 Some companies may have a middle band for indecision when the interviewer feels that the candidate requires more assessment.
 
-<InDocAd />
+<PartnerBox name="rubrics"><InDocAd /></PartnerBox>
 
 ## How does your score impact the result?
 

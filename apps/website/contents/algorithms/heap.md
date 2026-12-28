@@ -57,6 +57,8 @@ If you see a top or lowest _k_ being mentioned in the question, it is usually a 
 
 If you require the top _k_ elements use a Min Heap of size _k_. Iterate through each element, pushing it into the heap (for python `heapq`, invert the value before pushing to find the max). Whenever the heap size exceeds _k_, remove the minimum element, that will guarantee that you have the _k_ largest elements.
 
+<PartnerBox name="heap" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

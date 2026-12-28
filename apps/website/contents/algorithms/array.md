@@ -109,6 +109,8 @@ If you are given a sequence and the interviewer asks for O(1) space, it might be
 
 This might be obvious, but traversing the array twice/thrice (as long as fewer than n times) is still O(n). Sometimes traversing the array more than once can help you solve the problem while keeping the time complexity to O(n).
 
+<PartnerBox name="array" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

@@ -34,6 +34,8 @@ import TopicDirectory from '@site/src/components/workbook/TopicDirectory';
 
 <TopicDirectory />
 
+<PartnerBox name="cheatsheet" />
+
 ## General interview tips
 
 Clarify any assumptions you made subconsciously. Many questions are under-specified on purpose.
@@ -69,7 +71,7 @@ Hash table is probably the most commonly used data structure for algorithm quest
 
 If you are cutting corners in your code, state that out loud to your interviewer and say what you would do in a non-interview setting (no time constraints). E.g., I would write a regex to parse this string rather than using `split()` which may not cover all cases.
 
-<InDocAd/>
+<HeldBackOnly><InDocAd /></HeldBackOnly>
 
 ## Recommended courses
 

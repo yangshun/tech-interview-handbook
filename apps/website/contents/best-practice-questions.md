@@ -37,11 +37,7 @@ When practicing, you are advised to treat it like a real coding interview and ch
 
 I've created a [LeetCode list](https://leetcode.com/list/9h4lgwl2) for the following questions (except the Premium ones). Feel free to use it to track your practice progress.
 
-:::tip Expert tip
-
-If you're running low on time, [AlgoMonster](https://shareasale.com/r.cfm?b=1873647&u=3114753&m=114505&urllink=&afftrack=) aims to help you ace the technical interview **in the shortest time possible**. By Google engineers, [AlgoMonster](https://shareasale.com/r.cfm?b=1873647&u=3114753&m=114505&urllink=&afftrack=) uses a data-driven approach to teach you most useful key question patterns and has contents to help you quickly revise basic data structures and algorithms. **Learn and understand patterns, not memorize answers!**
-
-:::
+<PartnerBox name="blind75" />
 
 ## Week 1 - Sequences
 
@@ -66,6 +62,12 @@ In week 1, we will warm up by doing a mix of easy and medium questions on arrays
 | :-- | --- | --- |
 | Maximum Product Subarray | Medium | [Link](https://leetcode.com/problems/maximum-product-subarray/) |
 | Search in Rotated Sorted Array | Medium | [Link](https://leetcode.com/problems/search-in-rotated-sorted-array/) |
+
+:::tip Expert tip
+
+If you're running low on time, [AlgoMonster](https://shareasale.com/r.cfm?b=1873647&u=3114753&m=114505&urllink=&afftrack=) aims to help you ace the technical interview **in the shortest time possible**. By Google engineers, [AlgoMonster](https://shareasale.com/r.cfm?b=1873647&u=3114753&m=114505&urllink=&afftrack=) uses a data-driven approach to teach you most useful key question patterns and has contents to help you quickly revise basic data structures and algorithms. **Learn and understand patterns, not memorize answers!**
+
+:::
 
 ## Week 2 - Data structures
 

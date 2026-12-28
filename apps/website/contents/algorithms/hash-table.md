@@ -61,6 +61,8 @@ _\* This is the average case, but in interviews we only care about the average c
 - Describe an implementation of a least-used cache, and big-O notation of it.
 - A question involving an API's integration with hash map where the buckets of hash map are made up of linked lists.
 
+<PartnerBox name="hash-table" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

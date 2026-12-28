@@ -52,6 +52,8 @@ Some helpful utility snippets:
 | Check if a number is a power of 2 | `(num & num - 1) == 0` or `(num & (-num)) == num` |
 | Swapping two variables | `num1 ^= num2; num2 ^= num1; num1 ^= num2` |
 
+<PartnerBox name="binary" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

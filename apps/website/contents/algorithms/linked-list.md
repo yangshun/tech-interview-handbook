@@ -117,6 +117,8 @@ Here are some common operations and how they can be achieved easily:
 - Swapping values of nodes - Just like arrays, just swap the value of the two nodes, there's no need to swap the `next` pointer
 - Combining two lists - attach the head of the second list to the tail of the first list
 
+<PartnerBox name="linked-list" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

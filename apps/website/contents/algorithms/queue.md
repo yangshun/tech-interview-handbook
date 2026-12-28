@@ -60,6 +60,8 @@ Most languages don't have a built-in Queue class which can be used, and candidat
 - Queue with one item
 - Queue with two items
 
+<PartnerBox name="queue" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._
