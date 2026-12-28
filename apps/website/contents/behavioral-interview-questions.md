@@ -87,6 +87,8 @@ Source: [Glassdoor](https://www.glassdoor.com/Interview/Airbnb-Interview-Questio
 
 ## Amazon Software Engineer behavioral interview questions
 
+At Amazon, each interviewer typically asks two or three behavioral questions based on its Leadership Principles. The company also advises against telling the same story twice, so prepare a different one for each question. The questions below are a start. Here's a [longer list of Amazon interview questions](https://www.loopstride.com/blog/amazon-interview-questions), which opens with the 19 that Amazon publishes itself.
+
 - How do you deal with a failed deadline?
 - Why do you want to work for Amazon?
 - Tell me about a situation where you had a conflict with a teammate.

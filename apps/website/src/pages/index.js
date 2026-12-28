@@ -19,6 +19,7 @@ import { PracticeVideo } from '@site/src/components/practice-demo';
 import authors from '@site/blog/authors.json';
 import { repositoryUrl, discordUrl } from '@site/src/data/links';
 import { algorithmTopics } from '@site/src/data/algorithmTopics';
+import { affiliateRel } from '@site/src/data/affiliateLinks';
 import successStories from '@site/src/data/successStories';
 
 const BLIND_75_URL =
@@ -217,6 +218,7 @@ function TopicsSection() {
         Working on your résumé?{' '}
         <Link
           href="https://www.faangtechleads.com?utm_source=techinterviewhandbook&utm_medium=referral&utm_content=homepage&aff=1e80c401fe7e2"
+          rel={affiliateRel}
           className="book-link"
           onClick={() =>
             window.gtag?.('event', 'faangtechleads.homepage.click')
