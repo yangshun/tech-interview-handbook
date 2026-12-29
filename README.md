@@ -36,6 +36,14 @@ Besides the usual algorithm questions, other **awesome** stuff includes:
 
 Help from you in contributing content would be very much appreciated!
 
+---
+
+<div align="center">
+  <h3>💡 You don’t have to study it all, just what companies ask now. Join the waitlist for <a href="https://www.loopstride.com/?utm_source=techinterviewhandbook&utm_medium=partner&utm_campaign=2026-12_waitlist&utm_content=github">Loopstride</a>, our interview prep partner 💡</h3>
+</div>
+
+---
+
 ## Why would you read this?
 
 This repository has **practical** content that covers all phases of a technical interview, from applying for a job to passing the interviews to offer negotiation. Technically competent candidates might still find the non-technical content helpful.
