@@ -23,6 +23,8 @@ function readingMinutes() {
     const markdown = fs.readFileSync(path.join(root, file), 'utf8');
     const body = markdown
       .replace(/^---[\s\S]*?\n---/, '')
+      // Keep the partner's box from changing a guide's reading time.
+      .replace(/<PartnerBox[^>]*>/g, '')
       .replace(/<[^>]*>|\]\([^)]*\)/g, ' ');
     result['@site/contents/' + file.split(path.sep).join('/')] =
       estimateMinutes(body);

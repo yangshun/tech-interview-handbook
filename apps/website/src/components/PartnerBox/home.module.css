@@ -1,0 +1,306 @@
+.inner {
+  --ink: #211f33;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  padding: 20px 18px 24px;
+  border-radius: 20px;
+  background: #fff2be;
+  color: #252239;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.partner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.partner b {
+  font-weight: 750;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #0b0b0f;
+  color: #fff;
+}
+
+.mark svg {
+  width: 21px;
+  height: 21px;
+}
+
+.headline {
+  margin: 0;
+  padding-top: 12px;
+  font-size: 25px;
+  font-weight: 760;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.copy {
+  margin: 0;
+  padding-top: 8px;
+  text-wrap: pretty;
+}
+
+.action {
+  padding-top: 16px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #08ec63;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.button,
+.button:hover {
+  color: #17151f;
+  text-decoration: none;
+}
+
+.button:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.button:focus-visible {
+  outline: 3px solid #6565d5;
+  outline-offset: 3px;
+}
+
+.button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.footnote {
+  margin: 0;
+  padding-top: 9px;
+  color: #6b6140;
+  font-size: 13px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.picture {
+  position: relative;
+}
+
+.insider {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.insider > svg {
+  flex: none;
+  width: 86px;
+  height: auto;
+}
+
+.quote {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 7px 11px;
+  border: 2.5px solid var(--ink);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 680;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.quote::after {
+  content: '';
+  position: absolute;
+  bottom: 18px;
+  left: -9px;
+  width: 13px;
+  height: 13px;
+  border: solid var(--ink);
+  border-width: 0 0 2.5px 2.5px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.arrow {
+  display: none;
+}
+
+.plan {
+  margin: 4px 4px 0 0;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.planTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 15.5px;
+}
+
+.example {
+  color: #6b6140;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  color: #5d5a70;
+  line-height: 1.3;
+}
+
+.step svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.plan .kept {
+  display: none;
+}
+
+.stepNote {
+  margin-left: auto;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.skipped {
+  color: #8b889b;
+}
+
+.skipped s {
+  text-decoration: line-through 2px #ee4a6d;
+}
+
+.skipped .stepNote {
+  color: #6f6c7e;
+  font-weight: 500;
+}
+
+.added {
+  padding-block: 11px;
+  border-top: 2px solid var(--ink);
+  background: #c9f9da;
+  color: #17151f;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.added .stepNote {
+  padding: 1px 9px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* The narrowest phones: keeps the new step on one line down to 360px. */
+@container (max-width: 345px) {
+  .partner {
+    font-size: 14px;
+  }
+
+  .planTitle,
+  .step {
+    padding-inline: 11px;
+  }
+
+  .step {
+    gap: 8px;
+  }
+
+  .added {
+    font-size: 15.5px;
+  }
+
+  .added .stepNote {
+    padding-inline: 7px;
+  }
+}
+
+@container (min-width: 900px) {
+  .inner {
+    grid-template-columns: 5.2fr 5.8fr;
+    gap: 26px;
+    align-items: center;
+    padding: 24px 34px;
+  }
+
+  .headline {
+    font-size: 32px;
+    line-height: 1.12;
+  }
+
+  .copy {
+    font-size: 17px;
+  }
+
+  .insider > svg {
+    width: 96px;
+  }
+
+  .quote {
+    max-width: 300px;
+    padding: 8px 13px;
+    font-size: 16px;
+  }
+
+  .plan {
+    margin: -6px 0 0 112px;
+  }
+
+  .arrow {
+    position: absolute;
+    top: 116px;
+    left: 26px;
+    display: block;
+    width: 80px;
+  }
+
+  .plan .kept {
+    display: flex;
+  }
+}
