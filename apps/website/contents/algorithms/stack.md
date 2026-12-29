@@ -60,6 +60,8 @@ Stacks are an important way of supporting nested or recursive function calls and
 
 TODO: Monotonic stacks -->
 
+<PartnerBox name="stack" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

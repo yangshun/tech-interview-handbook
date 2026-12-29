@@ -189,6 +189,8 @@ print(graph_topo_sort(4, [[0, 1], [0, 2], [2, 1], [3, 0]]))
 # [1, 2, 0, 3]
 ```
 
+<PartnerBox name="graph" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

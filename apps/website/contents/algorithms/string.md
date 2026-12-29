@@ -112,6 +112,8 @@ When a question is about counting the number of palindromes, a common trick is t
 - For substrings, you can terminate early once there is no match
 - For subsequences, use dynamic programming as there are overlapping subproblems. Check out [this question](https://leetcode.com/problems/longest-palindromic-subsequence/)
 
+<PartnerBox name="string" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

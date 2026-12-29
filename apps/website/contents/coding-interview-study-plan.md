@@ -96,7 +96,7 @@ Don't forget to apply behaviors from [coding interview best practices](./coding-
 | [Math](./algorithms/math.md) | Low | 1 hour |
 | [Geometry](./algorithms/geometry.md) | Low | 1 hour |
 
-<InDocAd />
+<PartnerBox name="study-plan"><InDocAd /></PartnerBox>
 
 ### Week 5 - 12: In-depth practice
 

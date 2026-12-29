@@ -49,6 +49,8 @@ Be familiar with implementing from scratch, a `Trie` class and its `add`, `remov
 
 Sometimes preprocessing a dictionary of words (given in a list) into a trie, will improve the efficiency of searching for a word of length k, among n words. Searching becomes O(k) instead of O(n).
 
+<PartnerBox name="trie" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

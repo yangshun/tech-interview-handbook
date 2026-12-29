@@ -120,7 +120,7 @@ Source: [Glassdoor](https://www.glassdoor.sg/Interview/ByteDance-Interview-Quest
 
 Source: [Glassdoor](https://www.glassdoor.com/Interview/Dropbox-Interview-Questions-E415350.htm)
 
-<InDocAd />
+<PartnerBox name="behavioral"><InDocAd /></PartnerBox>
 
 ## Hired Software Engineer behavioral interview questions
 

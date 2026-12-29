@@ -61,6 +61,8 @@ def merge_overlapping_intervals(a, b):
   return [min(a[0], b[0]), max(a[1], b[1])]
 ```
 
+<PartnerBox name="interval" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

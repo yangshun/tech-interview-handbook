@@ -56,6 +56,8 @@ Here's a [nice visualization](https://silentmatt.com/rectangle-intersection/). E
 - Given many points, find k points that are closest to the origin.
 - How would you triangulate a polygon?
 
+<PartnerBox name="geometry" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._

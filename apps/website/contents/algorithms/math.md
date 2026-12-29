@@ -57,6 +57,8 @@ When dealing with floating point numbers, take note of rounding mistakes. Consid
 
 If the question asks you to implement an operator such as power, square root or division and want it to be faster than O(n), some sort of doubling (fast exponentiation) or halving (binary search) is usually the approach to go. Examples: [Pow(x, n)](https://leetcode.com/problems/powx-n/), [Sqrt(x)](https://leetcode.com/problems/sqrtx/)
 
+<PartnerBox name="math" />
+
 ## Essential questions
 
 _These are essential questions to practice if you're studying for this topic._
