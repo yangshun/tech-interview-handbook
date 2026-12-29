@@ -44,7 +44,7 @@ I have collated evaluation criteria across top tech companies and generalized th
 
 Read more about [how you should behave in a coding interview to display hire signals](./coding-interview-cheatsheet.md).
 
-<HeldBackOnly><InDocAd /></HeldBackOnly>
+<WithoutPartnerBoxes><InDocAd /></WithoutPartnerBoxes>
 
 ## How to best prepare for a coding interview?
 

@@ -71,7 +71,7 @@ Hash table is probably the most commonly used data structure for algorithm quest
 
 If you are cutting corners in your code, state that out loud to your interviewer and say what you would do in a non-interview setting (no time constraints). E.g., I would write a regex to parse this string rather than using `split()` which may not cover all cases.
 
-<HeldBackOnly><InDocAd /></HeldBackOnly>
+<WithoutPartnerBoxes><InDocAd /></WithoutPartnerBoxes>
 
 ## Recommended courses
 
