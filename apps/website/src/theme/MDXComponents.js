@@ -1,5 +1,7 @@
 import MDXComponents from '@theme-original/MDXComponents';
-import PartnerBox, { HeldBackOnly } from '@site/src/components/PartnerBox';
+import PartnerBox, {
+  WithoutPartnerBoxes,
+} from '@site/src/components/PartnerBox';
 import { PracticeDemo } from '@site/src/components/practice-demo';
 import { PracticeProblem } from '@site/src/components/workbook/questions';
 import { WorkbookCheck } from '@site/src/components/workbook/review';
@@ -19,9 +21,9 @@ function MDXLink(props) {
 export default {
   ...MDXComponents,
   a: MDXLink,
-  HeldBackOnly,
   PartnerBox,
   PracticeDemo,
   PracticeProblem,
+  WithoutPartnerBoxes,
   WorkbookCheck,
 };
