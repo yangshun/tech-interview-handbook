@@ -1,4 +1,5 @@
 // The words in our interview prep partner's boxes, one box per page.
+// Grind 75's box has its own, in functions/grind75/partner-box.html.
 
 // False leaves every page as it is without the boxes.
 export const PARTNER_BOXES_ARE_LIVE = true;

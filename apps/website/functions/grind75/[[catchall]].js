@@ -1,13 +1,23 @@
+import { PARTNER_BOXES_ARE_LIVE } from '../../src/components/PartnerBox/boxes';
+import partnerBox from './partner-box.html';
+
 const SOURCE_HOST = 'https://grind75.pages.dev';
 
 export async function onRequest(context) {
   const { request } = context;
-  // Define the original and target paths
   const url = new URL(request.url);
-
-  // Rewrite to the new domain, preserving the original path and query string
   const newURL = SOURCE_HOST + url.pathname + url.search;
+  const response = await fetch(newURL, request);
 
-  // Fetch the content from the new domain
-  return await fetch(newURL, request);
+  const isPage = response.headers.get('content-type')?.startsWith('text/html');
+  if (!PARTNER_BOXES_ARE_LIVE || !isPage) {
+    return response;
+  }
+  return new HTMLRewriter()
+    .on('body', {
+      element(body) {
+        body.append(partnerBox, { html: true });
+      },
+    })
+    .transform(response);
 }

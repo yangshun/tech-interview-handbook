@@ -1,0 +1,515 @@
+<!--
+  Our interview prep partner's box, just above Grind 75's list of questions.
+  Grind 75 is an app of its own, so [[catchall]].js adds this to its pages.
+-->
+<style>
+  /* Grind 75's plain white look. */
+  .partner-box {
+    container-type: inline-size;
+    margin-bottom: 28px;
+  }
+
+  .partner-box .inner {
+    padding: 18px 16px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    font-size: 15px;
+    line-height: 1.48;
+  }
+
+  .partner-box .partner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
+
+  .partner-box .partner b {
+    color: #111827;
+    font-size: 1.1em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .partner-box .mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: #17151f;
+    color: #fff;
+  }
+
+  .partner-box .mark svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .partner-box .headline {
+    padding-top: 11px;
+    color: #111827;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.17;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .partner-box .picture {
+    margin-top: 15px;
+    overflow: hidden;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #111827;
+    line-height: 1.42;
+  }
+
+  .partner-box .action {
+    padding-top: 16px;
+  }
+
+  .partner-box .copy {
+    text-wrap: pretty;
+  }
+
+  .partner-box .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 46px;
+    margin-top: 14px;
+    padding: 0 14px;
+    border-radius: 6px;
+    background: #08ec63;
+    color: #17151f;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .partner-box .button:hover {
+    transform: translate(1px, 1px);
+  }
+
+  .partner-box .button svg {
+    flex: none;
+    width: 1.2em;
+    height: 1.2em;
+  }
+
+  .partner-box .button:focus-visible,
+  .partner-box .answers button:focus-visible {
+    outline: 3px solid #6565d5;
+    outline-offset: 2px;
+  }
+
+  /* The first visit's line of code, and what's wrong with it. */
+  .partner-box .code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px 14px;
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+  .partner-box code {
+    font:
+      600 14px/1.5 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    white-space: pre;
+  }
+
+  .partner-box .passes {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #0b7a42;
+    font-weight: 700;
+  }
+
+  .partner-box .passes svg,
+  .partner-box .reply svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .partner-box .verdict {
+    position: relative;
+    padding: 11px 74px 11px 14px;
+    border-top: 1px solid #d1d5db;
+    background: #ffe3e9;
+    font-size: 15px;
+    text-wrap: pretty;
+  }
+
+  .partner-box .verdict b {
+    color: #a3123a;
+    font-weight: 750;
+  }
+
+  .partner-box .example {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    color: #5d4550;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* A question they've solved. */
+  .partner-box .question {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 12px 14px;
+    font-size: 15.5px;
+  }
+
+  .partner-box .answers {
+    display: flex;
+    gap: 8px;
+  }
+
+  .partner-box .answers button {
+    min-height: 36px;
+    padding: 0 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .partner-box .answers button:hover {
+    background: #f3f4f6;
+  }
+
+  .partner-box .reply:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .partner-box .yes {
+    background: #cdf5dc;
+    color: #0a5f33;
+  }
+
+  .partner-box .not-sure {
+    background: #ffeab0;
+    color: #6f4100;
+  }
+
+  @container (min-width: 600px) {
+    .partner-box .inner {
+      padding: 20px 24px 22px;
+    }
+
+    .partner-box .headline {
+      font-size: 25px;
+    }
+
+    .partner-box .picture {
+      margin-top: 16px;
+    }
+
+    .partner-box .action {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-top: 18px;
+    }
+
+    .partner-box .copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .partner-box .button {
+      flex: none;
+      min-height: 42px;
+      margin: 0;
+      padding: 0 18px;
+      font-size: 15px;
+    }
+
+    .partner-box .code {
+      padding: 11px 16px;
+    }
+
+    .partner-box .verdict {
+      padding-left: 16px;
+    }
+
+    .partner-box .example {
+      right: 16px;
+    }
+  }
+
+  @container (min-width: 900px) {
+    .partner-box .inner {
+      padding: 26px 32px 28px;
+    }
+
+    .partner-box .partner {
+      gap: 9px;
+      font-size: 15px;
+    }
+
+    .partner-box .mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+
+    .partner-box .mark svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .partner-box .headline {
+      padding-top: 12px;
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    .partner-box .copy {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  }
+</style>
+
+<template id="partner-box">
+  <section
+    class="partner-box"
+    aria-label="Our interview prep partner"
+    data-nosnippet>
+    <div class="inner">
+      <p class="partner">
+        <span class="mark">
+          <svg viewBox="0 0 160 160" fill="currentColor" aria-hidden="true">
+            <g transform="translate(80 80) scale(.9) translate(-85.5 -78)">
+              <path
+                d="M52 4L77 23L50 107Q48 114 56 114H92L84 138H44Q16 138 25 110Z" />
+              <path
+                d="M119 152L94 133L121 49Q123 42 115 42H79L87 18H127Q155 18 146 46Z" />
+            </g>
+          </svg>
+        </span>
+        <span><b>Loopstride</b>, our interview prep partner</span>
+      </p>
+
+      <p class="headline" data-for="first-visit">
+        See where an interviewer would take points off your code
+      </p>
+      <div
+        class="picture"
+        data-for="first-visit"
+        role="img"
+        aria-label="An example. Your code, if target - x in rest:, passes all the tests but has points taken off. It rereads the list for every number.">
+        <p class="code">
+          <code>if target - x in rest:</code>
+          <span class="passes">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m3 8.6 3.2 3.2L13 4.8" />
+            </svg>
+            All tests pass
+          </span>
+        </p>
+        <p class="verdict">
+          <b>Points off:</b> It rereads the list for every number.
+          <span class="example">Example</span>
+        </p>
+      </div>
+
+      <p class="headline" data-for="solved">
+        Don’t lose the <span class="count"></span> you’ve already solved
+      </p>
+      <div class="picture question" data-for="solved">
+        <p>Could you still solve <b></b>?</p>
+        <div class="answers">
+          <button type="button" value="yes">Yes</button>
+          <button type="button" value="not-sure">Not sure</button>
+        </div>
+        <p class="reply yes" tabindex="-1" hidden>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="m3 8.6 3.2 3.2L13 4.8" />
+          </svg>
+          Loopstride would test you on a similar one
+        </p>
+        <p class="reply not-sure" tabindex="-1" hidden>
+          Loopstride would bring it back tomorrow
+        </p>
+      </div>
+
+      <div class="action">
+        <p class="copy" data-for="first-visit">
+          Loopstride is built with ex-interviewers. It’ll give you detailed
+          feedback like this on every coding question, then retest you on the
+          ones you miss.
+        </p>
+        <p class="copy" data-for="solved">
+          Loopstride will drill you on similar questions, and bring back the
+          ones you miss until you can solve them on your own.
+        </p>
+        <a
+          class="button"
+          href="https://www.loopstride.com/?utm_source=grind75&amp;utm_medium=partner&amp;utm_campaign=2026-12_waitlist"
+          target="_blank"
+          rel="noopener sponsored">
+          Join the waitlist
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16 8.4 7.4 17 6 15.6 14.6 7H7V5h11v11h-2V8.4Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+  (() => {
+    // Hardest first, and without Two Sum, which nobody forgets.
+    const questions = `
+      Minimum Window Substring, Serialize and Deserialize Binary Tree,
+      Trapping Rain Water, Find Median from Data Stream, Word Ladder,
+      Basic Calculator, Maximum Profit in Job Scheduling, Merge k Sorted Lists,
+      Largest Rectangle in Histogram, Maximum Subarray, Insert Interval,
+      01 Matrix, K Closest Points to Origin,
+      Longest Substring Without Repeating Characters, 3Sum,
+      Binary Tree Level Order Traversal, Clone Graph,
+      Evaluate Reverse Polish Notation, Course Schedule,
+      Implement Trie (Prefix Tree), Coin Change, Product of Array Except Self,
+      Min Stack, Validate Binary Search Tree, Number of Islands,
+      Rotting Oranges, Search in Rotated Sorted Array, Combination Sum,
+      Permutations, Merge Intervals, Lowest Common Ancestor of a Binary Tree,
+      Time Based Key-Value Store, Accounts Merge, Sort Colors, Word Break,
+      Partition Equal Subset Sum, String to Integer (atoi), Spiral Matrix,
+      Subsets, Binary Tree Right Side View, Longest Palindromic Substring,
+      Unique Paths, Construct Binary Tree from Preorder and Inorder Traversal,
+      Container With Most Water, Letter Combinations of a Phone Number,
+      Word Search, Find All Anagrams in a String, Minimum Height Trees,
+      Task Scheduler, LRU Cache, Kth Smallest Element in a BST,
+      Valid Parentheses, Merge Two Sorted Lists,
+      Best Time to Buy and Sell Stock, Valid Palindrome, Invert Binary Tree,
+      Valid Anagram, Binary Search, Flood Fill,
+      Lowest Common Ancestor of a Binary Search Tree, Balanced Binary Tree,
+      Linked List Cycle, Implement Queue using Stacks, First Bad Version,
+      Ransom Note, Climbing Stairs, Longest Palindrome, Reverse Linked List,
+      Majority Element, Add Binary, Diameter of Binary Tree,
+      Middle of the Linked List, Maximum Depth of Binary Tree,
+      Contains Duplicate
+    `
+      .trim()
+      .split(/,\s+/);
+
+    function toSlug(title) {
+      return title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/-$/, '');
+    }
+
+    // The questions marked as complete, as Grind 75 saves them.
+    const done = JSON.parse(localStorage.getItem('1:completedQuestions')) ?? [];
+    const question =
+      done.length >= 3 &&
+      questions.find((title) => done.includes(toSlug(title)));
+    const name = question ? 'solved' : 'first-visit';
+
+    const template = document.getElementById('partner-box');
+    const box = document.importNode(template.content, true).firstElementChild;
+    for (const part of box.querySelectorAll('[data-for]')) {
+      if (part.dataset.for !== name) {
+        part.remove();
+      }
+    }
+
+    if (question) {
+      box.querySelector('.count').textContent = done.length;
+      box.querySelector('.question b').textContent = question;
+    }
+    for (const button of box.querySelectorAll('.answers button')) {
+      button.addEventListener('click', () => {
+        const reply = box.querySelector(`.reply.${button.value}`);
+        reply.hidden = false;
+        button.parentElement.remove();
+        // Screen readers read out what gets the focus.
+        reply.focus({ preventScroll: true });
+      });
+    }
+
+    function sendEvent(action) {
+      const place = name.replace('-', '_');
+      window.gtag?.('event', `loopstride_grind75_${place}_${action}`);
+    }
+
+    const link = box.querySelector('.button');
+    link.href += `&utm_content=${name}`;
+    link.addEventListener('click', () => sendEvent('click'), { once: true });
+
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.intersectionRatio >= 0.5)) {
+          viewObserver.disconnect();
+          sendEvent('view');
+        }
+      },
+      { threshold: 0.5 },
+    );
+    viewObserver.observe(box);
+
+    // The list comes right after the bar with the menus that sort and group it.
+    function findList() {
+      const items = '[aria-label^="Mark "], [aria-label$=" section"]';
+      let bar = document.querySelector('select[name="questions_grouping"]');
+      while (bar && !bar.nextElementSibling?.querySelector(items)) {
+        bar = bar.parentElement;
+      }
+      return bar?.nextElementSibling;
+    }
+
+    // The page draws its list in the browser, and again after a visit to the
+    // FAQ. Without a list, there's no box.
+    function placeBox() {
+      if (!box.isConnected) {
+        findList()?.before(box);
+      }
+    }
+    new MutationObserver(placeBox).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+    placeBox();
+  })();
+</script>
