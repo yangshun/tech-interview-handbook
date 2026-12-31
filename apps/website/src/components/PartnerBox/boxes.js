@@ -1,7 +1,7 @@
 // The words in our interview prep partner's boxes, one box per page.
-// Grind 75's box has its own, in functions/grind75/partner-box.html.
+// Grind 75's is in its own app, in apps/grind75/src/components/ads/partner-card.tsx.
 
-// False leaves every page as it is without the boxes.
+// False leaves every page as it is without the boxes. Grind 75's isn't affected.
 export const PARTNER_BOXES_ARE_LIVE = true;
 
 const REVIEW =
