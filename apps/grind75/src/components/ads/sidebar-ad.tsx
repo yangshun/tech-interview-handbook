@@ -1,5 +1,7 @@
 import clsx from 'clsx';
 import React from 'react';
+import useIsBrowser from '../hooks/use-is-browser';
+import PartnerCard from './partner-card';
 
 type Prop = Readonly<{ position: string }>;
 
@@ -53,10 +55,14 @@ function GreatFrontEnd({ position }: Prop) {
 }
 
 export default React.memo(function SidebarAd({ position }: Prop) {
+  const isBrowser = useIsBrowser();
+
   return (
-    <div>
+    <div className="flex h-screen flex-col">
       <GreatFrontEnd position={position} />
       <FAANGTechLeads position={position} />
+      {/* Which version it shows depends on progress saved in localStorage. */}
+      {isBrowser && <PartnerCard />}
     </div>
   );
 });

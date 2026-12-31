@@ -11,6 +11,7 @@ import {
 } from './question-ranker';
 import Link from 'next/link';
 import { upperFirst } from 'lodash-es';
+import useCompletedQuestions from '../hooks/use-completed-questions';
 import QuestionDifficultyLabel from './question-difficulty-label';
 
 import Questions from '../../data/questions-list.json';
@@ -156,9 +157,7 @@ export default function QuestionList({
   const questionsDurationHours = Math.ceil(questionsDuration / 60);
   const scheduleAvailabilityHours = hoursPerWeek * weeks;
 
-  const [completedQuestions, setCompletedQuestions] = useLocalStorage<
-    ReadonlyArray<string>
-  >('1:completedQuestions', []);
+  const [completedQuestions, setCompletedQuestions] = useCompletedQuestions();
 
   if (questions.length === 0) {
     return <EmptyResults />;
