@@ -1,80 +1,127 @@
 <!--
-  Our interview prep partner's box, just above Grind 75's list of questions.
-  Grind 75 is an app of its own, so [[catchall]].js adds this to its pages.
+  Our interview prep partner's card, under the other cards beside Grind 75's
+  list. Grind 75 is an app of its own, so [[catchall]].js adds this to its pages.
+  The partner's name and headlines are in its own type, drawn as shapes, so
+  there's no font to load.
 -->
 <style>
-  /* Grind 75's plain white look. */
+  /* The partner's own look, so nobody takes it for a part of Grind 75. */
   .partner-box {
     container-type: inline-size;
-    margin-bottom: 28px;
   }
 
   .partner-box .inner {
-    padding: 18px 16px;
-    border: 1px solid #d1d5db;
-    background: #fff;
-    color: #374151;
-    font-size: 15px;
-    line-height: 1.48;
+    position: relative;
+    padding: 20px 24px 21px;
+    background: #000;
+    color: #ededed;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
   }
 
   .partner-box .partner {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.005em;
-  }
-
-  .partner-box .partner b {
-    color: #111827;
-    font-size: 1.1em;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-
-  .partner-box .mark {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    background: #17151f;
-    color: #fff;
-  }
-
-  .partner-box .mark svg {
-    width: 18px;
-    height: 18px;
+    margin-top: 3px;
+    color: #a1a1a1;
+    font-size: 12px;
+    line-height: 16px;
   }
 
   .partner-box .headline {
-    padding-top: 11px;
-    color: #111827;
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.17;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
+    margin-top: 14px;
+  }
+
+  .partner-box .headline svg {
+    overflow: visible;
+    width: 100%;
+    height: auto;
+  }
+
+  .partner-box .accent {
+    fill: #08ec63;
   }
 
   .partner-box .picture {
-    margin-top: 15px;
-    overflow: hidden;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    color: #111827;
-    line-height: 1.42;
+    margin-top: 14px;
   }
 
-  .partner-box .action {
-    padding-top: 16px;
+  .partner-box .chart {
+    overflow: visible;
+    width: 100%;
+    height: auto;
+  }
+
+  .partner-box .steps {
+    position: relative;
+    height: 14px;
+    margin-top: 5px;
+    color: #a1a1a1;
+    font-size: 11px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+
+  .partner-box .steps span {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+
+  .partner-box .steps span:last-child {
+    right: 0;
+    color: #ededed;
+    transform: none;
+  }
+
+  /* One question's way to interview day. */
+  .partner-box ol {
+    position: relative;
+  }
+
+  .partner-box ol::before {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 4px;
+    border-left: 1px dashed #454545;
+    content: '';
+  }
+
+  .partner-box ol li {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0 3px 21px;
+    white-space: nowrap;
+  }
+
+  .partner-box ol li::before {
+    position: absolute;
+    top: 7.5px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid #08ec63;
+    border-radius: 50%;
+    background: #000;
+    content: '';
+  }
+
+  .partner-box ol li:first-child::before {
+    border-color: #737373;
+  }
+
+  .partner-box ol li:last-child::before {
+    background: #08ec63;
+  }
+
+  .partner-box ol span {
+    color: #a1a1a1;
   }
 
   .partner-box .copy {
+    margin-top: 12px;
+    color: #c2c2c2;
     text-wrap: pretty;
   }
 
@@ -82,230 +129,62 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    min-height: 46px;
+    height: 40px;
     margin-top: 14px;
-    padding: 0 14px;
-    border-radius: 6px;
-    background: #08ec63;
-    color: #17151f;
-    font-size: 15.5px;
-    font-weight: 700;
-    line-height: 1.2;
+    border-radius: 8px;
+    background: #ededed;
+    color: #060606;
+    font-size: 14px;
+    font-weight: 500;
     letter-spacing: -0.01em;
     white-space: nowrap;
   }
 
-  .partner-box .button:hover {
-    transform: translate(1px, 1px);
+  /* The whole card opens the link, as the cards above it do. */
+  .partner-box .button::after {
+    position: absolute;
+    inset: 0;
+    content: '';
   }
 
-  .partner-box .button svg {
-    flex: none;
-    width: 1.2em;
-    height: 1.2em;
+  .partner-box .inner:hover .button {
+    background: #fff;
   }
 
-  .partner-box .button:focus-visible,
-  .partner-box .answers button:focus-visible {
-    outline: 3px solid #6565d5;
+  .partner-box .button:focus-visible {
+    outline: 2px solid #08ec63;
     outline-offset: 2px;
   }
 
-  /* The first visit's line of code, and what's wrong with it. */
-  .partner-box .code {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3px 14px;
-    padding: 11px 14px;
-    font-size: 14px;
+  .partner-box [hidden] {
+    display: none;
   }
 
-  .partner-box code {
-    font:
-      600 14px/1.5 ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      monospace;
-    white-space: pre;
+  @container (max-width: 228px) {
+    .partner-box ol li {
+      font-size: 12px;
+    }
   }
 
-  .partner-box .passes {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    color: #0b7a42;
-    font-weight: 700;
+  /* The headline says it too. */
+  @container (max-width: 215px) {
+    .partner-box ol li:last-child span {
+      display: none;
+    }
   }
 
-  .partner-box .passes svg,
-  .partner-box .reply svg {
-    flex: none;
-    width: 15px;
-    height: 15px;
-    stroke: currentColor;
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .partner-box .verdict {
-    position: relative;
-    padding: 11px 74px 11px 14px;
-    border-top: 1px solid #d1d5db;
-    background: #ffe3e9;
-    font-size: 15px;
-    text-wrap: pretty;
-  }
-
-  .partner-box .verdict b {
-    color: #a3123a;
-    font-weight: 750;
-  }
-
-  .partner-box .example {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    color: #5d4550;
-    font-size: 12px;
-    font-weight: 500;
-  }
-
-  /* A question they've solved. */
-  .partner-box .question {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px 16px;
-    padding: 12px 14px;
-    font-size: 15.5px;
-  }
-
-  .partner-box .answers {
-    display: flex;
-    gap: 8px;
-  }
-
-  .partner-box .answers button {
-    min-height: 36px;
-    padding: 0 13px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background: #fff;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-
-  .partner-box .answers button:hover {
-    background: #f3f4f6;
-  }
-
-  .partner-box .reply:not([hidden]) {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 36px;
-    padding: 7px 11px;
-    border-radius: 7px;
-    font-size: 13.5px;
-    font-weight: 700;
-    line-height: 1.25;
-    text-wrap: balance;
-  }
-
-  .partner-box .yes {
-    background: #cdf5dc;
-    color: #0a5f33;
-  }
-
-  .partner-box .not-sure {
-    background: #ffeab0;
-    color: #6f4100;
-  }
-
-  @container (min-width: 600px) {
+  @container (max-width: 200px) {
     .partner-box .inner {
-      padding: 20px 24px 22px;
+      padding: 18px 14px;
     }
 
-    .partner-box .headline {
-      font-size: 25px;
+    .partner-box ol li {
+      white-space: normal;
     }
 
-    .partner-box .picture {
-      margin-top: 16px;
-    }
-
-    .partner-box .action {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      padding-top: 18px;
-    }
-
-    .partner-box .copy {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .partner-box .button {
-      flex: none;
-      min-height: 42px;
-      margin: 0;
-      padding: 0 18px;
-      font-size: 15px;
-    }
-
-    .partner-box .code {
-      padding: 11px 16px;
-    }
-
-    .partner-box .verdict {
-      padding-left: 16px;
-    }
-
-    .partner-box .example {
-      right: 16px;
-    }
-  }
-
-  @container (min-width: 900px) {
-    .partner-box .inner {
-      padding: 26px 32px 28px;
-    }
-
-    .partner-box .partner {
-      gap: 9px;
-      font-size: 15px;
-    }
-
-    .partner-box .mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-    }
-
-    .partner-box .mark svg {
-      width: 21px;
-      height: 21px;
-    }
-
-    .partner-box .headline {
-      padding-top: 12px;
-      font-size: 28px;
-      line-height: 1.15;
-    }
-
-    .partner-box .copy {
-      font-size: 16px;
-      line-height: 1.5;
+    .partner-box ol span,
+    .partner-box .steps {
+      display: none;
     }
   }
 </style>
@@ -316,137 +195,124 @@
     aria-label="Our interview prep partner"
     data-nosnippet>
     <div class="inner">
-      <p class="partner">
-        <span class="mark">
-          <svg viewBox="0 0 160 160" fill="currentColor" aria-hidden="true">
-            <g transform="translate(80 80) scale(.9) translate(-85.5 -78)">
-              <path
-                d="M52 4L77 23L50 107Q48 114 56 114H92L84 138H44Q16 138 25 110Z" />
-              <path
-                d="M119 152L94 133L121 49Q123 42 115 42H79L87 18H127Q155 18 146 46Z" />
-            </g>
-          </svg>
-        </span>
-        <span><b>Loopstride</b>, our interview prep partner</span>
-      </p>
+      <svg
+        viewBox="0 0 110.1 21"
+        width="110"
+        fill="currentColor"
+        role="img"
+        aria-label="Loopstride">
+        <g transform="translate(-3.2 -.2) scale(.137)">
+          <path
+            d="M52 4L77 23L50 107Q48 114 56 114H92L84 138H44Q16 138 25 110Z" />
+          <path
+            d="M119 152L94 133L121 49Q123 42 115 42H79L87 18H127Q155 18 146 46Z" />
+        </g>
+        <path
+          d="M28.4 16.2V4.1H30.6V15.5L29.4 14.3H36.3V16.2ZM41.1 16.4Q39.8 16.4 38.8 15.8Q37.8 15.2 37.2 14.2Q36.7 13.1 36.7 11.7Q36.7 10.2 37.2 9.2Q37.8 8.1 38.8 7.5Q39.8 6.9 41.1 6.9Q42.5 6.9 43.5 7.5Q44.5 8.1 45 9.2Q45.6 10.2 45.6 11.7Q45.6 13.1 45 14.2Q44.5 15.2 43.5 15.8Q42.5 16.4 41.1 16.4ZM41.1 14.6Q42.2 14.6 42.8 13.9Q43.3 13.1 43.3 11.7Q43.3 10.3 42.8 9.5Q42.2 8.7 41.1 8.7Q40.1 8.7 39.5 9.5Q38.9 10.3 38.9 11.7Q38.9 13.1 39.5 13.9Q40.1 14.6 41.1 14.6ZM50.8 16.4Q49.4 16.4 48.4 15.8Q47.4 15.2 46.9 14.2Q46.3 13.1 46.3 11.7Q46.3 10.2 46.9 9.2Q47.4 8.1 48.4 7.5Q49.4 6.9 50.8 6.9Q52.1 6.9 53.1 7.5Q54.1 8.1 54.7 9.2Q55.2 10.2 55.2 11.7Q55.2 13.1 54.7 14.2Q54.1 15.2 53.1 15.8Q52.1 16.4 50.8 16.4ZM50.8 14.6Q51.8 14.6 52.4 13.9Q53 13.1 53 11.7Q53 10.3 52.4 9.5Q51.8 8.7 50.8 8.7Q49.7 8.7 49.2 9.5Q48.6 10.3 48.6 11.7Q48.6 13.1 49.2 13.9Q49.7 14.6 50.8 14.6ZM56.5 18.8V7.1H58.6L58.6 9.1L58.4 9Q58.8 8 59.5 7.4Q60.3 6.9 61.3 6.9Q62.6 6.9 63.5 7.6Q64.3 8.2 64.8 9.3Q65.2 10.4 65.2 11.7Q65.2 13 64.8 14Q64.3 15.1 63.5 15.8Q62.6 16.4 61.3 16.4Q60.6 16.4 60.1 16.2Q59.5 15.9 59.1 15.5Q58.6 15 58.5 14.4L58.7 14.3V18.8ZM60.8 14.6Q61.8 14.6 62.4 13.8Q62.9 13.1 62.9 11.7Q62.9 10.3 62.4 9.5Q61.8 8.7 60.8 8.7Q60.2 8.7 59.7 9Q59.2 9.3 58.9 10Q58.7 10.7 58.7 11.7Q58.7 12.6 58.9 13.3Q59.2 14 59.7 14.3Q60.2 14.6 60.8 14.6ZM70.1 16.4Q68.8 16.4 67.9 16Q67 15.6 66.5 14.9Q66 14.2 65.9 13.3L68.2 13.2Q68.3 14 68.7 14.3Q69.2 14.7 70.2 14.7Q70.9 14.7 71.3 14.5Q71.7 14.2 71.7 13.7Q71.7 13.4 71.6 13.2Q71.4 13 71 12.9Q70.6 12.7 69.8 12.5Q68.4 12.3 67.6 12Q66.9 11.6 66.6 11.1Q66.2 10.6 66.2 9.8Q66.2 8.5 67.2 7.7Q68.2 6.9 70.1 6.9Q71.4 6.9 72.2 7.3Q73.1 7.8 73.5 8.4Q73.9 9.1 74 10L71.8 10.1Q71.8 9.7 71.6 9.3Q71.4 9 71 8.8Q70.7 8.6 70 8.6Q69.3 8.6 68.9 8.9Q68.5 9.2 68.5 9.7Q68.5 10.1 68.6 10.3Q68.8 10.5 69.2 10.7Q69.6 10.8 70.3 10.9Q71.7 11.2 72.5 11.5Q73.3 11.9 73.6 12.4Q74 12.9 74 13.7Q74 15 72.9 15.7Q71.9 16.4 70.1 16.4ZM78.6 16.2Q77.2 16.2 76.6 15.6Q76 14.9 76 13.6V5H78.1V13.4Q78.1 14 78.4 14.3Q78.7 14.5 79.3 14.5H80.5V16.2ZM74.5 8.8V7.1H80.5V8.8ZM81.9 16.2V7.1H83.9L84 9.6L83.8 9.6Q84 8.3 84.6 7.7Q85.2 7.1 86.1 7.1H87V9H86.1Q85.4 9 85 9.2Q84.5 9.4 84.3 9.8Q84.1 10.3 84.1 11V16.2ZM88 16.2V7.1H90.1V16.2ZM87.9 5.9V4H90.2V5.9ZM95.2 16.4Q94 16.4 93.2 15.8Q92.3 15.2 91.9 14.2Q91.4 13.1 91.4 11.7Q91.4 10.2 91.9 9.1Q92.3 8.1 93.2 7.5Q94 6.9 95.2 6.9Q96.1 6.9 96.8 7.3Q97.6 7.7 97.9 8.4V4.1H100.1V16.2H98L98 14.9Q97.6 15.6 96.9 16Q96.1 16.4 95.2 16.4ZM95.8 14.6Q96.5 14.6 97 14.3Q97.4 14 97.7 13.3Q97.9 12.6 97.9 11.7Q97.9 10.7 97.7 10Q97.4 9.4 97 9Q96.5 8.7 95.8 8.7Q94.8 8.7 94.3 9.5Q93.7 10.3 93.7 11.7Q93.7 13 94.3 13.8Q94.8 14.6 95.8 14.6ZM105.8 16.4Q104.5 16.4 103.5 15.8Q102.5 15.2 101.9 14.2Q101.4 13.1 101.4 11.7Q101.4 10.2 101.9 9.2Q102.5 8.1 103.5 7.5Q104.5 6.9 105.8 6.9Q107.1 6.9 108 7.5Q109 8.1 109.6 9.2Q110.1 10.2 110.1 11.8V12.3H103.6Q103.7 13.5 104.3 14.1Q104.9 14.7 105.8 14.7Q106.6 14.7 107.1 14.3Q107.5 14 107.7 13.4L110 13.5Q109.6 14.9 108.5 15.6Q107.4 16.4 105.8 16.4ZM103.6 10.8H107.8Q107.8 9.7 107.2 9.2Q106.6 8.6 105.8 8.6Q104.9 8.6 104.3 9.2Q103.8 9.8 103.6 10.8Z" />
+      </svg>
+      <p class="partner">Our interview prep partner</p>
 
       <p class="headline" data-for="first-visit">
-        See where an interviewer would take points off your code
+        <svg
+          viewBox="0 0 203 60.3"
+          fill="currentColor"
+          role="img"
+          aria-label="Grind less. Remember more.">
+          <path
+            d="M9.2 22.1Q6.3 22.1 4.2 20.7Q2.2 19.3 1.1 16.9Q0 14.4 0 11.3Q0 8.2 1.1 5.8Q2.2 3.4 4.3 2Q6.4 0.6 9.3 0.6Q11.7 0.6 13.4 1.4Q15.1 2.3 16.1 3.9Q17.1 5.4 17.5 7.3L14.9 7.5Q14.5 5.5 13.2 4.2Q11.9 3 9.3 3Q6.9 3 5.4 4.1Q4 5.3 3.3 7.2Q2.6 9.1 2.6 11.3Q2.6 13.7 3.3 15.6Q4 17.4 5.5 18.5Q7 19.6 9.3 19.6Q11.1 19.6 12.4 18.8Q13.7 18 14.5 16.6Q15.2 15.2 15.2 13.6H9.3V11.2H17.5V21.6H15.7L15.5 16.8L15.9 17.3Q15.5 18.6 14.5 19.7Q13.5 20.8 12.2 21.4Q10.8 22.1 9.2 22.1ZM19.6 21.6V6.2H21.7L21.8 10.1L21.6 10Q21.9 8.1 22.9 7.1Q23.8 6.2 25.5 6.2H27V8.6H25.5Q24.3 8.6 23.6 9Q22.8 9.4 22.4 10.2Q22 11 22 12.3V21.6ZM28 21.6V6.2H30.4V21.6ZM27.9 3.8V1H30.5V3.8ZM33.5 21.6V6.2H35.7L35.8 10.2L35.5 9.9Q35.8 8.5 36.5 7.6Q37.2 6.8 38.3 6.3Q39.3 5.9 40.5 5.9Q42.3 5.9 43.4 6.7Q44.5 7.5 45.1 8.8Q45.7 10.1 45.7 11.7V21.6H43.2V12.4Q43.2 11 42.9 10Q42.6 9 41.8 8.5Q41.1 8 40 8Q38.2 8 37 9.1Q35.9 10.3 35.9 12.4V21.6ZM53.7 22Q51.7 22 50.2 21Q48.7 20 48 18.2Q47.2 16.4 47.2 13.9Q47.2 11.5 48 9.7Q48.7 7.9 50.2 6.9Q51.7 5.9 53.7 5.9Q55.2 5.9 56.5 6.5Q57.8 7.2 58.4 8.4V1H60.8V21.6H58.6L58.6 19.3Q57.9 20.5 56.6 21.2Q55.3 22 53.7 22ZM54.2 19.6Q55.5 19.6 56.5 18.9Q57.4 18.2 57.9 17Q58.4 15.7 58.4 13.9Q58.4 12.1 57.9 10.8Q57.4 9.6 56.5 8.9Q55.5 8.2 54.2 8.2Q52.1 8.2 50.9 9.7Q49.7 11.3 49.7 13.9Q49.7 16.6 50.9 18.1Q52.1 19.6 54.2 19.6ZM72.3 21.6Q70.9 21.6 70.1 20.9Q69.3 20.2 69.3 18.7V1H71.7V18.5Q71.7 19 71.9 19.2Q72.2 19.5 72.6 19.5H74V21.6ZM81.1 22Q78.9 22 77.3 21Q75.7 20 74.9 18.2Q74 16.4 74 13.9Q74 11.5 74.9 9.7Q75.7 7.9 77.3 6.9Q78.9 5.9 81 5.9Q83 5.9 84.5 6.8Q86 7.8 86.9 9.6Q87.8 11.4 87.8 13.9V14.7H76.6Q76.7 17.1 77.9 18.4Q79.1 19.6 81.1 19.6Q82.6 19.6 83.6 18.9Q84.5 18.2 84.9 17.1L87.5 17.3Q86.9 19.3 85.2 20.6Q83.5 22 81.1 22ZM76.6 12.5H85.1Q84.9 10.3 83.8 9.3Q82.7 8.2 81 8.2Q79.2 8.2 78.1 9.3Q76.9 10.4 76.6 12.5ZM94.9 22Q92.8 22 91.4 21.3Q89.9 20.6 89.2 19.4Q88.4 18.3 88.3 16.8L90.8 16.6Q91.1 18 92 18.8Q92.9 19.6 94.9 19.6Q96.5 19.6 97.3 19.1Q98.2 18.6 98.2 17.5Q98.2 16.9 97.9 16.5Q97.6 16.1 96.8 15.8Q96 15.5 94.5 15.2Q92.3 14.8 91.1 14.2Q89.9 13.5 89.4 12.7Q88.9 11.8 88.9 10.6Q88.9 8.5 90.4 7.2Q91.9 5.9 94.7 5.9Q96.7 5.9 98 6.6Q99.3 7.3 100 8.4Q100.7 9.6 100.8 10.8L98.3 11Q98.2 10.3 97.8 9.6Q97.4 9 96.7 8.6Q95.9 8.2 94.7 8.2Q93 8.2 92.2 8.8Q91.4 9.5 91.4 10.5Q91.4 11.2 91.7 11.7Q92 12.2 92.8 12.5Q93.6 12.8 94.9 13Q97.2 13.4 98.5 14Q99.7 14.6 100.2 15.4Q100.7 16.3 100.7 17.5Q100.7 19.6 99.1 20.8Q97.5 22 94.9 22ZM108 22Q105.8 22 104.4 21.3Q103 20.6 102.2 19.4Q101.4 18.3 101.3 16.8L103.9 16.6Q104.1 18 105 18.8Q105.9 19.6 108 19.6Q109.5 19.6 110.4 19.1Q111.2 18.6 111.2 17.5Q111.2 16.9 111 16.5Q110.7 16.1 109.9 15.8Q109.1 15.5 107.5 15.2Q105.4 14.8 104.1 14.2Q102.9 13.5 102.4 12.7Q101.9 11.8 101.9 10.6Q101.9 8.5 103.5 7.2Q105 5.9 107.8 5.9Q109.8 5.9 111.1 6.6Q112.4 7.3 113 8.4Q113.7 9.6 113.9 10.8L111.3 11Q111.2 10.3 110.9 9.6Q110.5 9 109.7 8.6Q109 8.2 107.7 8.2Q106.1 8.2 105.3 8.8Q104.5 9.5 104.5 10.5Q104.5 11.2 104.8 11.7Q105.1 12.2 105.9 12.5Q106.6 12.8 108 13Q110.2 13.4 111.5 14Q112.8 14.6 113.3 15.4Q113.8 16.3 113.8 17.5Q113.8 19.6 112.2 20.8Q110.5 22 108 22ZM114.7 21.6V18.3H117.9V21.6Z" />
+          <path
+            class="accent"
+            d="M0.9 53.8V32.9H10.8V34H13V35.1H14.1V36.2H15.2V40.6H14.1V41.7H13V42.8H10.8V41.7H11.9V40.6H13V37.3H11.9V36.2H10.8V35.1H3.1V42.8H10.8V43.9H13V45H14.1V46.1H15.2V53.8H13V47.2H11.9V46.1H10.8V45H3.1V53.8ZM18.2 51.6V49.4H17.1V42.8H18.2V40.6H19.3V39.5H20.4V38.4H27V39.5H28.1V40.6H29.2V42.8H30.3V47.2H19.3V49.4H20.4V50.5H21.5V51.6H27V50.5H28.1V49.4H30.3V51.6H29.2V52.7H27V53.8H20.4V52.7H19.3V51.6ZM19.3 42.8V45H28.1V42.8H27V41.7H25.9V40.6H21.5V41.7H20.4V42.8ZM39.9 53.8V41.7H38.8V40.6H35.5V39.5H36.6V38.4H39.9V39.5H41V40.6H42.1V53.8ZM47.6 53.8V41.7H46.5V40.6H42.1V39.5H43.2V38.4H47.6V39.5H48.7V40.6H49.8V53.8ZM32.2 53.8V38.4H34.4V40.6H35.5V41.7H34.4V53.8ZM52.8 51.6V49.4H51.6V42.8H52.8V40.6H53.9V39.5H55V38.4H61.6V39.5H62.7V40.6H63.8V42.8H64.9V47.2H53.9V49.4H55V50.5H56.1V51.6H61.6V50.5H62.7V49.4H64.9V51.6H63.8V52.7H61.6V53.8H55V52.7H53.9V51.6ZM53.9 42.8V45H62.7V42.8H61.6V41.7H60.5V40.6H56.1V41.7H55V42.8ZM74.4 53.8V41.7H73.3V40.6H70V39.5H71.1V38.4H74.4V39.5H75.5V40.6H76.6V53.8ZM82.2 53.8V41.7H81.1V40.6H76.6V39.5H77.7V38.4H82.2V39.5H83.3V40.6H84.4V53.8ZM66.7 53.8V38.4H68.9V40.6H70V41.7H68.9V53.8ZM87.3 53.8V32.9H89.5V40.6H90.6V42.8H89.5V49.4H90.6V51.6H89.5V53.8ZM90.6 52.7V51.6H96.1V50.5H97.2V49.4H98.3V42.8H97.2V41.7H96.1V40.6H90.6V39.5H91.7V38.4H97.2V39.5H98.3V40.6H99.4V42.8H100.5V49.4H99.4V51.6H98.3V52.7H97.2V53.8H91.7V52.7ZM102.4 51.6V49.4H101.3V42.8H102.4V40.6H103.5V39.5H104.6V38.4H111.2V39.5H112.3V40.6H113.4V42.8H114.5V47.2H103.5V49.4H104.6V50.5H105.7V51.6H111.2V50.5H112.3V49.4H114.5V51.6H113.4V52.7H111.2V53.8H104.6V52.7H103.5V51.6ZM103.5 42.8V45H112.3V42.8H111.2V41.7H110.1V40.6H105.7V41.7H104.6V42.8ZM116.4 53.8V51.6H118.6V40.6H116.4V38.4H120.8V40.6H121.9V41.7H120.8V51.6H124.1V53.8ZM121.9 40.6V39.5H123V38.4H126.3V40.6ZM145.4 53.8V41.7H144.3V40.6H141V39.5H142.1V38.4H145.4V39.5H146.5V40.6H147.6V53.8ZM153.1 53.8V41.7H152V40.6H147.6V39.5H148.7V38.4H153.1V39.5H154.3V40.6H155.4V53.8ZM137.7 53.8V38.4H139.9V40.6H141V41.7H139.9V53.8ZM158.3 51.6V49.4H157.2V42.8H158.3V40.6H159.4V39.5H160.5V38.4H167.1V39.5H168.2V40.6H169.3V42.8H170.4V49.4H169.3V51.6H168.2V52.7H167.1V53.8H160.5V52.7H159.4V51.6ZM166 51.6V50.5H167.1V49.4H168.2V42.8H167.1V41.7H166V40.6H161.6V41.7H160.5V42.8H159.4V49.4H160.5V50.5H161.6V51.6ZM172.3 53.8V51.6H174.5V40.6H172.3V38.4H176.7V40.6H177.8V41.7H176.7V51.6H180V53.8ZM177.8 40.6V39.5H178.9V38.4H182.2V40.6ZM183 51.6V49.4H181.9V42.8H183V40.6H184.1V39.5H185.2V38.4H191.8V39.5H192.9V40.6H194V42.8H195.1V47.2H184.1V49.4H185.2V50.5H186.3V51.6H191.8V50.5H192.9V49.4H195.1V51.6H194V52.7H191.8V53.8H185.2V52.7H184.1V51.6ZM184.1 42.8V45H192.9V42.8H191.8V41.7H190.7V40.6H186.3V41.7H185.2V42.8ZM195.8 53.8V50.5H199.1V53.8Z" />
+        </svg>
       </p>
       <div
         class="picture"
         data-for="first-visit"
         role="img"
-        aria-label="An example. Your code, if target - x in rest:, passes all the tests but has points taken off. It rereads the list for every number.">
-        <p class="code">
-          <code>if target - x in rest:</code>
-          <span class="passes">
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="m3 8.6 3.2 3.2L13 4.8" />
-            </svg>
-            All tests pass
-          </span>
-        </p>
-        <p class="verdict">
-          <b>Points off:</b> It rereads the list for every number.
-          <span class="example">Example</span>
+        aria-label="An example. A chart. On your own, what you remember falls away. With a quiz, a drill and a retest, it’s brought back up each time, and is still high at the interview.">
+        <svg class="chart" viewBox="0 0 203 92" fill="none">
+          <path d="M0 91.5h203" stroke="#292929" />
+          <path
+            d="M26.5 17v74M64.5 15v76M109.5 14v77M199.5 18v73"
+            stroke="#292929"
+            stroke-dasharray="3 3" />
+          <path
+            d="M26.5 46.8C51.8 66.6 101 77.9 199 83"
+            stroke="#808080"
+            stroke-width="1.5"
+            stroke-dasharray="4 4" />
+          <path
+            d="M2 5C5.6 21.9 12.3 35.7 26.5 46.8V6C37 22 49 29 64.5 32V5C78 14 91 18 109.5 20V4C132 7 166 9 199 9"
+            stroke="#08ec63"
+            stroke-width="1.75"
+            stroke-linejoin="round" />
+          <g fill="#000" stroke="#08ec63" stroke-width="1.75">
+            <circle cx="26.5" cy="6" r="3" />
+            <circle cx="64.5" cy="5" r="3" />
+            <circle cx="109.5" cy="4" r="3" />
+          </g>
+          <circle cx="199" cy="9" r="4" fill="#08ec63" />
+        </svg>
+        <p class="steps">
+          <span style="left: 13.1%">Quiz</span>
+          <span style="left: 31.8%">Drill</span>
+          <span style="left: 53.9%">Retest</span>
+          <span>Interview</span>
         </p>
       </div>
+      <p class="copy" data-for="first-visit">
+        You’ll only study what people at major companies say comes up, from
+        coding to system design to AI rounds.
+      </p>
 
       <p class="headline" data-for="solved">
-        Don’t lose the <span class="count"></span> you’ve already solved
+        <svg
+          viewBox="0 0 203 92.5"
+          fill="currentColor"
+          role="img"
+          aria-label="Solve all 75, and still know them on interview day">
+          <path
+            d="M8.4 22.1Q6.1 22.1 4.3 21.2Q2.5 20.3 1.5 18.7Q0.5 17.1 0.3 15L2.9 14.8Q3.1 16.4 3.8 17.5Q4.5 18.5 5.7 19.1Q6.8 19.6 8.5 19.6Q9.9 19.6 11 19.3Q12 18.9 12.5 18.2Q13.1 17.4 13.1 16.4Q13.1 15.4 12.6 14.7Q12.2 13.9 10.9 13.3Q9.6 12.7 7.2 12.1Q4.8 11.5 3.4 10.8Q2 10 1.3 9Q0.7 7.9 0.7 6.4Q0.7 4.7 1.6 3.3Q2.4 2 3.9 1.3Q5.5 0.6 7.6 0.6Q9.8 0.6 11.5 1.4Q13.1 2.3 14 3.7Q15 5.2 15.2 7.1L12.6 7.3Q12.4 6 11.8 5.1Q11.2 4.1 10.1 3.5Q9 3 7.5 3Q5.6 3 4.5 3.9Q3.3 4.8 3.3 6.3Q3.3 7.2 3.8 7.9Q4.2 8.5 5.4 9Q6.6 9.5 8.7 10Q11.3 10.6 12.8 11.5Q14.4 12.4 15 13.6Q15.7 14.7 15.7 16.2Q15.7 18 14.7 19.3Q13.8 20.6 12.2 21.4Q10.6 22.1 8.4 22.1ZM24.2 22Q22.1 22 20.5 21Q18.9 20 18.1 18.2Q17.2 16.4 17.2 13.9Q17.2 11.5 18.1 9.7Q18.9 7.9 20.5 6.9Q22.1 5.9 24.2 5.9Q26.4 5.9 27.9 6.9Q29.5 7.9 30.4 9.7Q31.3 11.5 31.3 13.9Q31.3 16.4 30.4 18.2Q29.5 20 27.9 21Q26.4 22 24.2 22ZM24.2 19.6Q26.4 19.6 27.5 18.1Q28.7 16.6 28.7 13.9Q28.7 11.3 27.5 9.7Q26.4 8.2 24.2 8.2Q22.1 8.2 20.9 9.7Q19.7 11.3 19.7 13.9Q19.7 16.6 20.9 18.1Q22.1 19.6 24.2 19.6ZM36 21.6Q34.7 21.6 33.8 20.9Q33 20.2 33 18.7V1H35.4V18.5Q35.4 19 35.7 19.2Q35.9 19.5 36.4 19.5H37.7V21.6ZM42.2 21.6 36.6 6.2H39.3L43.7 19.1L48.2 6.2H50.9L45.3 21.6ZM57.3 22Q55.2 22 53.6 21Q52 20 51.1 18.2Q50.3 16.4 50.3 13.9Q50.3 11.5 51.1 9.7Q52 7.9 53.5 6.9Q55.1 5.9 57.2 5.9Q59.2 5.9 60.8 6.8Q62.3 7.8 63.1 9.6Q64 11.4 64 13.9V14.7H52.8Q53 17.1 54.2 18.4Q55.3 19.6 57.3 19.6Q58.8 19.6 59.8 18.9Q60.8 18.2 61.2 17.1L63.8 17.3Q63.2 19.3 61.5 20.6Q59.8 22 57.3 22ZM52.8 12.5H61.3Q61.2 10.3 60 9.3Q58.9 8.2 57.2 8.2Q55.4 8.2 54.3 9.3Q53.2 10.4 52.8 12.5ZM75.5 22Q73.1 22 71.7 20.9Q70.3 19.7 70.3 17.8Q70.3 15.8 71.5 14.7Q72.6 13.5 75.2 13.1L80.6 12.1Q80.6 10.1 79.7 9.2Q78.8 8.2 77 8.2Q75.4 8.2 74.4 8.9Q73.5 9.6 73.2 11L70.6 10.8Q71 8.6 72.7 7.2Q74.4 5.9 77 5.9Q79.9 5.9 81.5 7.6Q83.1 9.2 83.1 12.2V18.5Q83.1 19 83.2 19.2Q83.4 19.5 83.9 19.5H84.5V21.6Q84.4 21.6 84.1 21.6Q83.8 21.7 83.5 21.7Q82.5 21.7 81.9 21.3Q81.2 21 80.9 20.3Q80.6 19.6 80.6 18.4L80.9 18.5Q80.7 19.5 79.9 20.3Q79.1 21.1 78 21.5Q76.8 22 75.5 22ZM75.7 19.8Q77.3 19.8 78.4 19.2Q79.5 18.6 80 17.6Q80.6 16.6 80.6 15.3V14.2L75.6 15.1Q74.1 15.4 73.5 16Q72.9 16.6 72.9 17.5Q72.9 18.6 73.6 19.2Q74.4 19.8 75.7 19.8ZM88.3 21.6Q87 21.6 86.2 20.9Q85.3 20.2 85.3 18.7V1H87.8V18.5Q87.8 19 88 19.2Q88.2 19.5 88.7 19.5H90V21.6ZM94 21.6Q92.7 21.6 91.9 20.9Q91 20.2 91 18.7V1H93.5V18.5Q93.5 19 93.7 19.2Q94 19.5 94.4 19.5H95.8V21.6ZM105.4 21.6Q105.4 18.4 106.3 15.2Q107.1 12.1 108.8 9.1Q110.4 6.1 112.7 3.5H100.8V1H115.4V3.3Q112.8 6.2 111.2 9.1Q109.5 12 108.7 15.1Q107.9 18.1 107.9 21.6ZM122.7 22.1Q120.6 22.1 119 21.3Q117.4 20.6 116.5 19.3Q115.6 18 115.4 16.3L118 16.1Q118.3 17.9 119.5 18.7Q120.8 19.6 122.7 19.6Q124.9 19.6 126.2 18.4Q127.5 17.2 127.5 15Q127.5 13.5 126.9 12.5Q126.3 11.4 125.3 10.8Q124.2 10.3 122.7 10.3Q121.2 10.3 120.1 10.9Q118.9 11.5 118.4 12.6H115.8L117.1 1H128.7V3.5H119.4L118.5 11L118 10.6Q118.5 9.7 119.3 9.1Q120 8.5 121 8.2Q122 7.9 123.1 7.9Q125.2 7.9 126.8 8.8Q128.3 9.7 129.2 11.3Q130.1 12.9 130.1 15Q130.1 17.1 129.1 18.7Q128.2 20.3 126.6 21.2Q124.9 22.1 122.7 22.1ZM131.5 26.1 132.8 21.6H131.4V18.3H134.6V21.2L132.9 26.1ZM146.2 22Q143.8 22 142.4 20.9Q141 19.7 141 17.8Q141 15.8 142.1 14.7Q143.3 13.5 145.8 13.1L151.3 12.1Q151.3 10.1 150.4 9.2Q149.4 8.2 147.6 8.2Q146 8.2 145.1 8.9Q144.2 9.6 143.8 11L141.2 10.8Q141.7 8.6 143.3 7.2Q145 5.9 147.6 5.9Q150.6 5.9 152.1 7.6Q153.7 9.2 153.7 12.2V18.5Q153.7 19 153.9 19.2Q154.1 19.5 154.5 19.5H155.1V21.6Q155 21.6 154.7 21.6Q154.5 21.7 154.2 21.7Q153.1 21.7 152.5 21.3Q151.8 21 151.6 20.3Q151.3 19.6 151.3 18.4L151.6 18.5Q151.4 19.5 150.6 20.3Q149.8 21.1 148.6 21.5Q147.5 22 146.2 22ZM146.4 19.8Q147.9 19.8 149 19.2Q150.1 18.6 150.7 17.6Q151.3 16.6 151.3 15.3V14.2L146.3 15.1Q144.7 15.4 144.1 16Q143.5 16.6 143.5 17.5Q143.5 18.6 144.3 19.2Q145.1 19.8 146.4 19.8ZM156.1 21.6V6.2H158.4L158.5 10.2L158.2 9.9Q158.5 8.5 159.2 7.6Q159.9 6.8 160.9 6.3Q162 5.9 163.2 5.9Q164.9 5.9 166.1 6.7Q167.2 7.5 167.8 8.8Q168.3 10.1 168.3 11.7V21.6H165.9V12.4Q165.9 11 165.6 10Q165.2 9 164.5 8.5Q163.8 8 162.6 8Q160.9 8 159.7 9.1Q158.6 10.3 158.6 12.4V21.6ZM176.3 22Q174.3 22 172.9 21Q171.4 20 170.6 18.2Q169.9 16.4 169.9 13.9Q169.9 11.5 170.6 9.7Q171.4 7.9 172.9 6.9Q174.3 5.9 176.3 5.9Q177.9 5.9 179.2 6.5Q180.4 7.2 181.1 8.4V1H183.5V21.6H181.3L181.2 19.3Q180.6 20.5 179.3 21.2Q178 22 176.3 22ZM176.8 19.6Q178.2 19.6 179.1 18.9Q180.1 18.2 180.6 17Q181.1 15.7 181.1 13.9Q181.1 12.1 180.6 10.8Q180.1 9.6 179.1 8.9Q178.2 8.2 176.8 8.2Q174.8 8.2 173.6 9.7Q172.4 11.3 172.4 13.9Q172.4 16.6 173.6 18.1Q174.8 19.6 176.8 19.6Z" />
+          <path
+            class="accent"
+            d="M-0.2 51.6V49.4H2V50.5H3.1V51.6H9.7V48.3H7.5V47.2H3.1V46.1H0.9V43.9H-0.2V41.7H0.9V39.5H2V38.4H9.7V39.5H10.8V40.6H11.9V42.8H9.7V40.6H3.1V41.7H2V43.9H3.1V45H7.5V46.1H10.8V47.2H11.9V51.6H10.8V52.7H9.7V53.8H2V52.7H0.9V51.6ZM14.9 51.6V40.6H12.7V38.4H14.9V35.1H17.1V38.4H21.5V40.6H17.1V51.6H21.5V53.8H17.1V52.7H16V51.6ZM22.2 53.8V51.6H25.5V40.6H22.2V38.4H27.8V51.6H31.1V53.8ZM25.5 36.2V32.9H27.8V36.2ZM31.8 53.8V51.6H35.1V35.1H31.8V32.9H35.1V34H36.2V35.1H37.3V51.6H40.6V53.8ZM41.4 53.8V51.6H44.7V35.1H41.4V32.9H44.7V34H45.8V35.1H46.9V51.6H50.2V53.8ZM61.6 53.8V32.9H63.8V46.1H64.9V45H66V43.9H67.1V42.8H68.2V41.7H69.3V40.6H70.4V39.5H71.5V38.4H73.7V40.6H72.6V41.7H71.5V42.8H70.4V43.9H69.3V45H68.2V46.1H69.3V47.2H70.4V48.3H71.5V49.4H72.6V50.5H73.7V53.8H71.5V51.6H70.4V50.5H69.3V49.4H68.2V48.3H67.1V47.2H66V48.3H64.9V49.4H63.8V53.8ZM85.5 53.8V41.7H84.4V40.6H78.9V39.5H80V38.4H85.5V39.5H86.6V40.6H87.7V53.8ZM75.6 53.8V38.4H77.8V40.6H78.9V41.7H77.8V53.8ZM90.7 51.6V49.4H89.6V42.8H90.7V40.6H91.8V39.5H92.9V38.4H99.5V39.5H100.6V40.6H101.7V42.8H102.8V49.4H101.7V51.6H100.6V52.7H99.5V53.8H92.9V52.7H91.8V51.6ZM98.4 51.6V50.5H99.5V49.4H100.6V42.8H99.5V41.7H98.4V40.6H94V41.7H92.9V42.8H91.8V49.4H92.9V50.5H94V51.6ZM106.9 51.6V47.2H105.8V42.8H104.7V38.4H106.9V42.8H108V47.2H109.1V51.6H110.2V47.2H111.3V43.9H112.4V40.6H114.6V43.9H115.7V47.2H116.8V51.6H117.9V47.2H119V42.8H120.1V38.4H122.3V42.8H121.2V47.2H120.1V51.6H119V53.8H115.7V51.6H114.6V47.2H112.4V51.6H111.3V53.8H108V51.6ZM135.9 51.6V40.6H133.7V38.4H135.9V35.1H138.1V38.4H142.5V40.6H138.1V51.6H142.5V53.8H138.1V52.7H137V51.6ZM144.4 53.8V32.9H146.6V40.6H147.7V41.7H146.6V53.8ZM154.3 53.8V41.7H153.2V40.6H147.7V39.5H148.8V38.4H154.3V39.5H155.4V40.6H156.5V53.8ZM159.5 51.6V49.4H158.4V42.8H159.5V40.6H160.6V39.5H161.7V38.4H168.3V39.5H169.4V40.6H170.5V42.8H171.6V47.2H160.6V49.4H161.7V50.5H162.8V51.6H168.3V50.5H169.4V49.4H171.6V51.6H170.5V52.7H168.3V53.8H161.7V52.7H160.6V51.6ZM160.6 42.8V45H169.4V42.8H168.3V41.7H167.2V40.6H162.8V41.7H161.7V42.8ZM181.2 53.8V41.7H180.1V40.6H176.8V39.5H177.9V38.4H181.2V39.5H182.3V40.6H183.4V53.8ZM188.9 53.8V41.7H187.8V40.6H183.4V39.5H184.5V38.4H188.9V39.5H190V40.6H191.1V53.8ZM173.4 53.8V38.4H175.7V40.6H176.8V41.7H175.7V53.8Z" />
+          <path
+            d="M7 86.4Q4.9 86.4 3.3 85.4Q1.7 84.4 0.8 82.6Q-0 80.8 -0 78.3Q-0 75.9 0.8 74.1Q1.7 72.3 3.3 71.3Q4.9 70.3 7 70.3Q9.1 70.3 10.7 71.3Q12.3 72.3 13.2 74.1Q14 75.9 14 78.3Q14 80.8 13.2 82.6Q12.3 84.4 10.7 85.4Q9.1 86.4 7 86.4ZM7 84Q9.1 84 10.3 82.5Q11.5 81 11.5 78.3Q11.5 75.7 10.3 74.1Q9.1 72.6 7 72.6Q4.9 72.6 3.7 74.1Q2.5 75.7 2.5 78.3Q2.5 81 3.7 82.5Q4.9 84 7 84ZM15.6 86V70.6H17.8L17.9 74.6L17.6 74.3Q17.9 72.9 18.6 72Q19.4 71.2 20.4 70.7Q21.4 70.3 22.6 70.3Q24.4 70.3 25.5 71.1Q26.7 71.9 27.2 73.2Q27.8 74.5 27.8 76.1V86H25.4V76.8Q25.4 75.4 25 74.4Q24.7 73.4 24 72.9Q23.3 72.4 22.1 72.4Q20.3 72.4 19.2 73.5Q18 74.7 18 76.8V86ZM36.2 86V70.6H38.7V86ZM36.2 68.2V65.4H38.7V68.2ZM41.7 86V70.6H44L44.1 74.6L43.8 74.3Q44.1 72.9 44.8 72Q45.5 71.2 46.5 70.7Q47.6 70.3 48.7 70.3Q50.5 70.3 51.7 71.1Q52.8 71.9 53.4 73.2Q53.9 74.5 53.9 76.1V86H51.5V76.8Q51.5 75.4 51.2 74.4Q50.8 73.4 50.1 72.9Q49.4 72.4 48.2 72.4Q46.5 72.4 45.3 73.5Q44.2 74.7 44.2 76.8V86ZM61.3 86Q59.2 86 58.2 85Q57.2 84.1 57.2 82.1V67H59.7V82Q59.7 83 60.1 83.5Q60.6 83.9 61.5 83.9H63.7V86ZM55 72.8V70.6H63.7V72.8ZM70.8 86.4Q68.7 86.4 67.1 85.4Q65.5 84.4 64.7 82.6Q63.8 80.8 63.8 78.3Q63.8 75.9 64.7 74.1Q65.5 72.3 67.1 71.3Q68.6 70.3 70.7 70.3Q72.7 70.3 74.3 71.2Q75.8 72.2 76.7 74Q77.5 75.8 77.5 78.3V79.1H66.4Q66.5 81.5 67.7 82.8Q68.8 84 70.8 84Q72.4 84 73.3 83.3Q74.3 82.6 74.7 81.5L77.3 81.7Q76.7 83.7 75 85Q73.3 86.4 70.8 86.4ZM66.4 76.9H74.8Q74.7 74.7 73.6 73.7Q72.4 72.6 70.7 72.6Q69 72.6 67.8 73.7Q66.7 74.8 66.4 76.9ZM79.1 86V70.6H81.2L81.3 74.5L81.1 74.4Q81.4 72.5 82.4 71.5Q83.3 70.6 85 70.6H86.5V73H85Q83.8 73 83.1 73.4Q82.3 73.8 81.9 74.6Q81.5 75.4 81.5 76.7V86ZM91.5 86 85.9 70.6H88.6L93.1 83.5L97.5 70.6H100.2L94.6 86ZM101.1 86V70.6H103.6V86ZM101.1 68.2V65.4H103.6V68.2ZM112.2 86.4Q110 86.4 108.4 85.4Q106.8 84.4 106 82.6Q105.1 80.8 105.1 78.3Q105.1 75.9 106 74.1Q106.8 72.3 108.4 71.3Q109.9 70.3 112.1 70.3Q114.1 70.3 115.6 71.2Q117.1 72.2 118 74Q118.8 75.8 118.8 78.3V79.1H107.7Q107.8 81.5 109 82.8Q110.2 84 112.2 84Q113.7 84 114.7 83.3Q115.6 82.6 116 81.5L118.6 81.7Q118 83.7 116.3 85Q114.6 86.4 112.2 86.4ZM107.7 76.9H116.2Q116 74.7 114.9 73.7Q113.8 72.6 112.1 72.6Q110.3 72.6 109.1 73.7Q108 74.8 107.7 76.9ZM123 86 118.3 70.6H121L124.6 83.5L128.2 70.6H130.8L134.5 83.5L138.1 70.6H140.8L136 86H132.9L129.5 74.3L126.1 86ZM152.9 86.4Q150.9 86.4 149.5 85.4Q148 84.4 147.2 82.6Q146.5 80.8 146.5 78.3Q146.5 75.9 147.2 74.1Q148 72.3 149.5 71.3Q150.9 70.3 152.9 70.3Q154.5 70.3 155.8 70.9Q157 71.6 157.7 72.8V65.4H160.1V86H157.9L157.8 83.7Q157.2 84.9 155.9 85.6Q154.6 86.4 152.9 86.4ZM153.4 84Q154.8 84 155.7 83.3Q156.7 82.6 157.2 81.4Q157.7 80.1 157.7 78.3Q157.7 76.5 157.2 75.2Q156.7 74 155.7 73.3Q154.8 72.6 153.4 72.6Q151.4 72.6 150.2 74.1Q149 75.7 149 78.3Q149 81 150.2 82.5Q151.4 84 153.4 84ZM166.9 86.4Q164.5 86.4 163.1 85.3Q161.7 84.1 161.7 82.2Q161.7 80.2 162.8 79.1Q164 77.9 166.5 77.5L172 76.5Q172 74.5 171.1 73.6Q170.1 72.6 168.3 72.6Q166.7 72.6 165.8 73.3Q164.9 74 164.5 75.4L161.9 75.2Q162.4 73 164 71.6Q165.7 70.3 168.3 70.3Q171.3 70.3 172.8 72Q174.4 73.6 174.4 76.6V82.9Q174.4 83.4 174.6 83.6Q174.8 83.9 175.2 83.9H175.8V86Q175.7 86 175.4 86Q175.2 86.1 174.9 86.1Q173.9 86.1 173.2 85.7Q172.6 85.4 172.3 84.7Q172 84 172 82.8L172.3 82.9Q172.1 83.9 171.3 84.7Q170.5 85.5 169.3 85.9Q168.2 86.4 166.9 86.4ZM167.1 84.2Q168.6 84.2 169.7 83.6Q170.8 83 171.4 82Q172 81 172 79.7V78.6L167 79.5Q165.4 79.8 164.8 80.4Q164.2 81 164.2 81.9Q164.2 83 165 83.6Q165.8 84.2 167.1 84.2ZM176.9 90.4V88.2H178.7Q179.5 88.2 179.9 88Q180.3 87.7 180.5 87.2L181 85.7H180.2L174.6 70.6H177.2L181.8 83.5L186.2 70.6H188.9L182.6 87.9Q182.2 89.2 181.3 89.8Q180.5 90.4 178.9 90.4Z" />
+        </svg>
       </p>
-      <div class="picture question" data-for="solved">
-        <p>Could you still solve <b></b>?</p>
-        <div class="answers">
-          <button type="button" value="yes">Yes</button>
-          <button type="button" value="not-sure">Not sure</button>
-        </div>
-        <p class="reply yes" tabindex="-1" hidden>
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="m3 8.6 3.2 3.2L13 4.8" />
-          </svg>
-          Loopstride would test you on a similar one
-        </p>
-        <p class="reply not-sure" tabindex="-1" hidden>
-          Loopstride would bring it back tomorrow
-        </p>
+      <div
+        class="picture"
+        data-for="solved"
+        role="img"
+        aria-label="An example. If you miss Word Break, it comes back on day 3, when you need 1 hint, and on day 7, when you need no hints. On interview day, you still know it.">
+        <ol>
+          <li>If you miss Word Break</li>
+          <li>Back on day 3 <span>1 hint</span></li>
+          <li>Back on day 7 <span>No hints</span></li>
+          <li>Interview day <span>Still know it</span></li>
+        </ol>
       </div>
+      <p class="copy" data-for="solved">
+        Loopstride will do the same for system design, and plan it all around
+        what companies ask.
+      </p>
 
-      <div class="action">
-        <p class="copy" data-for="first-visit">
-          Loopstride is built with ex-interviewers. It’ll give you detailed
-          feedback like this on every coding question, then retest you on the
-          ones you miss.
-        </p>
-        <p class="copy" data-for="solved">
-          Loopstride will drill you on similar questions, and bring back the
-          ones you miss until you can solve them on your own.
-        </p>
-        <a
-          class="button"
-          href="https://www.loopstride.com/?utm_source=grind75&amp;utm_medium=partner&amp;utm_campaign=2026-12_waitlist"
-          target="_blank"
-          rel="noopener sponsored">
-          Join the waitlist
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M16 8.4 7.4 17 6 15.6 14.6 7H7V5h11v11h-2V8.4Z" />
-          </svg>
-        </a>
-      </div>
+      <a
+        class="button"
+        href="https://www.loopstride.com/?utm_source=grind75&amp;utm_medium=partner&amp;utm_campaign=2026-12_waitlist"
+        target="_blank"
+        rel="noopener sponsored">
+        Join the waitlist
+      </a>
     </div>
   </section>
 </template>
 
 <script>
   (() => {
-    // Hardest first, and without Two Sum, which nobody forgets.
-    const questions = `
-      Minimum Window Substring, Serialize and Deserialize Binary Tree,
-      Trapping Rain Water, Find Median from Data Stream, Word Ladder,
-      Basic Calculator, Maximum Profit in Job Scheduling, Merge k Sorted Lists,
-      Largest Rectangle in Histogram, Maximum Subarray, Insert Interval,
-      01 Matrix, K Closest Points to Origin,
-      Longest Substring Without Repeating Characters, 3Sum,
-      Binary Tree Level Order Traversal, Clone Graph,
-      Evaluate Reverse Polish Notation, Course Schedule,
-      Implement Trie (Prefix Tree), Coin Change, Product of Array Except Self,
-      Min Stack, Validate Binary Search Tree, Number of Islands,
-      Rotting Oranges, Search in Rotated Sorted Array, Combination Sum,
-      Permutations, Merge Intervals, Lowest Common Ancestor of a Binary Tree,
-      Time Based Key-Value Store, Accounts Merge, Sort Colors, Word Break,
-      Partition Equal Subset Sum, String to Integer (atoi), Spiral Matrix,
-      Subsets, Binary Tree Right Side View, Longest Palindromic Substring,
-      Unique Paths, Construct Binary Tree from Preorder and Inorder Traversal,
-      Container With Most Water, Letter Combinations of a Phone Number,
-      Word Search, Find All Anagrams in a String, Minimum Height Trees,
-      Task Scheduler, LRU Cache, Kth Smallest Element in a BST,
-      Valid Parentheses, Merge Two Sorted Lists,
-      Best Time to Buy and Sell Stock, Valid Palindrome, Invert Binary Tree,
-      Valid Anagram, Binary Search, Flood Fill,
-      Lowest Common Ancestor of a Binary Search Tree, Balanced Binary Tree,
-      Linked List Cycle, Implement Queue using Stacks, First Bad Version,
-      Ransom Note, Climbing Stairs, Longest Palindrome, Reverse Linked List,
-      Majority Element, Add Binary, Diameter of Binary Tree,
-      Middle of the Linked List, Maximum Depth of Binary Tree,
-      Contains Duplicate
-    `
-      .trim()
-      .split(/,\s+/);
-
-    function toSlug(title) {
-      return title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/-$/, '');
-    }
-
     // The questions marked as complete, as Grind 75 saves them.
     const done = JSON.parse(localStorage.getItem('1:completedQuestions')) ?? [];
-    const question =
-      done.length >= 3 &&
-      questions.find((title) => done.includes(toSlug(title)));
-    const name = question ? 'solved' : 'first-visit';
+    const name = done.length >= 3 ? 'solved' : 'first-visit';
 
     const template = document.getElementById('partner-box');
     const box = document.importNode(template.content, true).firstElementChild;
@@ -454,20 +320,6 @@
       if (part.dataset.for !== name) {
         part.remove();
       }
-    }
-
-    if (question) {
-      box.querySelector('.count').textContent = done.length;
-      box.querySelector('.question b').textContent = question;
-    }
-    for (const button of box.querySelectorAll('.answers button')) {
-      button.addEventListener('click', () => {
-        const reply = box.querySelector(`.reply.${button.value}`);
-        reply.hidden = false;
-        button.parentElement.remove();
-        // Screen readers read out what gets the focus.
-        reply.focus({ preventScroll: true });
-      });
     }
 
     function sendEvent(action) {
@@ -490,21 +342,35 @@
     );
     viewObserver.observe(box);
 
-    // The list comes right after the bar with the menus that sort and group it.
-    function findList() {
-      const items = '[aria-label^="Mark "], [aria-label$=" section"]';
-      let bar = document.querySelector('select[name="questions_grouping"]');
-      while (bar && !bar.nextElementSibling?.querySelector(items)) {
-        bar = bar.parentElement;
+    // The cards stay in view as the list scrolls. In a window too short for all
+    // of them, this one drops its text, then its picture.
+    function fitWindow() {
+      const extras = [...box.querySelectorAll('.copy, .picture')].reverse();
+      for (const extra of extras) {
+        extra.hidden = false;
       }
-      return bar?.nextElementSibling;
+      for (const extra of extras) {
+        extra.hidden = box.parentElement?.offsetHeight > window.innerHeight;
+      }
     }
+    // The page's own font can come in late and change how tall the cards are.
+    const cardsObserver = new ResizeObserver(() =>
+      requestAnimationFrame(fitWindow),
+    );
+    window.addEventListener('resize', fitWindow);
 
-    // The page draws its list in the browser, and again after a visit to the
-    // FAQ. Without a list, there's no box.
+    // The page draws its cards in the browser, and again after a visit to the
+    // FAQ. Without them, there's no box.
     function placeBox() {
-      if (!box.isConnected) {
-        findList()?.before(box);
+      if (box.isConnected) {
+        return;
+      }
+      const cards = document.querySelectorAll('a[href*="utm_source=grind75"]');
+      if (cards.length > 0) {
+        cards[cards.length - 1].after(box);
+        fitWindow();
+        cardsObserver.disconnect();
+        cardsObserver.observe(box.parentElement);
       }
     }
     new MutationObserver(placeBox).observe(document.body, {
