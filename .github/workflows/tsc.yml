@@ -40,5 +40,7 @@ jobs:
         run: vp install
       - name: Build website
         run: vp run --filter @tih/website build
+      - name: Build Grind 75
+        run: vp run --filter @tih/grind75 build
       - name: Build portal
         run: vp run --filter @tih/portal build

@@ -10,12 +10,15 @@ import { affiliateRel, isAffiliateLink } from '@site/src/data/affiliateLinks';
 const ThemeLink = MDXComponents.a;
 
 function MDXLink(props) {
+  if (isAffiliateLink(props.href)) {
+    return <ThemeLink {...props} rel={affiliateRel} />;
+  }
+  if (/^https?:\/\//.test(props.href)) {
+    // Docusaurus adds noreferrer too, which hides that the visit came from us.
+    return <ThemeLink {...props} rel="noopener" />;
+  }
   // Leave rel out otherwise: even undefined would replace Docusaurus's own.
-  return isAffiliateLink(props.href) ? (
-    <ThemeLink {...props} rel={affiliateRel} />
-  ) : (
-    <ThemeLink {...props} />
-  );
+  return <ThemeLink {...props} />;
 }
 
 export default {

@@ -12,6 +12,7 @@
     "build": "vp run --cache -r build",
     "ci": "vp check && vp test && vp run --cache -r build",
     "clean": "vp cache clean",
+    "dev:grind75": "vp run --filter @tih/grind75... dev",
     "dev:portal": "vp run --filter @tih/portal... dev",
     "dev": "vp run --filter @tih/website... dev",
     "prepare": "vp config"

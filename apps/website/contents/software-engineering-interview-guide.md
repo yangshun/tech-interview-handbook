@@ -67,7 +67,7 @@ Examples:
 
 Frequency: Occasional
 
-Like quizzes, online coding assessments are usually given early in the process. An algorithm problem is given with well-formed input and output and candidates are expected to write code in an online coding interface to solve the problem. [HackerRank](https://www.hackerrank.com) is a very common platform for conducting online coding assessments. LeetCode would be a good way to practice for the problem solving aspects of online coding assessments. However, in HackerRank you are typically expected to write code to read from stdin and also print to stdout, which can trip candidates up if they aren't familiar with the APIs.
+Like quizzes, online coding assessments are usually given early in the process. An algorithm problem is given with well-formed input and output and candidates are expected to write code in an online coding interface to solve the problem. [HackerRank](https://www.hackerrank.com) is a very common platform for conducting online coding assessments. LeetCode would be a good way to practice for the problem solving aspects of online coding assessments. HackerRank works a little differently though. You usually fill in a function, and the code around it reads the input and prints your answer. Some questions still expect you to read from stdin and print to stdout yourself, which can trip candidates up if they aren't familiar with the APIs. Passing the sample test case also doesn't mean you've passed the question, as most of the test cases are hidden. Read more about [how a HackerRank test is scored](https://www.loopstride.com/blog/hackerrank-test).
 
 ### 3. Take home assignment
 

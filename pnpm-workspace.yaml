@@ -8,6 +8,8 @@ catalog:
 overrides:
   vite: 'catalog:'
   vitest: 'catalog:'
+  # The portal is on React 18.
+  '@types/react-pdf>@types/react': 18.0.28
 peerDependencyRules:
   allowAny:
     - vite
@@ -15,3 +17,51 @@ peerDependencyRules:
   allowedVersions:
     vite: '*'
     vitest: '*'
+# These use React's types or Next.js without declaring them. The apps are on
+# different versions, so each package has to get those of the app that uses it.
+packageExtensions:
+  '@floating-ui/react-dom':
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+  '@headlessui/react':
+    peerDependencies:
+      '@types/react': '*'
+  '@heroicons/react':
+    peerDependencies:
+      '@types/react': '*'
+  '@types/mdx':
+    peerDependencies:
+      '@types/react': '*'
+  '@trpc/react':
+    peerDependencies:
+      '@types/react': '*'
+  '@trpc/server':
+    peerDependencies:
+      next: '*'
+  'next':
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+  'next-auth':
+    peerDependencies:
+      '@types/react': '*'
+      next: '*'
+  'react-dropzone':
+    peerDependencies:
+      '@types/react': '*'
+  'react-hook-form':
+    peerDependencies:
+      '@types/react': '*'
+  'react-popper':
+    peerDependencies:
+      '@types/react': '*'
+  'react-popper-tooltip':
+    peerDependencies:
+      '@types/react': '*'
+  'react-query':
+    peerDependencies:
+      '@types/react': '*'
+  'usehooks-ts':
+    peerDependencies:
+      '@types/react': '*'
