@@ -1,0 +1,40 @@
+{
+  "name": "@tih/grind75",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "cloudflare": "next build && rm -rf dist && mkdir dist && mv out dist/grind75",
+    "build": "next build",
+    "start": "next start",
+    "lint": "vp lint next.config.mjs src",
+    "tc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.2.0",
+    "@heroicons/react": "^2.2.0",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "16.1.6",
+    "clsx": "^2.1.1",
+    "lodash-es": "^4.17.23",
+    "next": "16.1.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "usehooks-ts": "^3.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/postcss": "^4.2.1",
+    "@tailwindcss/typography": "^0.5.19",
+    "@types/gtag.js": "^0.0.20",
+    "@types/lodash-es": "^4.17.12",
+    "@types/mdx": "^2.0.13",
+    "@types/node": "22.19.15",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "postcss": "^8.4.6",
+    "tailwindcss": "^4.2.1",
+    "typescript": "5.9.3"
+  }
+}

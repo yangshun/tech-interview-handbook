@@ -64,7 +64,7 @@ export default defineConfig({
     },
     settings: {
       next: {
-        rootDir: ['apps/portal/'],
+        rootDir: ['apps/grind75/', 'apps/portal/'],
       },
     },
     ignorePatterns: [
@@ -76,6 +76,7 @@ export default defineConfig({
       'coverage/**',
       'public/dist/**',
       'server/dist/**',
+      'apps/grind75/out/**',
       'apps/portal/build/**',
       'apps/portal/out/**',
       'apps/portal/prisma/**',
@@ -177,7 +178,7 @@ export default defineConfig({
     },
     overrides: [
       {
-        files: ['apps/portal/**/*.{js,jsx,ts,tsx}'],
+        files: ['apps/{grind75,portal}/**/*.{js,jsx,ts,tsx}'],
         plugins: ['typescript', 'react', 'nextjs'],
         rules: {
           'nextjs/no-html-link-for-pages': 'off',
