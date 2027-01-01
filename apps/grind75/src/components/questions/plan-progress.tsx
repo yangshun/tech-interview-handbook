@@ -13,8 +13,10 @@ export default function PlanProgress({
   return (
     <div className="space-y-2.5">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-lg font-bold tracking-[-0.04em]">Your plan</h2>
-        <span className="text-[0.8125rem] text-muted tabular-nums">
+        <h2 className="text-lg font-bold tracking-[-0.04em] max-sm:sr-only">
+          Your plan
+        </h2>
+        <span className="text-[0.8125rem] whitespace-nowrap text-muted tabular-nums max-sm:font-[620] max-sm:text-ink">
           {completed} / {questions.length} done
         </span>
       </div>

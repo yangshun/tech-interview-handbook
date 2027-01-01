@@ -1,13 +1,20 @@
-import '@fontsource-variable/mona-sans/wght.css';
-import '@fontsource-variable/mona-sans/wght-italic.css';
 import '../styles/globals.css';
 
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import Footer from '../components/global/footer';
 import GoogleAnalytics from '../components/global/google-analytics';
 import Navbar from '../components/global/navbar';
 import ThemeScript from '../components/global/theme-script';
+import SavedPlanScript from '../components/questions/saved-plan-script';
 import logo from '../images/logo.svg';
+
+// Next.js preloads it, and sizes the font shown until then to match.
+const monaSans = localFont({
+  src: '../../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2',
+  weight: '200 900',
+  variable: '--font-mona-sans',
+});
 
 export const metadata: Metadata = {
   title:
@@ -26,9 +33,14 @@ export default function RootLayout({
 }) {
   return (
     // The script sets the theme on this element before React starts.
-    <html lang="en" suppressHydrationWarning={true}>
+    // The padding keeps what has focus clear of the plan bar.
+    <html
+      lang="en"
+      className={`${monaSans.variable} max-xl:scroll-pb-24`}
+      suppressHydrationWarning={true}>
       <head>
         <ThemeScript />
+        <SavedPlanScript />
       </head>
       <body>
         <div className="isolate">

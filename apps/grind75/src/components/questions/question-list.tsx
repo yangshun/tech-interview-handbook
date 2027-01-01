@@ -1,10 +1,10 @@
 import clsx from 'clsx';
 import Link from 'next/link';
 import { RiArrowDownSLine, RiCheckLine } from 'react-icons/ri';
-import { useLocalStorage } from 'usehooks-ts';
 import Questions from '../../data/questions-list.json';
 import art from '../../images/grind-75.svg';
 import useCompletedQuestions from '../hooks/use-completed-questions';
+import useSavedValue from '../hooks/use-saved-value';
 import PageHero from '../layouts/page-hero';
 import QuestionGroup, { questionListClassname } from './question-group';
 import QuestionItem from './question-item';
@@ -164,7 +164,7 @@ export default function QuestionList({
   questionsGrouping,
   setQuestionsGrouping,
 }: Props) {
-  const [showTopics, setShowTopics] = useLocalStorage<boolean>(
+  const [showTopics, setShowTopics] = useSavedValue<boolean>(
     '1:showTopics',
     false,
   );

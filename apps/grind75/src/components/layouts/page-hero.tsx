@@ -1,10 +1,11 @@
+import type { StaticImageData } from 'next/image';
 import type { ReactNode } from 'react';
 
 type Props = Readonly<{
   label: string;
   detail?: ReactNode;
   title: ReactNode;
-  art: { src: string };
+  art: StaticImageData;
   children?: ReactNode;
 }>;
 
@@ -31,8 +32,10 @@ export default function PageHero({
         {children}
       </div>
       <img
-        className="w-[28%] max-w-52 shrink-0 dark:drop-shadow-[1px_2px_0_rgb(255_255_255/50%)]"
+        className="h-auto w-[28%] max-w-52 shrink-0 dark:drop-shadow-[1px_2px_0_rgb(255_255_255/50%)]"
         src={art.src}
+        width={art.width}
+        height={art.height}
         alt=""
       />
     </header>

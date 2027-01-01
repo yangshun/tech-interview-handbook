@@ -50,7 +50,7 @@
 
 @theme inline {
   --font-sans:
-    'Mona Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    var(--font-mona-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI',
     'Roboto', 'Helvetica Neue', sans-serif;
 
   --color-ink: var(--ink);

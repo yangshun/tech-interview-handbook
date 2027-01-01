@@ -1,6 +1,6 @@
-import { useLocalStorage } from 'usehooks-ts';
+import useSavedValue from './use-saved-value';
 
 // The slugs of the questions marked as complete.
 export default function useCompletedQuestions() {
-  return useLocalStorage<ReadonlyArray<string>>('1:completedQuestions', []);
+  return useSavedValue<ReadonlyArray<string>>('1:completedQuestions', []);
 }

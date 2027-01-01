@@ -1,9 +1,9 @@
 import clsx from 'clsx';
+import type { StaticImageData } from 'next/image';
 import React from 'react';
 import { RiArrowRightUpLine } from 'react-icons/ri';
 import practice from '../../images/practice.svg';
 import resumeTemplates from '../../images/resume-templates.svg';
-import useIsBrowser from '../hooks/use-is-browser';
 import PartnerCard from './partner-card';
 
 type Prop = Readonly<{ position: string }>;
@@ -20,7 +20,7 @@ function SponsorCard({
   className: string;
   event: string;
   href: string;
-  art: { src: string };
+  art: StaticImageData;
   title: string;
   copy: string;
   action: string;
@@ -37,7 +37,13 @@ function SponsorCard({
       onClick={() => {
         window.gtag('event', event);
       }}>
-      <img className="-mt-3 h-13" src={art.src} alt="" />
+      <img
+        className="-mt-3 h-13 w-auto"
+        src={art.src}
+        width={art.width}
+        height={art.height}
+        alt=""
+      />
       <strong className="mt-1 text-[0.9375rem] leading-tight font-[750] tracking-[-0.035em] text-balance lg:text-base">
         {title}
       </strong>
@@ -54,8 +60,6 @@ function SponsorCard({
 }
 
 export default React.memo(function SidebarAd({ position }: Prop) {
-  const isBrowser = useIsBrowser();
-
   return (
     <div className="flex h-screen flex-col gap-5 pt-8 pb-4">
       <SponsorCard
@@ -76,8 +80,7 @@ export default React.memo(function SidebarAd({ position }: Prop) {
         copy="FAANG-quality templates and examples."
         action="Get 70% off"
       />
-      {/* Which version it shows depends on progress saved in localStorage. */}
-      {isBrowser && <PartnerCard />}
+      <PartnerCard />
     </div>
   );
 });

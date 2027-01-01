@@ -2,13 +2,14 @@
 
 import { MDXProvider } from '@mdx-js/react';
 import clsx from 'clsx';
+import type { StaticImageData } from 'next/image';
 import type { ReactNode } from 'react';
 import MDXCustomComponents from '../mdx/mdx-custom-components';
 import PageHero from './page-hero';
 
 type Props = Readonly<{
   title: string;
-  art: { src: string };
+  art: StaticImageData;
   isNumbered?: boolean;
   children: ReactNode;
 }>;
