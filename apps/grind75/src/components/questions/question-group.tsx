@@ -1,13 +1,16 @@
-import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline';
 import clsx from 'clsx';
-import { upperFirst } from 'lodash-es';
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import { RiArrowDownSLine } from 'react-icons/ri';
+import { formatTitle } from './format-title';
 import QuestionCompletionProgressBar from './question-completion-progress-bar';
 import QuestionItem from './question-item';
 import type { Question } from './question-ranker';
 
+export const questionListClassname =
+  'divide-y divide-dashed border-b-2 border-dotted';
+
 export default function QuestionGroup({
-  title,
+  title: slug,
   questions,
   completedQuestions,
   showTopics,
@@ -19,6 +22,8 @@ export default function QuestionGroup({
   showTopics: boolean;
   toggleComplete: (question: Question, completed: boolean) => void;
 }>) {
+  const listId = useId();
+  const title = formatTitle(slug);
   const completed = questions.reduce(
     (acc, question) =>
       acc + (completedQuestions.includes(question.slug) ? 1 : 0),
@@ -28,68 +33,56 @@ export default function QuestionGroup({
   const [isExpanded, setIsExpanded] = useState(!completedAllInGroup);
 
   return (
-    <div className="bg-white" key={title}>
-      <button
-        className={clsx(
-          'w-full flex items-center justify-between md:sticky md:top-16 bg-white border border-gray-300 font-semibold text-base md:text-lg text-black px-4 md:px-6 py-4 space-x-6',
-        )}
-        aria-label={`${isExpanded ? 'Close' : 'Expand'} ${title} section`}
-        type="button"
-        onClick={() => {
-          setIsExpanded(!isExpanded);
-        }}>
-        <div className="flex items-center space-x-2 shrink-0">
-          <h2>{title.split('-').map(upperFirst).join(' ')}</h2>
-          {completedAllInGroup && (
-            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 uppercase">
-              Completed
+    <section>
+      {/* It stays in view as the questions scroll, below the toolbar if that does.
+          They overlap by a pixel, or zooming can open a gap between them. */}
+      <div className="z-[1] flex items-center gap-4 border-b bg-desk md:sticky md:-top-px lg:top-15.5">
+        <h2 className="grow text-xl font-bold tracking-[-0.04em] sm:text-2xl">
+          <button
+            className="flex w-full items-center gap-3 py-3 text-left"
+            aria-expanded={isExpanded}
+            aria-controls={listId}
+            type="button"
+            onClick={() => {
+              setIsExpanded(!isExpanded);
+            }}>
+            <span className="marker">{title}</span>
+            <span
+              className={clsx(
+                'ml-auto text-[0.8125rem] font-[620] tracking-normal whitespace-nowrap tabular-nums',
+                completedAllInGroup ? 'text-done' : 'text-muted',
+              )}>
+              {completed} / {questions.length}
+              {completedAllInGroup && ' done'}
             </span>
-          )}
-        </div>
-        <div className="flex space-x-4 items-center grow md:grow-0 min-w-[50%]">
-          <div
-            className={clsx('text-sm shrink-0', {
-              'text-emerald-500': completedAllInGroup,
-            })}>
-            {completed} / {questions.length}
-          </div>
-          <div className="grow">
-            <QuestionCompletionProgressBar
-              completed={completed}
-              total={questions.length}
+            <span className="w-20 sm:w-36">
+              <QuestionCompletionProgressBar
+                label={`${title} completed`}
+                completed={completed}
+                total={questions.length}
+              />
+            </span>
+            <RiArrowDownSLine
+              className={clsx('shrink-0', isExpanded && 'rotate-180')}
+              aria-hidden="true"
             />
-          </div>
-          <span
-            className={clsx(
-              'inline-flex items-center border border-transparent p-1 rounded-full focus:outline-hidden focus:ring-2 focus:ring-offset-1',
-              'text-slate-500 hover:text-slate-600 focus:ring-slate-500',
-            )}>
-            {isExpanded ? (
-              <ChevronUpIcon className="h-6 w-6" aria-hidden="true" />
-            ) : (
-              <ChevronDownIcon className="h-6 w-6" aria-hidden="true" />
-            )}
-          </span>
-        </div>
-      </button>
-      {isExpanded && (
-        <div
-          className="border-x border-b border-gray-300 divide-y divide-gray-300"
-          role="list">
-          {questions.map((question, index) => (
-            <QuestionItem
-              key={question.slug}
-              index={index + 1}
-              question={question}
-              showTopics={showTopics}
-              isCompleted={completedQuestions.includes(question.slug)}
-              setIsCompleted={(isCompleted: boolean) => {
-                toggleComplete(question, isCompleted);
-              }}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+          </button>
+        </h2>
+      </div>
+      <ul id={listId} className={questionListClassname} hidden={!isExpanded}>
+        {questions.map((question, index) => (
+          <QuestionItem
+            key={question.slug}
+            index={index + 1}
+            question={question}
+            showTopics={showTopics}
+            isCompleted={completedQuestions.includes(question.slug)}
+            setIsCompleted={(isCompleted: boolean) => {
+              toggleComplete(question, isCompleted);
+            }}
+          />
+        ))}
+      </ul>
+    </section>
   );
 }

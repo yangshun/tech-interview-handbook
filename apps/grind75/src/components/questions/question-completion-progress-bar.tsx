@@ -1,11 +1,13 @@
 import clsx from 'clsx';
 
 type Props = Readonly<{
+  label: string;
   completed: number;
   total: number;
 }>;
 
 export default function QuestionCompletionProgressBar({
+  label,
   completed,
   total,
 }: Props) {
@@ -14,17 +16,20 @@ export default function QuestionCompletionProgressBar({
   }
 
   return (
-    <div className={clsx('h-3 w-full')}>
-      <div className="bg-gray-300 relative grow rounded-lg w-full h-full overflow-clip">
-        <div
-          className="bg-emerald-500 h-full w-full origin-left transition-transform duration-500"
-          role="progressbar"
-          aria-valuenow={completed}
-          aria-valuemin={0}
-          aria-valuemax={total}
-          style={{ transform: `scaleX(${completed / total})` }}
-        />
-      </div>
+    <div
+      className="h-1.5 w-full overflow-clip rounded-full bg-track"
+      role="progressbar"
+      aria-label={label}
+      aria-valuenow={completed}
+      aria-valuemin={0}
+      aria-valuemax={total}>
+      <div
+        className={clsx(
+          'h-full origin-left rounded-full transition-transform duration-500 motion-reduce:transition-none',
+          completed === total ? 'bg-done' : 'bg-primary',
+        )}
+        style={{ transform: `scaleX(${completed / total})` }}
+      />
     </div>
   );
 }

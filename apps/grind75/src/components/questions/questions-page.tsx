@@ -9,6 +9,7 @@ import {
   orderQuestionsBy,
   suggestQuestionsBasedOnPreferences,
 } from './question-ranker';
+import PlanProgress from './plan-progress';
 import QuestionPreferences from './question-preferences';
 import type {
   QuestionsGrouping,
@@ -143,56 +144,49 @@ export default function QuestionsPage() {
   const orderedQuestions = orderQuestionsBy(questions, questionsOrder);
 
   return (
-    <div className="mx-auto border-b border-gray-300 bg-gray-50">
-      <div className="grow w-full lg:flex">
-        <div className="flex-1 min-w-0 xl:flex">
-          <div className="border-b border-gray-300 xl:border-b-0 xl:shrink-0 xl:w-64 xl:border-r xl:border-gray-300 bg-white">
-            <div className="h-full">
-              <div className="h-full relative">
-                <div className="sticky top-0">
-                  <QuestionPreferences
-                    allTopics={ALL_TOPICS}
-                    topics={topics}
-                    setTopics={setTopics}
-                    difficulties={difficulties}
-                    setDifficulties={setDifficulties}
-                    hoursPerWeek={hoursPerWeek}
-                    weeks={weeks}
-                    willIgnorePreferences={questionsMode === 'all'}
-                    setHoursPerWeek={setHoursPerWeek}
-                    setWeeks={setWeeks}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="lg:min-w-0 lg:flex-1 md:flex">
-            <div className="hidden md:block md:order-2 md:w-1/5 shrink-0">
-              <div className="md:sticky md:top-0">
-                <SidebarAd position="sidebar" />
-              </div>
-            </div>
-            <div className="h-full py-6 px-4 sm:px-6 md:order-1 grow">
-              <div className="flex h-full items-center justify-center">
-                {/* Saved progress is in localStorage. */}
-                {isBrowser && (
-                  <QuestionList
-                    allQuestionsSelected={Questions.length === questions.length}
-                    questions={orderedQuestions}
-                    questionsMode={questionsMode}
-                    setQuestionsMode={setQuestionsMode}
-                    questionsOrder={questionsOrder}
-                    setQuestionsOrder={setQuestionsOrder}
-                    questionsGrouping={questionsGrouping}
-                    setQuestionsGrouping={setQuestionsGrouping}
-                    hoursPerWeek={hoursPerWeek}
-                    weeks={weeks}
-                  />
-                )}
-              </div>
-            </div>
-          </div>
+    <div className="xl:flex">
+      <div className="border-b bg-sidebar xl:w-70 xl:shrink-0 xl:border-b-0">
+        <div className="xl:sticky xl:top-0 xl:max-h-screen xl:overflow-y-auto">
+          <QuestionPreferences
+            // Saved progress is in localStorage.
+            progress={
+              isBrowser && <PlanProgress questions={orderedQuestions} />
+            }
+            allTopics={ALL_TOPICS}
+            topics={topics}
+            setTopics={setTopics}
+            difficulties={difficulties}
+            setDifficulties={setDifficulties}
+            hoursPerWeek={hoursPerWeek}
+            weeks={weeks}
+            willIgnorePreferences={questionsMode === 'all'}
+            setHoursPerWeek={setHoursPerWeek}
+            setWeeks={setWeeks}
+          />
         </div>
+      </div>
+      <div className="mx-auto flex max-w-7xl min-w-0 grow gap-6 px-4 sm:px-6 lg:gap-8 lg:px-8">
+        <main className="min-w-0 grow pt-6 pb-16">
+          {isBrowser && (
+            <QuestionList
+              allQuestionsSelected={Questions.length === questions.length}
+              questions={orderedQuestions}
+              questionsMode={questionsMode}
+              setQuestionsMode={setQuestionsMode}
+              questionsOrder={questionsOrder}
+              setQuestionsOrder={setQuestionsOrder}
+              questionsGrouping={questionsGrouping}
+              setQuestionsGrouping={setQuestionsGrouping}
+              hoursPerWeek={hoursPerWeek}
+              weeks={weeks}
+            />
+          )}
+        </main>
+        <aside className="hidden w-44 shrink-0 md:block lg:w-52 min-[90rem]:w-58">
+          <div className="sticky top-0">
+            <SidebarAd position="sidebar" />
+          </div>
+        </aside>
       </div>
     </div>
   );

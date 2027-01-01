@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150" fill="none">
+  <g stroke="#272339" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The tile from logo.svg, with a finer outline to suit the larger size. -->
+    <g transform="translate(14 11) scale(2.7) rotate(-6 24 24)" stroke-width="1.3">
+      <rect x="7" y="8" width="38" height="36" rx="8" fill="#272339"/>
+      <rect x="4" y="4" width="38" height="36" rx="8" fill="#6258dc"/>
+      <path d="M10.5 14.5h10L14.5 30M35 14.5h-8.200l-.9 7.300q2-1.300 4.300-1.100 5 .5 5 4.900-.2 4.700-5.200 4.900-2.900 0-4.700-1.900" stroke="#fff" stroke-width="4"/>
+    </g>
+    <circle cx="134" cy="121" r="19" fill="#272339"/>
+    <circle cx="131" cy="117" r="19" fill="#32cf95"/>
+    <path d="m122 117 6.500 6.500L141 110" stroke="#fff" stroke-width="5.500"/>
+    <path d="M143 9q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12Z" fill="#ffda38" stroke-width="2.100"/>
+    <path d="M20 126q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10Z" fill="#70deb7" stroke-width="2.100"/>
+    <path d="m18 24-7-6m17-1-4-9M12 36l-9-1"/>
+  </g>
+</svg>

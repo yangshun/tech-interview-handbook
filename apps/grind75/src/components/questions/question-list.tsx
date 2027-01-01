@@ -1,23 +1,20 @@
-import { FaceFrownIcon } from '@heroicons/react/24/outline';
-import { InformationCircleIcon } from '@heroicons/react/24/solid';
+import clsx from 'clsx';
+import Link from 'next/link';
+import { RiArrowDownSLine, RiCheckLine } from 'react-icons/ri';
 import { useLocalStorage } from 'usehooks-ts';
-
-import type { QuestionDifficulty, Question } from './question-ranker';
+import Questions from '../../data/questions-list.json';
+import art from '../../images/grind-75.svg';
+import useCompletedQuestions from '../hooks/use-completed-questions';
+import PageHero from '../layouts/page-hero';
+import QuestionGroup, { questionListClassname } from './question-group';
+import QuestionItem from './question-item';
+import type { Question } from './question-ranker';
 import {
   groupByDifficulty,
   groupByTopics,
   groupByWeeks,
-  totalDuration,
 } from './question-ranker';
-import Link from 'next/link';
-import { upperFirst } from 'lodash-es';
-import useCompletedQuestions from '../hooks/use-completed-questions';
-import QuestionDifficultyLabel from './question-difficulty-label';
-
-import Questions from '../../data/questions-list.json';
-import QuestionItem from './question-item';
-import QuestionGroup from './question-group';
-import QuestionCompletionProgressBar from './question-completion-progress-bar';
+import QuestionsSummary from './questions-summary';
 
 type Props = Readonly<{
   allQuestionsSelected: boolean;
@@ -96,42 +93,63 @@ function Alert({
   allQuestionsLength: number;
 }>) {
   return (
-    <div className="rounded-md bg-yellow-50 p-4">
-      <div className="flex">
-        <div className="shrink-0">
-          <InformationCircleIcon
-            className="h-5 w-5 text-yellow-400"
-            aria-hidden="true"
-          />
-        </div>
-        <div className="ml-3 flex-1 md:flex md:justify-between">
-          <p className="text-sm text-yellow-700">
-            You are being shown all {allQuestionsLength} recommended questions.{' '}
-            <Link className="text-yellow-600 underline font-medium" href="/faq">
-              Why are there only {Questions.length} questions?
-            </Link>
-          </p>
-        </div>
-      </div>
-    </div>
+    <p className="rounded-xl bg-primary/10 px-4 py-3 text-[0.9375rem]">
+      You are being shown all {allQuestionsLength} recommended questions.{' '}
+      <Link className="text-link" href="/faq">
+        Why are there only {Questions.length} questions?
+      </Link>
+    </p>
   );
 }
 
 function EmptyResults() {
   return (
-    <div className="text-center py-1">
-      <FaceFrownIcon
-        aria-hidden={true}
-        className="mx-auto h-12 w-12 text-gray-400"
+    <PageHero label="Study plan" title="No questions to recommend" art={art}>
+      <p className="mt-2">Change your question preferences.</p>
+    </PageHero>
+  );
+}
+
+function ToolbarSelect<T extends string>({
+  id,
+  label,
+  options,
+  value,
+  onChange,
+}: Readonly<{
+  id: string;
+  label: string;
+  options: ReadonlyArray<{ label: string; value: T }>;
+  value: T;
+  onChange: (value: T) => void;
+}>) {
+  return (
+    <div className="relative min-w-0 max-lg:grow">
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <select
+        id={id}
+        name={id}
+        className="control w-full appearance-none pr-8 text-ellipsis"
+        value={value}
+        onChange={(event) => onChange(event.target.value as T)}>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+      <RiArrowDownSLine
+        className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-lg"
+        aria-hidden="true"
       />
-      <h3 className="mt-2 text-sm font-medium text-gray-900">
-        No questions to recommend
-      </h3>
-      <p className="mt-1 text-sm text-gray-500">
-        Change your question preferences.
-      </p>
     </div>
   );
+}
+
+function plural(count: number, noun: string) {
+  return `${count} ${noun}${count !== 1 ? 's' : ''}`;
 }
 
 export default function QuestionList({
@@ -150,35 +168,22 @@ export default function QuestionList({
     '1:showTopics',
     false,
   );
-
-  const questionsGroupedByDifficulty = groupByDifficulty(questions);
-  const questionsGroupedByTopics = groupByTopics(questions);
-  const questionsDuration = totalDuration(questions);
-  const questionsDurationHours = Math.ceil(questionsDuration / 60);
-  const scheduleAvailabilityHours = hoursPerWeek * weeks;
-
   const [completedQuestions, setCompletedQuestions] = useCompletedQuestions();
 
   if (questions.length === 0) {
     return <EmptyResults />;
   }
 
-  const completed = questions.reduce(
-    (acc, question) =>
-      acc + (completedQuestions.includes(question.slug) ? 1 : 0),
-    0,
-  );
-
   const showAllQuestions = questionsMode === 'all';
   const questionGroups = (() => {
     switch (questionsGrouping) {
       case 'difficulty':
-        return questionsGroupedByDifficulty;
+        return groupByDifficulty(questions);
       case 'weeks':
         return groupByWeeks(questions, weeks, hoursPerWeek);
       case 'topics':
       default:
-        return questionsGroupedByTopics;
+        return groupByTopics(questions);
     }
   })();
 
@@ -192,202 +197,75 @@ export default function QuestionList({
     }
   }
 
-  const toolbar = (
-    <div className="flex items-center justify-between">
-      <div>
-        <label htmlFor="questions_mode" className="sr-only">
-          Viewing Mode
-        </label>
-        <select
-          id="questions_mode"
-          name="questions_mode"
-          className="-ml-px pl-3 pr-10 py-2 text-sm font-medium border-gray-300 focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 rounded-l-md"
-          value={questionsMode}
-          onChange={(event) =>
-            setQuestionsMode(event.target.value as QuestionsMode)
-          }>
-          {QUESTIONS_MODE_OPTIONS.map(({ label, value }) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <select
-          id="questions_order"
-          name="questions_order"
-          className="-ml-px pl-3 pr-10 py-2 text-sm font-medium border-gray-300 focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
-          value={questionsOrder}
-          onChange={(event) =>
-            setQuestionsOrder(event.target.value as QuestionsOrder)
-          }>
-          {QUESTIONS_ORDER_OPTIONS.map(({ label, value }) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <label htmlFor="questions_grouping" className="sr-only">
-          Questions Grouping
-        </label>
-        <select
-          id="questions_grouping"
-          name="questions_grouping"
-          className="-ml-px pl-3 pr-10 py-2 text-sm font-medium border-gray-300 focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-r-md"
-          value={questionsGrouping}
-          onChange={(event) =>
-            setQuestionsGrouping(event.target.value as QuestionsGrouping)
-          }>
-          {QUESTION_GROUPING_OPTIONS.map(({ label, value }) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div>
-        <button
-          className="inline-flex items-center px-3 py-2 border border-gray-300 shadow-xs whitespace-nowrap text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
-          type="button"
-          onClick={() => setShowTopics(!showTopics)}>
-          {showTopics ? 'Hide topics' : 'Show topics'}
-        </button>
-      </div>
-    </div>
-  );
-
   return (
-    <div className="space-y-4">
-      <div className="space-y-2">
-        <div className="text-3xl sm:text-5xl font-bold">
-          Grind {showAllQuestions && 'all'} {questions.length} question
-          {questions.length !== 1 && 's'}
-        </div>
-        <div className="text-gray-500">
+    <div className="space-y-6">
+      <PageHero
+        label="Study plan"
+        detail={
+          showAllQuestions
+            ? 'All questions'
+            : `${plural(weeks, 'week')}, ${plural(hoursPerWeek, 'hour')} per week`
+        }
+        title={
+          <>
+            Grind {showAllQuestions && 'all '}
+            {plural(questions.length, 'question')}
+          </>
+        }
+        art={art}>
+        <p className="mt-3 max-w-md text-[0.9375rem] leading-normal text-pretty">
           Customize LeetCode study plans according to your needs. You are
           recommended to work on the questions in order.{' '}
-          <Link className="text-indigo-500 hover:underline" href="/faq">
+          <Link className="text-link whitespace-nowrap" href="/faq">
             Find out why
           </Link>
           .
-        </div>
-      </div>
+        </p>
+      </PageHero>
       {allQuestionsSelected && <Alert allQuestionsLength={questions.length} />}
+      <QuestionsSummary
+        questions={questions}
+        scheduleHours={hoursPerWeek * weeks}
+      />
       <div>
-        <div className="border border-gray-300 bg-white">
-          <h2 className="text-base md:text-lg border-b border-gray-300 font-semibold text-gray-600 px-4 md:px-6 py-4">
-            Questions Summary
-          </h2>
-          <div className="flex flex-col lg:flex-row">
-            <div className="flex lg:block items-center justify-between grow shrink basis-0 border-b lg:border-b-0 lg:border-r border-gray-300 p-4 lg:p-6 space-x-2 lg:space-x-0 lg:space-y-2">
-              <div className="space-y-1">
-                <h3 className="text-sm font-semibold text-gray-600 uppercase">
-                  Time Needed
-                </h3>
-                <p className="hidden md:block text-xs text-gray-500">
-                  How long doing these questions will take for an average
-                  person. It&apos;s a conservative estimate where it is assumed
-                  that roughly the same amount of time will be needed to check
-                  the answer for each question.
-                </p>
-              </div>
-              <div className="space-y-1 text-right lg:text-left shrink-0">
-                <div className="text-sm md:text-xl font-medium">
-                  {questionsDurationHours} hour
-                  {questionsDurationHours !== 1 && 's'}
-                </div>
-                <div className="text-xs font-medium">
-                  {questionsDurationHours <= scheduleAvailabilityHours ? (
-                    <span className="text-green-500">
-                      Fits into your schedule.
-                    </span>
-                  ) : (
-                    <span className="text-rose-500">
-                      Doesn&apos;t fit into your schedule of{' '}
-                      {scheduleAvailabilityHours} hours.
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-            <div className="flex lg:block items-center justify-between grow shrink basis-0 border-b lg:border-b-0 lg:border-r border-gray-300 p-4 lg:p-6 space-x-2 lg:space-x-0 lg:space-y-2">
-              <div className="space-y-1">
-                <h3 className="text-sm font-semibold text-gray-600 uppercase">
-                  Difficulty
-                </h3>
-                <p className="hidden md:block text-xs text-gray-500">
-                  Questions grouped by difficulty
-                </p>
-              </div>
-              <div className="flex justify-end md:justify-start space-x-4 md:space-x-8">
-                {Object.entries(questionsGroupedByDifficulty).map(
-                  ([difficulty, questions]) => (
-                    <div
-                      className="text-sm md:text-sm font-medium"
-                      key={difficulty}>
-                      <QuestionDifficultyLabel
-                        value={difficulty as QuestionDifficulty}>
-                        {difficulty}: {questions.length}
-                      </QuestionDifficultyLabel>
-                    </div>
-                  ),
-                )}
-              </div>
-            </div>
-            <div className="grow shrink basis-0 p-4 lg:p-6 space-y-2">
-              <div className="flex lg:block items-center justify-between space-x-2 lg:space-x-0 lg:space-y-2">
-                <div className="space-y-1">
-                  <h3 className="text-sm font-semibold text-gray-600 uppercase">
-                    Topics
-                  </h3>
-                  <p className="hidden md:block text-xs text-gray-500">
-                    Questions grouped by topics
-                  </p>
-                </div>
-                <div className="flex flex-wrap justify-end md:justify-start">
-                  {Object.entries(questionsGroupedByTopics)
-                    .sort(([topicA], [topicB]) => topicA.localeCompare(topicB))
-                    .map(
-                      ([topic, questions]: [
-                        string,
-                        ReadonlyArray<Question>,
-                      ]) => (
-                        <span
-                          className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 ml-1 md:ml-0 md:mr-1 mb-1"
-                          key={topic}>
-                          {topic.split('-').map(upperFirst).join(' ')}:{' '}
-                          {questions.length}
-                        </span>
-                      ),
-                    )}
-                </div>
-              </div>
-              <div className="text-xs">
-                Need study resources? Check out{' '}
-                <Link
-                  className="text-indigo-500 hover:underline"
-                  href="https://www.techinterviewhandbook.org/algorithms/study-cheatsheet/">
-                  Tech Interview Handbook's algorithm study cheatsheets.
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center space-x-4 text-base md:text-lg border-t border-gray-300 font-semibold text-gray-600 px-4 md:px-6 py-4">
-            <h3 className="text-sm font-semibold text-gray-600 uppercase">
-              Completed {completed} / {questions.length}
-            </h3>
-            <div className="grow">
-              <QuestionCompletionProgressBar
-                completed={completed}
-                total={questions.length}
-              />
-            </div>
-          </div>
+        <div className="z-10 flex flex-wrap items-center gap-2 bg-desk py-3 lg:sticky lg:-top-px lg:h-16 lg:flex-nowrap">
+          <ToolbarSelect
+            id="questions_mode"
+            label="Viewing Mode"
+            options={QUESTIONS_MODE_OPTIONS}
+            value={questionsMode}
+            onChange={setQuestionsMode}
+          />
+          <ToolbarSelect
+            id="questions_order"
+            label="Questions Order"
+            options={QUESTIONS_ORDER_OPTIONS}
+            value={questionsOrder}
+            onChange={setQuestionsOrder}
+          />
+          <ToolbarSelect
+            id="questions_grouping"
+            label="Questions Grouping"
+            options={QUESTION_GROUPING_OPTIONS}
+            value={questionsGrouping}
+            onChange={setQuestionsGrouping}
+          />
+          <button
+            className={clsx(
+              'control max-lg:grow lg:ml-auto',
+              showTopics && 'bg-done/9 text-done',
+            )}
+            type="button"
+            aria-pressed={showTopics}
+            onClick={() => setShowTopics(!showTopics)}>
+            {showTopics && (
+              <RiCheckLine className="text-base" aria-hidden="true" />
+            )}
+            Show topics
+          </button>
         </div>
-        <div className="bg-gray-50 md:sticky md:top-0 py-4 z-10">{toolbar}</div>
         {questionsGrouping === 'none' ? (
-          <div
-            className="bg-white border border-gray-300 divide-y divide-gray-300"
-            role="list">
+          <ul className={clsx(questionListClassname, 'border-t')}>
             {questions.map((question, index) => (
               <QuestionItem
                 key={question.slug}
@@ -400,9 +278,9 @@ export default function QuestionList({
                 }}
               />
             ))}
-          </div>
+          </ul>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-8">
             {Object.entries(questionGroups).map(([title, questions]) => (
               <QuestionGroup
                 key={title}

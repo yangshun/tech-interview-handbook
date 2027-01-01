@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>Grind 75</title>
+  <g transform="rotate(-6 24 24)" stroke="#272339" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="8" width="38" height="36" rx="8" fill="#272339"/>
+    <rect x="4" y="4" width="38" height="36" rx="8" fill="#6258dc"/>
+    <path d="M10.5 14.5h10L14.5 30M35 14.5h-8.200l-.9 7.300q2-1.300 4.300-1.100 5 .5 5 4.900-.2 4.700-5.200 4.900-2.900 0-4.700-1.900" stroke="#fff" stroke-width="4"/>
+  </g>
+</svg>

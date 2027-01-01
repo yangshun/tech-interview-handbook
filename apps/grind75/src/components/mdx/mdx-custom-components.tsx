@@ -7,7 +7,7 @@ function Anchor({ href, ...props }: ComponentProps<'a'>) {
 
   return (
     <Link
-      className="text-indigo-500 hover:text-indigo-600"
+      className="text-link"
       {...(isExternalURL
         ? { target: '_blank', rel: 'noreferrer noopener' }
         : {})}

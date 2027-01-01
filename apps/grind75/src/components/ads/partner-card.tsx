@@ -11,9 +11,8 @@ type Variant = 'first-visit' | 'solved';
 
 // The cards stay in view as the list scrolls. This one gets the height that the
 // others leave, and drops its copy, then its picture, when that's too little.
-const copyClassname = '[@container(height<470px)]:hidden';
-const pictureClassname =
-  '[@container(height<360px)]:hidden @min-[260px]:[@container(height<400px)]:hidden';
+const copyClassname = '[@container(height<430px)]:hidden';
+const pictureClassname = '[@container(height<360px)]:hidden';
 
 const variants = {
   'first-visit': {
@@ -156,7 +155,7 @@ export default function PartnerCard() {
       data-nosnippet="">
       <div
         ref={cardRef}
-        className="group relative bg-black px-6 pt-5 pb-[21px] text-[13px]/[18px] tracking-[-0.005em] text-[#ededed] antialiased @max-[200px]:px-3.5 @max-[200px]:py-[18px]">
+        className="group relative rounded-2xl bg-black px-6 pt-5 pb-[21px] text-[13px]/[18px] tracking-[-0.005em] text-[#ededed] antialiased dark:ring-1 dark:ring-line @max-[200px]:px-3.5 @max-[200px]:py-[18px]">
         <LoopstrideLogo />
         <p className="mt-[3px] text-xs/4 text-neutral-400">
           Our interview prep partner

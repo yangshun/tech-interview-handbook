@@ -1,10 +1,18 @@
+import Link from 'next/link';
+import PageHero from '~/components/layouts/page-hero';
+import art from '~/images/quiz.svg';
+
 export default function NotFound() {
   return (
-    <div className="bg-gray-50 flex flex-col items-center w-full py-12 md:py-36 px-6 md:px-0">
-      <h1 className="text-center font-bold text-4xl py-6">Not Found</h1>
-      <p className="text-log text-gray-700">
-        The page might have been moved, or never existed.
-      </p>
-    </div>
+    <main className="mx-auto max-w-[52rem] px-4 pt-6 pb-24 sm:px-6 md:pt-10">
+      <PageHero label="404" title="Not Found" art={art}>
+        <p className="mt-2">
+          The page might have been moved, or never existed.
+        </p>
+        <Link className="button mt-5" href="/">
+          Back to the questions
+        </Link>
+      </PageHero>
+    </main>
   );
 }

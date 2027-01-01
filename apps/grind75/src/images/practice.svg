@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 88" fill="none">
+  <g stroke="#272339" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-6 91 43)">
+      <rect x="44" y="16" width="101" height="60" rx="8" fill="#272339"/>
+      <rect x="40" y="12" width="101" height="60" rx="8" fill="#fff"/>
+      <path d="M40 29v-9q0-8 8-8h85q8 0 8 8v9Z" fill="#c1acff"/>
+      <path d="M50 21h.1m7 0h.1m7 0h.1" stroke-width="4"/>
+      <path d="M79 40h10m7 0h23M86 50h28M79 60h15" stroke-width="4.5"/>
+      <path d="M79 40h10m-3 10h9M79 60h15" stroke="#f25483" stroke-width="4.5"/>
+    </g>
+    <g transform="rotate(10 48 51)">
+      <rect x="29" y="34" width="42" height="42" rx="9" fill="#272339"/>
+      <rect x="26" y="30" width="42" height="42" rx="9" fill="#ffdf4a"/>
+      <path fill="#272339" stroke="none" transform="translate(31.4 39.6) scale(1.2)" d="M9.88273 0L13.0103 3.17047L6.75515 9.48828L13.0103 15.8061L9.88273 18.9766L0.5 9.48828L9.88273 0ZM16.1173 12.6589L12.9897 15.8294L16.1173 18.9999L19.2448 15.8294L16.1173 12.6589ZM25.5 9.48797L22.3724 12.6584L19.2448 9.48797L16.1173 12.6584L12.9897 9.48797L19.2448 3.17017L25.5 9.48797Z"/>
+    </g>
+    <g transform="rotate(9 139 56)">
+      <circle cx="142" cy="60" r="22" fill="#272339"/>
+      <circle cx="139" cy="56" r="22" fill="#32ce95"/>
+      <path d="m129 56 7 7 13-15" stroke="#fff" stroke-width="5.5"/>
+    </g>
+    <path d="M169 12q1 10 10 11-9 1-10 12-1-11-10-12 9-1 10-11Z" fill="#ffda27" stroke-width="2.1"/>
+    <path d="m20 26-8-4m16-3-4-9m147 48 8-3m-9 13 6 4"/>
+  </g>
+</svg>

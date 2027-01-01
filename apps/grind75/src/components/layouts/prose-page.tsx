@@ -1,23 +1,30 @@
 'use client';
 
-import type { ReactNode } from 'react';
-
 import { MDXProvider } from '@mdx-js/react';
-
+import clsx from 'clsx';
+import type { ReactNode } from 'react';
 import MDXCustomComponents from '../mdx/mdx-custom-components';
+import PageHero from './page-hero';
 
 type Props = Readonly<{
+  title: string;
+  art: { src: string };
+  isNumbered?: boolean;
   children: ReactNode;
 }>;
 
-export default function ProsePage({ children }: Props) {
+export default function ProsePage({
+  title,
+  art,
+  isNumbered = false,
+  children,
+}: Props) {
   return (
-    <MDXProvider components={MDXCustomComponents}>
-      <div className="bg-white py-6 md:py-12 px-6 md:px-0">
-        <div className="text-base prose prose-code:after:content-none prose-code:before:content-none mx-auto lg:max-w-xxl">
-          {children}
-        </div>
+    <main className="mx-auto max-w-[52rem] px-4 pt-6 pb-16 sm:px-6 md:pt-10">
+      <PageHero label="Grind 75" title={title} art={art} />
+      <div className={clsx('prose mt-10', isNumbered && 'prose-numbered')}>
+        <MDXProvider components={MDXCustomComponents}>{children}</MDXProvider>
       </div>
-    </MDXProvider>
+    </main>
   );
 }
