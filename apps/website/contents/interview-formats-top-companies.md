@@ -27,7 +27,7 @@ Are there companies you would like to know more about? Email us at [contact\{at\
   - 1 x Past experience/project
   - 2 x Cross functional
 - Onsite (Front End):
-  - 2 x Front end coding on CodePen. Use any framework/library
+  - 2 x Front-end coding on CodePen. Use any framework/library
   - 1 x General coding on your own laptop
   - 1 x Past experience/project
   - 2 x Cross functional
@@ -45,7 +45,7 @@ Are there companies you would like to know more about? Email us at [contact\{at\
   - 3 x Algorithm and System Design on whiteboard within the same session
   - 1 x Algorithm on laptop and System Design. This session involves writing code on your own laptop to solve 3 well-defined algorithm problems in around 45 minutes after which an engineer will come in and review the code with you. You are not supposed to run the code while working on the problem
 - Tips:
-  - No front end questions were asked
+  - No front-end questions were asked
   - Asana places high emphasis on System Design and makes heavy use of the whiteboard. You do not necessarily have to write code for the algorithm question of the first three interviews
   - All 4 sessions involve algorithms and System Design. One of the sessions will be conducted by an Engineering Manager
   - The last session will involve coding on your own laptop. Prepare your development environment in advance
@@ -63,7 +63,7 @@ Are there companies you would like to know more about? Email us at [contact\{at\
 - Tips:
   - You can code on your own laptop and look up APIs
   - Dropbox recruiters are very nice and will give you helpful information on what kind of questions to expect for the upcoming sessions
-  - One of the front end sessions involve coding up a pixel-perfect version of a real page on the Dropbox website. You'll be given a spec of the desired page and you'll be asked to create a working version during the interview
+  - One of the front-end sessions involve coding up a pixel-perfect version of a real page on the Dropbox website. You'll be given a spec of the desired page and you'll be asked to create a working version during the interview
 
 ## Google
 
@@ -108,7 +108,7 @@ Are there companies you would like to know more about? Email us at [contact\{at\
   - 1 x Behavioral. Meet with an Engineering Manager and go through candidate's resume
 - Tips:
   - Can use whiteboard and/or laptop
-  - For front end coding, I opted to use React and had to set up the projects on the spot using `create-react-app`
+  - For front-end coding, I opted to use React and had to set up the projects on the spot using `create-react-app`
 
 ## Meta (previously Facebook)
 
@@ -124,7 +124,7 @@ Are there companies you would like to know more about? Email us at [contact\{at\
   - 1 x Behavioral. Meet with an Engineering Manager and discussing past experiences and working style
 - Tips:
   - You are only allowed to use the whiteboard (or wall). No laptops involved
-  - For the behavioral round, you may be asked a technical question at the end of it. Front end candidates will be given a small HTML/CSS problem nearing the end of the session
+  - For the behavioral round, you may be asked a technical question at the end of it. Front-end candidates will be given a small HTML/CSS problem nearing the end of the session
   - For the coding rounds, you may be asked one or more questions depending on how fast you progress through the question
 
 ## Palantir
@@ -150,5 +150,5 @@ Are there companies you would like to know more about? Email us at [contact\{at\
 - Onsite (Web Client Developer):
   - 4 x Algorithm on whiteboard
 - Tips:
-  - No front end questions were asked
+  - No front-end questions were asked
   - 1 of the interviewers is an Engineering Manager

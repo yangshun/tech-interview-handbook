@@ -159,13 +159,13 @@ module.exports = function practice() {
             heading,
           )) ||
         (name === 'system-design' &&
-          heading === 'Front end system design examples')
+          heading === 'Front-end system design examples')
       ) {
         markProblems(node);
       } else if (
         (algorithm && heading === 'Sample questions') ||
         (name === 'system-design' &&
-          heading === 'Back end system design examples') ||
+          heading === 'Back-end system design examples') ||
         name === 'behavioral-interview-questions' ||
         name === 'final-questions'
       ) {

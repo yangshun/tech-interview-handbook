@@ -291,7 +291,7 @@ function GreatFrontEndSection() {
       className={clsx(styles.container, styles.practice)}
       aria-labelledby="practice">
       <div>
-        <h2 id="practice">Practice front end interviews</h2>
+        <h2 id="practice">Practice front&#8209;end interviews</h2>
         <p>
           Write code in your browser on{' '}
           <Link href="https://www.greatfrontend.com/?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=homepage">

@@ -117,7 +117,7 @@ Ensure you do these:
 - ✅ Answer why you are a good fit for the job
 - ✅ Use an active voice
 - ✅ Use action words
-- ✅ Start with the noun describing your job role e.g. "Software Engineer", "Front End Engineer"
+- ✅ Start with the noun describing your job role e.g. "Software Engineer", "Front-End Engineer"
 
 #### Write a headline for your resume summary
 
@@ -127,9 +127,9 @@ Instead of writing "Professional Summary" as the title of the section, further c
 
 Software Engineer with X years of full stack web development experience specializing in Ruby on Rails and PostgreSQL. Domain expert in e-commerce and payments field as a result of working at multiple e-commerce companies.
 
-##### Senior Front End Engineer
+##### Senior Front-End Engineer
 
-Front End Engineer with X years of experience and strong fundamentals in Front End technologies. Likes building scalable web infrastructure and making websites fast. Passionate about programming languages, compilers, and developer tooling.
+Front-End Engineer with X years of experience and strong fundamentals in Front-End technologies. Likes building scalable web infrastructure and making websites fast. Passionate about programming languages, compilers, and developer tooling.
 
 ##### Software Engineering Lead
 
@@ -207,7 +207,7 @@ The company, location, title, duration worked following this structure
 
 Example
 
-> Facebook, Singapore | Front End Engineering Lead | 08/2018 - Present
+> Facebook, Singapore | Front-End Engineering Lead | 08/2018 - Present
 
 List of top accomplishments, including:
 

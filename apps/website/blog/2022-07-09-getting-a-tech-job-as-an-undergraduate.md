@@ -30,7 +30,7 @@ In most companies, the resume stage is the most important as it is the first sta
 
 4. To save time, while building your projects, apply good practices and also think of various optimizations in terms of algorithmic design, not forgetting system design. You can also show this off and this saved me a lot of time especially when it comes to grinding LeetCode.
 
-5. Your LinkedIn stands out the most and less of your personal website unless it's design related or frontend related. Write more things that are still succinct on your LinkedIn. Show your work there and let recruiters interact with your work.
+5. Your LinkedIn stands out the most and less of your personal website unless it's design-related or front-end-related. Write more things that are still succinct on your LinkedIn. Show your work there and let recruiters interact with your work.
 
 6. ATS-friendly resumes are the most important ones as recruiters screen high volumes of candidates everyday so they have less than even 5 seconds to look at your resume. Some companies use ATS to scan for good keywords.
 
@@ -70,7 +70,7 @@ I suggest reading Cracking the Coding Interview, which explains this section ver
    | Improvement 1 |           |           |
    | Improvement 2 |           |           |
 
-2. For those with portfolio websites, do be prepared to answer "What do you think can be done better to improve your website?" I highly suggest inspecting your console and using UI/UX principles to state the improvements. It would be also good for front end engineering roles to state how you can better engineer your website.
+2. For those with portfolio websites, do be prepared to answer "What do you think can be done better to improve your website?" I highly suggest inspecting your console and using UI/UX principles to state the improvements. It would be also good for front-end engineering roles to state how you can better engineer your website.
 
 3. When preparing, do not focus your answers heavily on your team. Instead, the interviewers want to see how you have grown as an individual and the difficulties that you encounter. Be also prepared to stand strong on your answers and do not give an "I think" vibes to the interviewer. They will tend to have a bad impression.
 

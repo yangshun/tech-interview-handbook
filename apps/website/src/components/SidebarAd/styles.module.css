@@ -20,12 +20,17 @@
   margin: -0.75rem 0 0.375rem;
 }
 
+/* The red is from FAANG Tech Leads' site. */
 .resume {
-  background: #ffebdb;
+  --ifm-color-primary: #ec003f;
+  --ifm-color-primary-dark: #c70036;
+  --handbook-on-primary: #fff;
+
+  background: #ffe3e8;
 }
 
 :global(html[data-theme='dark']) .resume {
-  background: #422e2b;
+  background: #4a2430;
 }
 
 .resume > img {

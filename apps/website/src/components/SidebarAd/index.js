@@ -20,8 +20,8 @@ const campaigns = {
   greatfrontend: {
     href: (position) =>
       `https://www.greatfrontend.com?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=${position}`,
-    title: 'Practice on GreatFrontEnd',
-    copy: 'Compare your code with expert solutions.',
+    title: 'Ace front\u2011end interviews',
+    copy: 'Practice on GreatFrontEnd and compare your code with expert solutions.',
     action: 'Start coding',
     art: 'practice',
   },

@@ -18,14 +18,14 @@ The objective of system design interviews is to evaluate a candidate's skill at 
 
 System design questions can come in different formats:
 
-- **Back end / distributed system design**: Candidates are asked to design systems that work across multiple servers or data centers. Topics include back end architecture, database schema design, data replication, fault tolerance, message queues, consistency models, and more.
+- **Back-end / distributed system design**: Candidates are asked to design systems that work across multiple servers or data centers. Topics include back-end architecture, database schema design, data replication, fault tolerance, message queues, consistency models, and more.
 - **API system design**: Design the APIs within a large system, possibly HTTP APIs (e.g. REST), or methods within a software component.
 - **Object-oriented design**: Object-oriented design interviews focus on designing classes, objects, and their relationships. Candidates are often asked to create class diagrams, define interfaces, and discuss design patterns.
-- **Front end system design**: Design the architecture of complex client applications or UI components. There's more emphasis on what goes on in the client and API design between the client and the server.
+- **Front-end system design**: Design the architecture of complex client applications or UI components. There's more emphasis on what goes on in the client and API design between the client and the server.
 
-### Back end system design examples
+### Back-end system design examples
 
-As software engineers, the most common type of system design you will encounter is the back end / distributed system design type. Some common back end system design interview questions include:
+As software engineers, the most common type of system design you will encounter is the back-end / distributed system design type. Some common back-end system design interview questions include:
 
 - Design a URL shortener (e.g. Bitly)
 - Design a social media website (e.g. Twitter)
@@ -38,7 +38,7 @@ As software engineers, the most common type of system design you will encounter 
 - Design a jobs portal (e.g. LinkedIn, Indeed)
 - Design a web crawler (e.g. Google)
 
-### Front end system design examples
+### Front-end system design examples
 
 Practice these questions on GreatFrontEnd. For each one, sketch the UI, decide what state the client owns and define the APIs you need.
 
@@ -58,7 +58,7 @@ Practice these questions on GreatFrontEnd. For each one, sketch the UI, decide w
 
 ## Quality resources
 
-- ["Front End System Design Playbook" by GreatFrontEnd](https://www.greatfrontend.com/front-end-system-design-playbook?fpr=yangshun): A free system design guidebook by yours truly, focused on system design for the front end applications, e.g. how to design [Facebook's News Feed](https://www.greatfrontend.com/questions/system-design/news-feed-facebook?format=system-design), [Google autocomplete search](https://www.greatfrontend.com/questions/system-design/autocomplete?format=system-design), Image Carousels and more.
+- ["Front End System Design Playbook" by GreatFrontEnd](https://www.greatfrontend.com/front-end-system-design-playbook?fpr=yangshun): A free system design guidebook by yours truly, focused on system design for the front-end applications, e.g. how to design [Facebook's News Feed](https://www.greatfrontend.com/questions/system-design/news-feed-facebook?format=system-design), [Google autocomplete search](https://www.greatfrontend.com/questions/system-design/autocomplete?format=system-design), Image Carousels and more.
 - [System Design in a Hurry](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction): Authored by ex- Meta and Amazon engineers, covers the basics of delivery, high-level concepts, and core technologies. Worked "common problems" walk you through various design decisions in real problems and how to navigate them. It's updated frequently and most of the content is high quality and free. Many users think it's a crime for it to be so good yet free.
 - [System Design Newsletter](https://newsletter.systemdesign.one/): Weekly newsletter on system design. Also get the powerful system design template for FREE.
 - [ByteByteGo](https://bytebytego.com?fpr=techinterviewhandbook): This is a new System Design course by Alex Xu, author of the System Design Interview books, a bestseller on Amazon. The course covers system designs basics, then goes into deep dives of the design of over 10 famous common products (e.g. [Designing YouTube](https://bytebytego.com/courses/system-design-interview/design-youtube?fpr=techinterviewhandbook), Facebook Newsfeed, etc) and multiple big data and storage systems (e.g. [Designing a Chat System](https://bytebytego.com/courses/system-design-interview/design-a-chat-system?fpr=techinterviewhandbook)). For each deep dive, concepts are explained and comprehensive diagrams are used, making it very approachable regardless of seniority level.

@@ -4,7 +4,7 @@ import Link from '@docusaurus/Link';
 export default [
   {
     name: 'Erin Teo',
-    title: 'Front End Engineer, Meta',
+    title: 'Front-End Engineer, Meta',
     thumbnail: 'https://avatars1.githubusercontent.com/u/5081708?s=460&v=4',
     quote: (
       <>

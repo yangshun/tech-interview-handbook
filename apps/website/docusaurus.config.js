@@ -53,7 +53,7 @@ module.exports = {
       id: 'gfe-2', // Increment on change,
       backgroundColor: '#5851bd',
       textColor: '#ffffff',
-      content: `<span class="handbook-announcement-detail">We built a front end interview prep platform with engineers from Google and Amazon.</span>
+      content: `<span class="handbook-announcement-detail">We built a front-end interview prep platform with engineers from Google and Amazon.</span>
         <a href="https://www.greatfrontend.com?fpr=yangshun&utm_source=techinterviewhandbook&utm_medium=referral&utm_content=banner" target="_blank" rel="noopener">Check out GreatFrontEnd today</a>!`,
       isCloseable: false,
     },

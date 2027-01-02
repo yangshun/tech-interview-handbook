@@ -157,9 +157,9 @@ test('system design exercises keep resource lists and nested follow-ups intact',
   };
   const tree = {
     children: [
-      heading('Back end system design examples'),
+      heading('Back-end system design examples'),
       list(prompt, list(followup)),
-      heading('Front end system design examples'),
+      heading('Front-end system design examples'),
       list(link),
       heading('Books'),
       list(other),

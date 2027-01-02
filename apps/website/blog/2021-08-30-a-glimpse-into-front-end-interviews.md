@@ -1,5 +1,5 @@
 ---
-title: A Glimpse into Front End Interviews
+title: A Glimpse into Front-End Interviews
 slug: a-glimpse-into-front-end-interviews
 image: /social/blog/a-glimpse-into-front-end-interviews.png
 authors:
@@ -9,7 +9,7 @@ tags: [front end, leetcode]
 hide_table_of_contents: true
 ---
 
-A glimpse into the front end interview process and questions that frequently come up.
+A glimpse into the front-end interview process and questions that frequently come up.
 
 <!--truncate-->
 
@@ -19,13 +19,13 @@ A glimpse into the front end interview process and questions that frequently com
 
 ## Interview Process
 
-Applying for front end engineer roles is very similar to software engineer roles, but the interviews can be quite different. In my experience, for each company, there tend to be between 3 to 4 sessions. Most of them will be testing on JavaScript and discussion around web development technologies, and the rest on algorithms or behavioral.
+Applying for front-end engineer roles is very similar to software engineer roles, but the interviews can be quite different. In my experience, for each company, there tend to be between 3 to 4 sessions. Most of them will be testing on JavaScript and discussion around web development technologies, and the rest on algorithms or behavioral.
 
-One aspect that I have found interesting is that the younger the company, the more questions will lean toward JavaScript. This could be because hiring specifically for front end engineers is relatively new. Older companies used to only hire software engineers without regard if their focus is on the back end or front end.
+One aspect that I have found interesting is that the younger the company, the more questions will lean toward JavaScript. This could be because hiring specifically for front-end engineers is relatively new. Older companies used to only hire software engineers without regard if their focus is on the back end or front end.
 
 ## JavaScript Rounds
 
-JavaScript is the main focus among all the companies I have interviewed with. It makes sense as front end work nowadays is very JavaScript-heavy. HTML and CSS knowledge is no longer a necessity thanks to component libraries and the likes.
+JavaScript is the main focus among all the companies I have interviewed with. It makes sense as front-end work nowadays is very JavaScript-heavy. HTML and CSS knowledge is no longer a necessity thanks to component libraries and the likes.
 
 ### JavaScript Minutiae
 
@@ -152,6 +152,6 @@ For those who are just starting to learn Python or getting back into it, here's 
 
 ## Conclusion
 
-Front end software engineer roles are not very different from general software engineer roles, but they do tend to be more specialized and in some ways, require even more effort.
+Front-end software engineer roles are not very different from general software engineer roles, but they do tend to be more specialized and in some ways, require even more effort.
 
 If you are passionate about this field and interested in what you do, this would not be too high of a hurdle. I hope my experience and tips were useful to you, and good luck in your search!
