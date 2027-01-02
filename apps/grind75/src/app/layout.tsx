@@ -9,11 +9,12 @@ import ThemeScript from '../components/global/theme-script';
 import SavedPlanScript from '../components/questions/saved-plan-script';
 import logo from '../images/logo.svg';
 
-// Next.js preloads it, and sizes the font shown until then to match.
+// Next.js preloads it. The font shown until then is in globals.css.
 const monaSans = localFont({
   src: '../../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2',
   weight: '200 900',
   variable: '--font-mona-sans',
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {

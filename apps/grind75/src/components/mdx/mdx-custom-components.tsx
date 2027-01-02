@@ -1,19 +1,17 @@
 import Link from 'next/link';
 import type { ComponentProps } from 'react';
 
-function Anchor({ href, ...props }: ComponentProps<'a'>) {
-  // Treat as external link.
-  const isExternalURL = href != null && href.startsWith('http');
-
-  return (
-    <Link
+function Anchor({ href = '#', ...props }: ComponentProps<'a'>) {
+  return href.startsWith('http') ? (
+    <a
       className="text-link"
-      {...(isExternalURL
-        ? { target: '_blank', rel: 'noreferrer noopener' }
-        : {})}
-      href={href ?? '#'}
+      target="_blank"
+      rel="noreferrer noopener"
+      href={href}
       {...props}
     />
+  ) : (
+    <Link className="text-link" href={href} {...props} />
   );
 }
 

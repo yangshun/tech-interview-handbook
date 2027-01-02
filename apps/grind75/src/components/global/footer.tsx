@@ -27,22 +27,26 @@ export default function Footer() {
             <nav key={title} aria-label={title}>
               <h2 className="text-lg font-bold tracking-[-0.03em]">{title}</h2>
               <ul className="mt-3 space-y-2.5 text-[0.9375rem] font-[620]">
-                {links.map(({ label, href, isExternal }) => (
-                  <li key={href}>
-                    <Link
-                      className="decoration-primary decoration-[0.16em] underline-offset-[0.22em] hover:underline"
-                      href={href}
-                      target={isExternal ? '_blank' : undefined}>
-                      {label}
-                      {isExternal && (
-                        <RiExternalLinkLine
-                          className="ml-1 inline align-[-0.125em]"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </Link>
-                  </li>
-                ))}
+                {links.map(({ label, href, isExternal }) => {
+                  const Anchor = isExternal ? 'a' : Link;
+
+                  return (
+                    <li key={href}>
+                      <Anchor
+                        className="decoration-primary decoration-[0.16em] underline-offset-[0.22em] hover:underline"
+                        href={href}
+                        target={isExternal ? '_blank' : undefined}>
+                        {label}
+                        {isExternal && (
+                          <RiExternalLinkLine
+                            className="ml-1 inline align-[-0.125em]"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </Anchor>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           ))}

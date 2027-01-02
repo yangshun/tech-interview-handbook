@@ -10,7 +10,7 @@ import {
 type Variant = 'first-visit' | 'solved';
 
 // The cards stay in view as the list scrolls. This one gets the height that the
-// others leave, and drops its copy, then its picture, when that's too little.
+// other leaves, and drops its copy, then its picture, when that's too little.
 const copyClassname = '[@container(height<430px)]:hidden';
 const pictureClassname = '[@container(height<360px)]:hidden';
 
@@ -18,7 +18,7 @@ const variants = {
   'first-visit': {
     Headline: FirstVisitHeadline,
     Picture: MemoryChart,
-    copy: 'You’ll only study what people at major companies say comes up, from coding to system design to AI rounds.',
+    copy: 'Study only what companies ask, from coding to system design to AI rounds.',
   },
   solved: {
     Headline: SolvedHeadline,
@@ -169,7 +169,7 @@ export default function PartnerCard() {
         <p className={clsx('mt-3 text-pretty text-[#c2c2c2]', copyClassname)}>
           {copy}
         </p>
-        {/* The whole card opens the link, as the cards above it do. */}
+        {/* The whole card opens the link, as the card above it does. */}
         <a
           className="mt-3.5 flex h-10 items-center justify-center rounded-lg bg-[#ededed] text-sm font-medium tracking-[-0.01em] whitespace-nowrap text-[#060606] group-hover:bg-white after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loopstride"
           href={`https://www.loopstride.com/?utm_source=grind75&utm_medium=partner&utm_campaign=2026-12_waitlist&utm_content=${variant}`}

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import QuestionDifficultyLabel from './question-difficulty-label';
 import type { Question, QuestionDifficulty } from './question-ranker';
@@ -79,11 +78,11 @@ export default function QuestionsSummary({ questions, scheduleHours }: Props) {
           </ul>
           <p className="pt-1 text-xs leading-normal text-muted">
             Need study resources? Check out{' '}
-            <Link
+            <a
               className="text-link"
               href="https://www.techinterviewhandbook.org/algorithms/study-cheatsheet/">
               Tech Interview Handbook&apos;s algorithm study cheatsheets
-            </Link>
+            </a>
             .
           </p>
         </Section>

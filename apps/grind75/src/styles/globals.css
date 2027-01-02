@@ -5,6 +5,30 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /*
+  Arial at the size of Mona Sans, so that text doesn't move when that loads.
+  Next.js can make this too, but only for the regular weight.
+*/
+@font-face {
+  font-family: 'Mona Sans Fallback';
+  font-weight: 200 599;
+  src: local('Arial');
+  size-adjust: 104%;
+  ascent-override: 104.8%;
+  descent-override: 30.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Mona Sans Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 102%;
+  ascent-override: 106.9%;
+  descent-override: 31.4%;
+  line-gap-override: 0%;
+}
+
+/*
   The handbook's colors, from apps/website/src/css/custom.css and docs.css.
   Outlines and the artwork's ink stay dark in both themes.
 */
@@ -50,8 +74,8 @@
 
 @theme inline {
   --font-sans:
-    var(--font-mona-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    'Roboto', 'Helvetica Neue', sans-serif;
+    var(--font-mona-sans), 'Mona Sans Fallback', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
 
   --color-ink: var(--ink);
   --color-muted: var(--muted);

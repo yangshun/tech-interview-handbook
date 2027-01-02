@@ -16,9 +16,10 @@ function NavbarLinks({ onClick }: Readonly<{ onClick?: () => void }>) {
 
   return NAVBAR_LINKS.map(({ href, label, isExternal }) => {
     const isActive = pathname === href;
+    const Anchor = isExternal ? 'a' : Link;
 
     return (
-      <Link
+      <Anchor
         key={href}
         className={clsx(
           'flex items-center gap-1.5 rounded-[0.625rem] px-3 py-2 text-sm font-[620] whitespace-nowrap',
@@ -30,7 +31,7 @@ function NavbarLinks({ onClick }: Readonly<{ onClick?: () => void }>) {
         onClick={onClick}>
         {label}
         {isExternal && <RiExternalLinkLine aria-hidden="true" />}
-      </Link>
+      </Anchor>
     );
   });
 }
